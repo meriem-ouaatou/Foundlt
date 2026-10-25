@@ -1,6 +1,7 @@
 # Foundlt🔍
 
 FoundIt est une plateforme web conçue pour aider les étudiants de la faculté à retrouver leurs objets perdus ou à signaler des objets trouvés sur le campus.
+
 👥 Équipe du projet
 
     Meriem OUAATOU
@@ -24,4 +25,3 @@ FoundIt est une plateforme web conçue pour aider les étudiants de la faculté 
     JavaScript
 
     Git & GitHub
-    
