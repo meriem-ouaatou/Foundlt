@@ -1,9 +1,9 @@
-s<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr" dir="ltr" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Foundlets - Support & Restitution</title>
+  <title>Foundlt - Support & Restitution</title>
   
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -19,83 +19,83 @@ s<!DOCTYPE html>
 <body class="min-h-screen flex flex-col justify-between selection:bg-brandOrange selection:text-white">
 
   <!-- HEADER / NAVBAR -->
-  <header class="sticky top-0 z-50 pt-4 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
-    <nav class="bg-[#1D4E3E] text-white rounded-full px-4 py-2.5 shadow-lg border-2 border-[#D95D26] flex items-center justify-between transition-all duration-300">
-      
-      <div class="flex items-center space-x-3 rtl:space-x-reverse">
-        <!-- Bouton Menu Burger (Mobile) -->
-        <button id="menu-btn" type="button" class="md:hidden p-2 rounded-full border border-emerald-600/40 hover:bg-[#163e31] transition-colors focus:outline-none">
-          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-          </svg>
-        </button>
+<header class="sticky top-0 z-50 pt-4 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+  <nav class="bg-[#1D4E3E] text-white rounded-full px-4 py-2.5 shadow-lg border-2 border-[#D95D26] flex items-center justify-between transition-all duration-300">
+    
+    <div class="flex items-center space-x-3 rtl:space-x-reverse">
+      <!-- Bouton Menu Burger (Mobile) -->
+      <button id="menu-btn" type="button" class="md:hidden p-2 rounded-full border border-emerald-600/40 hover:bg-[#163e31] transition-colors focus:outline-none">
+        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
 
-        <!-- Logo -->
-        <a href="#accueil" onclick="setActiveNav(this)" class="flex items-center space-x-3 rtl:space-x-reverse group">
-          <div class="w-10 h-10 rounded-full overflow-hidden bg-white/10 border border-emerald-600/30 group-hover:scale-105 transition-transform flex items-center justify-center shrink-0">
-            <img src="logo.png" alt="Foundlets Logo" class="w-full h-full object-cover" />
-          </div>
-          <span class="text-xl font-bold tracking-tight text-white group-hover:text-[#D95D26] transition-colors" data-i18n="brand-name">Foundlets</span>
-        </a>
-      </div>
-
-      <!-- Menu Liens (Desktop) -->
-      <div class="hidden md:flex items-center space-x-6 rtl:space-x-reverse text-sm font-medium">
-        <a href="#accueil" onclick="setActiveNav(this)" data-i18n="nav-home" class="nav-link text-white hover:text-[#D95D26] transition-colors">Accueil</a>
-        <a href="#objets-perdus" onclick="setActiveNav(this)" data-i18n="nav-lost" class="nav-link text-white hover:text-[#D95D26] transition-colors">Objets perdus</a>
-        <a href="#objets-trouves" onclick="setActiveNav(this)" data-i18n="nav-found" class="nav-link text-white hover:text-[#D95D26] transition-colors">Objets trouvés</a>
-        <a href="#apropos" onclick="setActiveNav(this)" data-i18n="nav-about" class="nav-link text-white hover:text-[#D95D26] transition-colors">A propos</a>
-      </div>
-
-      <!-- Contrôles Droite -->
-      <div class="flex items-center space-x-3 rtl:space-x-reverse">
-        
-        <!-- Toggle Dark Mode -->
-        <button id="theme-toggle" class="p-2 rounded-full border border-emerald-600/40 hover:bg-[#163e31] transition-colors focus:outline-none" title="Changer le thème">
-          <svg id="theme-icon-dark" class="w-4 h-4 text-amber-300 hidden" fill="currentColor" viewBox="0 0 20 20">
-            <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 100 2h1z"/>
-          </svg>
-          <svg id="theme-icon-light" class="w-4 h-4 text-amber-300" fill="currentColor" viewBox="0 0 20 20">
-            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/>
-          </svg>
-        </button>
-
-        <!-- Sélecteur de Langues -->
-        <div class="relative">
-          <button id="lang-btn" type="button" class="flex items-center space-x-1.5 rtl:space-x-reverse px-2.5 py-1 text-xs font-semibold rounded-full border border-emerald-600/40 hover:bg-[#163e31] transition-colors focus:outline-none">
-            <span id="current-flag">🇫🇷</span>
-            <span id="current-lang-text">FR</span>
-            <svg class="w-3 h-3 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-            </svg>
-          </button>
-          
-          <div id="lang-menu" class="hidden absolute right-0 rtl:right-auto rtl:left-0 mt-2 w-32 bg-white dark:bg-[#1a2622] rounded-xl shadow-xl border border-gray-200 dark:border-gray-700 py-1 text-xs font-medium z-50 text-gray-800 dark:text-gray-100">
-            <button onclick="setLanguage('fr')" class="flex items-center w-full px-3 py-2 hover:bg-[#F9F7F2] dark:hover:bg-[#253630] space-x-2 rtl:space-x-reverse">
-              <span>🇫🇷</span>
-              <span>Français</span>
-            </button>
-            <button onclick="setLanguage('ar')" class="flex items-center w-full px-3 py-2 hover:bg-[#F9F7F2] dark:hover:bg-[#253630] space-x-2 rtl:space-x-reverse text-right">
-              <span>🇲🇦</span>
-              <span class="font-arabic">العربية</span>
-            </button>
-          </div>
+      <!-- Logo -->
+      <a href="home.html" class="flex items-center space-x-3 rtl:space-x-reverse group">
+        <div class="w-10 h-10 rounded-full overflow-hidden bg-white/10 border border-emerald-600/30 group-hover:scale-105 transition-transform flex items-center justify-center shrink-0">
+          <img src="logo.jpeg" alt="Foundlets Logo" class="w-full h-full object-cover" />
         </div>
-
-        <!-- Boutons d'Authentification -->
-        <button data-i18n="nav-login" class="hidden sm:inline-block px-3.5 py-1 text-xs font-semibold rounded-full border border-white/70 hover:bg-white hover:text-[#1D4E3E] transition-all">Connexion</button>
-        <button data-i18n="nav-register" class="px-3.5 py-1 text-xs font-semibold rounded-full bg-[#D95D26] hover:bg-orange-600 text-white transition-all shadow-md">Inscription</button>
-      </div>
-    </nav>
-
-    <!-- Menu Mobile (Déroulant) -->
-    <div id="mobile-menu" class="hidden md:hidden mt-2 bg-[#1D4E3E] text-white rounded-2xl p-4 shadow-xl border border-[#D95D26]/40 flex flex-col space-y-3 text-sm font-medium">
-      <a href="#accueil" onclick="setActiveNav(this); toggleMobileMenu()" data-i18n="nav-home" class="nav-link text-white hover:text-[#D95D26] transition-colors py-1">Accueil</a>
-      <a href="#objets-perdus" onclick="setActiveNav(this); toggleMobileMenu()" data-i18n="nav-lost" class="nav-link text-white hover:text-[#D95D26] transition-colors py-1">Objets perdus</a>
-      <a href="#objets-trouves" onclick="setActiveNav(this); toggleMobileMenu()" data-i18n="nav-found" class="nav-link text-white hover:text-[#D95D26] transition-colors py-1">Objets trouvés</a>
-      <a href="#apropos" onclick="setActiveNav(this); toggleMobileMenu()" data-i18n="nav-about" class="nav-link text-white hover:text-[#D95D26] transition-colors py-1">A propos</a>
+        <span class="text-xl font-bold tracking-tight text-white group-hover:text-[#D95D26] transition-colors" data-i18n="brand-name"><font color="#F9F7F2">Foundlt</font></span>
+      </a>
     </div>
-  </header>
+
+    <!-- Menu Liens (Desktop) -->
+    <div class="hidden md:flex items-center space-x-6 rtl:space-x-reverse text-sm font-medium">
+      <a href="home.html" data-i18n="nav-home" class="nav-link text-white hover:text-[#D95D26] transition-colors">Accueil</a>
+      <a href="#objets-perdus" onclick="setActiveNav(this)" data-i18n="nav-lost" class="nav-link text-white hover:text-[#D95D26] transition-colors">Objets perdus</a>
+      <a href="#objets-trouves" onclick="setActiveNav(this)" data-i18n="nav-found" class="nav-link text-white hover:text-[#D95D26] transition-colors">Objets trouvés</a>
+      <a href="#apropos" onclick="setActiveNav(this)" data-i18n="nav-about" class="nav-link text-white hover:text-[#D95D26] transition-colors">A propos</a>
+    </div>
+
+    <!-- Contrôles Droite -->
+    <div class="flex items-center space-x-3 rtl:space-x-reverse">
+      
+      <!-- Toggle Dark Mode -->
+      <button id="theme-toggle" class="p-2 rounded-full border border-emerald-600/40 hover:bg-[#163e31] transition-colors focus:outline-none" title="Changer le thème">
+        <svg id="theme-icon-dark" class="w-4 h-4 text-amber-300 hidden" fill="currentColor" viewBox="0 0 20 20">
+          <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 100 2h1z"/>
+        </svg>
+        <svg id="theme-icon-light" class="w-4 h-4 text-amber-300" fill="currentColor" viewBox="0 0 20 20">
+          <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/>
+        </svg>
+      </button>
+
+      <!-- Sélecteur de Langues -->
+      <div class="relative">
+        <button id="lang-btn" type="button" class="flex items-center space-x-1.5 rtl:space-x-reverse px-2.5 py-1 text-xs font-semibold rounded-full border border-emerald-600/40 hover:bg-[#163e31] transition-colors focus:outline-none">
+          <span id="current-flag">🇫🇷</span>
+          <span id="current-lang-text">FR</span>
+          <svg class="w-3 h-3 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        
+        <div id="lang-menu" class="hidden absolute right-0 rtl:right-auto rtl:left-0 mt-2 w-32 bg-white dark:bg-[#1a2622] rounded-xl shadow-xl border border-gray-200 dark:border-gray-700 py-1 text-xs font-medium z-50 text-gray-800 dark:text-gray-100">
+          <button onclick="setLanguage('fr')" class="flex items-center w-full px-3 py-2 hover:bg-[#F9F7F2] dark:hover:bg-[#253630] space-x-2 rtl:space-x-reverse">
+            <span>🇫🇷</span>
+            <span>Français</span>
+          </button>
+          <button onclick="setLanguage('ar')" class="flex items-center w-full px-3 py-2 hover:bg-[#F9F7F2] dark:hover:bg-[#253630] space-x-2 rtl:space-x-reverse text-right">
+            <span>🇲🇦</span>
+            <span class="font-arabic">العربية</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Boutons d'Authentification -->
+      <a href="connexion.html" data-i18n="nav-login" class="hidden sm:inline-block px-3.5 py-1 text-xs font-semibold rounded-full border border-white/70 hover:bg-white hover:text-[#1D4E3E] transition-all text-center">Connexion</a>
+      <button data-i18n="nav-register" class="px-3.5 py-1 text-xs font-semibold rounded-full bg-[#D95D26] hover:bg-orange-600 text-white transition-all shadow-md">Inscription</button>
+    </div>
+  </nav>
+
+  <!-- Menu Mobile (Déroulant) -->
+  <div id="mobile-menu" class="hidden md:hidden mt-2 bg-[#1D4E3E] text-white rounded-2xl p-4 shadow-xl border border-[#D95D26]/40 flex flex-col space-y-3 text-sm font-medium">
+    <a href="home.html" data-i18n="nav-home" class="nav-link text-white hover:text-[#D95D26] transition-colors py-1">Accueil</a>
+    <a href="#objets-perdus" onclick="setActiveNav(this); toggleMobileMenu()" data-i18n="nav-lost" class="nav-link text-white hover:text-[#D95D26] transition-colors py-1">Objets perdus</a>
+    <a href="#objets-trouves" onclick="setActiveNav(this); toggleMobileMenu()" data-i18n="nav-found" class="nav-link text-white hover:text-[#D95D26] transition-colors py-1">Objets trouvés</a>
+    <a href="#apropos" onclick="setActiveNav(this); toggleMobileMenu()" data-i18n="nav-about" class="nav-link text-white hover:text-[#D95D26] transition-colors py-1">A propos</a>
+  </div>
+</header>
 
   <!-- BANNIÈRE HERO -->
   <section id="accueil" class="mt-6 w-full bg-[#1D4E3E] text-white py-12 px-4 sm:px-6 relative overflow-hidden border-y border-[#D95D26]/30">
@@ -205,7 +205,7 @@ s<!DOCTYPE html>
                 <input 
                   type="email" 
                   required 
-                  placeholder="nom.prenom@ced.uca.ma"
+                  placeholder="nom.prenom@uca.ac.ma"
                   class="w-full px-4 py-3 rounded-2xl bg-gray-50 dark:bg-[#141f1c] border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#1D4E3E] transition-all"
                 />
               </div>

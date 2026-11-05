@@ -1,7 +1,7 @@
 // Dictionnaire des traductions (FR / AR)
 const translations = {
   fr: {
-    "brand-name": "Foundlets",
+    "brand-name": "Foundlt",
     "nav-home": "Accueil",
     "nav-lost": "Objets perdus",
     "nav-found": "Objets trouvés",
@@ -42,7 +42,7 @@ const translations = {
     "footer-contact": "Contactez-nous"
   },
   ar: {
-    "brand-name": "Foundlets",
+    "brand-name": "Foundlt",
     "nav-home": "الرئيسية",
     "nav-lost": "الأغراض المفقودة",
     "nav-found": "الأغراض المعثور عليها",
