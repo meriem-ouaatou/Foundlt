@@ -1,0 +1,44 @@
+:root {
+  --background: #F9F7F2;
+  --foreground: #1D1D1D;
+  --primary-orange: #D95D26;
+  --primary-found: #1D4E3E;
+  --muted-foreground: #6B7280;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: 'Inter', 'Tajawal', sans-serif;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* Thème Sombre (Dark Mode) */
+.dark body {
+  background-color: #121816;
+  color: #F9F7F2;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: #1D4E3E;
+  border-radius: 4px;
+}
+
+/* Style Hover du Menu Déroulant Formulaire */
+.dropdown-item:hover {
+  background-color: #1D4E3E;
+  color: #FFFFFF !important;
+}
+
+/* Style de l'élément cliqué dans la navbar */
+.active-nav {
+  color: #D95D26 !important;
+  font-weight: 700;
+}
