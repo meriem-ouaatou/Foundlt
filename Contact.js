@@ -1,13 +1,12 @@
-// Dictionnaire des traductions (FR / AR)
+// // Dictionnaire des traductions (FR / AR)
 const translations = {
   fr: {
     "brand-name": "Foundlt",
     "nav-home": "Accueil",
     "nav-lost": "Objets perdus",
     "nav-found": "Objets trouvés",
-    "nav-about": "A propos",
-    "nav-login": "Connexion",
-    "nav-register": "Inscription",
+    "nav-contact": "Contact",
+    "nav-publish": "Déclarer",
     "hero-tagline": "BESOIN D'AIDE ?",
     "hero-title": "Contactez le Support",
     "hero-sub": "Signalez un objet ou demandez une restitution. Notre équipe administrative vous répond sous 24h.",
@@ -30,25 +29,38 @@ const translations = {
     "form-msg-label": "Votre message",
     "form-msg-ph": "Précisez le lieu, l'heure et la description de l'objet...",
     "form-submit-btn": "Envoyer le message",
+    "privacy-badge": "PROTECTION DES DONNÉES",
+    "privacy-title": "Politique de Confidentialité",
+    "privacy-item1-title": "🔒 Données Collectées",
+    "privacy-item1-desc": "Seuls votre nom complet, e-mail universitaire (@uca.ac.ma) et les descriptions d'objets sont demandés pour traiter vos requêtes.",
+    "privacy-item2-title": "🎯 Usage Exclusif",
+    "privacy-item2-desc": "Vos données servent uniquement au bureau des objets perdus pour vérifier votre identité lors de la restitution.",
+    "privacy-item3-title": "🛡️ Partage & Sécurité",
+    "privacy-item3-desc": "Vos informations personnelles ne sont jamais vendues ni cédées à des tiers à des fins commerciales.",
+    "privacy-item4-title": "✏️ Vos Droits",
+    "privacy-item4-desc": "Vous pouvez demander la modification ou suppression de vos données en contactant support@foundlt-fssm.ma.",
     "map-badge": "CAMPUS MARRAKECH",
-    "map-title": "Localisation de la Faculté des Sciences Semlalia (FSS)",
+    "map-title": "Localisation de la Faculté des Sciences Semlalia (FSSM)",
     "map-btn": "Ouvrir dans Google Maps ↗",
     "map-info-1": "Bd. Prince My Abdellah, B.P. 2390, Marrakech",
     "map-info-2": "Bureau des Objets Perdus : Bloc Administratif",
     "map-info-3": "Carte d'étudiant requise pour la restitution",
-    "footer-text": "© 2026 Foundlets - Faculté des Sciences Semlalia Marrakech. Tous droits réservés.",
+    "footer-text": "© 2026 Foundlt - Faculté des Sciences Semlalia Marrakech. Tous droits réservés.",
     "footer-privacy": "Confidentialité",
     "footer-faq": "FAQ",
-    "footer-contact": "Contactez-nous"
+    "footer-contact": "Contactez-nous",
+    "footer-nav-title": "Navigation",
+    "footer-found-title": "Une trouvaille ?",
+    "footer-mission": "La solution solidaire pour connecter les étudiants et retrouver plus facilement les objets égarés dans l'enceinte de la faculté.",
+    "footer-found-desc": "Vous avez mis la main sur un objet oublié dans un amphi ou la bibliothèque ?"
   },
   ar: {
     "brand-name": "Foundlt",
     "nav-home": "الرئيسية",
     "nav-lost": "الأغراض المفقودة",
     "nav-found": "الأغراض المعثور عليها",
-    "nav-about": "حول الموقع",
-    "nav-login": "تسجيل الدخول",
-    "nav-register": "إنشاء حساب",
+    "nav-contact": "اتصل بنا",
+    "nav-publish": "إبلاغ",
     "hero-tagline": "هل تحتاج إلى مساعدة؟",
     "hero-title": "الاتصال بالدعم",
     "hero-sub": "أبلغ عن غرض مفقود أو اطلب استرجاعه. يجيب فريقنا الإداري في غضون 24 ساعة.",
@@ -71,22 +83,100 @@ const translations = {
     "form-msg-label": "رسالتك",
     "form-msg-ph": "حدد المكان، الوقت، ووصف الغرض...",
     "form-submit-btn": "إرسال الرسالة",
+    "privacy-badge": "حماية البيانات",
+    "privacy-title": "سياسة الخصوصية",
+    "privacy-item1-title": "🔒 البيانات المجمعة",
+    "privacy-item1-desc": "يطلب فقط اسمك الكامل، البريد الجامعي (@uca.ac.ma) ووصف الأغراض لمعالجة طلباتك.",
+    "privacy-item2-title": "🎯 الاستخدام الحصري",
+    "privacy-item2-desc": "تستخدم بياناتك فقط من طرف مكتب الأغراض المفقودة للتحقق من هويتك عند الاسترجاع.",
+    "privacy-item3-title": "🛡️ المشاركة والأمان",
+    "privacy-item3-desc": "لا يتم بيع أو مشاركة معلوماتك الشخصية مطلقاً مع أي طرف ثالث لأغراض تجارية.",
+    "privacy-item4-title": "✏️ حقوقك",
+    "privacy-item4-desc": "يمكنك طلب تعديل أو حذف بياناتك في أي وقت عبر التواصل مع support@foundlt-fssm.ma.",
     "map-badge": "المجمع الجامعي مراكش",
-    "map-title": "موقع كلية العلوم السملالية (FSS)",
+    "map-title": "موقع كلية العلوم السملالية (FSSM)",
     "map-btn": "الفتح في خرائط جوجل ↗",
     "map-info-1": "شارع الأمير مولاي عبد الله، ص.ب 2390، مراكش",
     "map-info-2": "مكتب الأغراض المفقودة: الجناح الإداري",
     "map-info-3": "بطاقة الطالب ضرورية لاستلام الأغراض",
-    "footer-text": "© 2026 Foundlets - كلية العلوم السملالية مراكش. جميع الحقوق محفوظة.",
+    "footer-text": "© 2026 Foundlt - كلية العلوم السملالية مراكش. جميع الحقوق محفوظة.",
     "footer-privacy": "سياسة الخصوصية",
     "footer-faq": "الأسئلة الشائعة",
-    "footer-contact": "اتصل بنا"
+    "footer-contact": "اتصل بنا",
+    "footer-nav-title": "التنقل",
+    "footer-found-title": "هل عثرت على شيء؟",
+    "footer-mission": "الحل التضامني لربط الطلاب والعثور بسهولة أكبر على الأغراض المفقودة داخل حرم الكلية.",
+    "footer-found-desc": "هل وجدت غرضاً منسياً في مدرج أو في المكتبة؟"
   }
 };
 
 let currentLang = 'fr';
 
-// Exécution au chargement complet du DOM
+function setLanguage(lang) {
+  currentLang = lang;
+  const elements = document.querySelectorAll('[data-i18n]');
+  
+  elements.forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (translations[lang] && translations[lang][key]) {
+      el.textContent = translations[lang][key];
+    }
+  });
+
+  const placeholders = document.querySelectorAll('[data-i18n-ph]');
+  placeholders.forEach(el => {
+    const key = el.getAttribute('data-i18n-ph');
+    if (translations[lang] && translations[lang][key]) {
+      el.placeholder = translations[lang][key];
+    }
+  });
+
+  const flagSpan = document.getElementById('current-flag');
+  const langTextSpan = document.getElementById('current-lang-text');
+  
+  if (lang === 'ar') {
+    if (flagSpan) flagSpan.textContent = '🇲🇦';
+    if (langTextSpan) langTextSpan.textContent = 'AR';
+    document.documentElement.setAttribute('dir', 'rtl');
+    document.documentElement.setAttribute('lang', 'ar');
+  } else {
+    if (flagSpan) flagSpan.textContent = '🇫🇷';
+    if (langTextSpan) langTextSpan.textContent = 'FR';
+    document.documentElement.setAttribute('dir', 'ltr');
+    document.documentElement.setAttribute('lang', 'fr');
+  }
+
+  const langMenu = document.getElementById('lang-menu');
+  if (langMenu) langMenu.classList.add('hidden');
+}
+
+function toggleDropdown() {
+  const dropdown = document.getElementById('custom-dropdown');
+  if (dropdown) dropdown.classList.toggle('hidden');
+}
+
+function selectOption(optionKey) {
+  const selectedTextSpan = document.getElementById('selected-option-text');
+  if (selectedTextSpan) {
+    selectedTextSpan.setAttribute('data-i18n', optionKey);
+    selectedTextSpan.textContent = translations[currentLang][optionKey];
+  }
+  toggleDropdown();
+}
+
+function scrollToSection(sectionId) {
+  const section = document.getElementById(sectionId);
+  if (section) {
+    section.scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+function handleFormSubmit(event) {
+  event.preventDefault();
+  alert(currentLang === 'ar' ? "تم إرسال رسالتك بنجاح! سنرد عليك قريباً." : "Votre message a été envoyé avec succès ! Nous vous répondrons bientôt.");
+  event.target.reset();
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   const langBtn = document.getElementById('lang-btn');
   const langMenu = document.getElementById('lang-menu');
@@ -96,7 +186,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const darkIcon = document.getElementById('theme-icon-dark');
   const lightIcon = document.getElementById('theme-icon-light');
 
-  // 1. Bouton de langue
   if (langBtn && langMenu) {
     langBtn.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -104,7 +193,12 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 2. Bouton mode sombre / clair
+  window.addEventListener('click', () => {
+    if (langMenu && !langMenu.classList.contains('hidden')) {
+      langMenu.classList.add('hidden');
+    }
+  });
+
   if (themeBtn) {
     themeBtn.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -115,96 +209,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 3. Menu Burger Mobile
   if (menuBtn && mobileMenu) {
-    menuBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
+    menuBtn.addEventListener('click', () => {
       mobileMenu.classList.toggle('hidden');
     });
   }
-
-  // 4. Fermeture globale des menus au clic extérieur
-  window.addEventListener('click', (e) => {
-    const customDrop = document.getElementById('custom-dropdown');
-    if (customDrop && !e.target.closest('#dropdown-btn')) {
-      customDrop.classList.add('hidden');
-    }
-    if (langMenu && !e.target.closest('#lang-btn')) {
-      langMenu.classList.add('hidden');
-    }
-    if (mobileMenu && !e.target.closest('#menu-btn') && !e.target.closest('#mobile-menu')) {
-      mobileMenu.classList.add('hidden');
-    }
-  });
 });
-
-// Fonction de changement de langue
-function setLanguage(lang) {
-  currentLang = lang;
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-
-  const currentFlag = document.getElementById('current-flag');
-  const currentLangText = document.getElementById('current-lang-text');
-
-  if (currentFlag) currentFlag.innerText = lang === 'fr' ? '🇫🇷' : '🇲🇦';
-  if (currentLangText) currentLangText.innerText = lang.toUpperCase();
-
-  // Traduction des textes
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const key = el.getAttribute('data-i18n');
-    if (translations[lang] && translations[lang][key]) {
-      el.innerText = translations[lang][key];
-    }
-  });
-
-  // Traduction des placeholders
-  document.querySelectorAll('[data-i18n-ph]').forEach(el => {
-    const key = el.getAttribute('data-i18n-ph');
-    if (translations[lang] && translations[lang][key]) {
-      el.setAttribute('placeholder', translations[lang][key]);
-    }
-  });
-
-  const langMenu = document.getElementById('lang-menu');
-  if (langMenu) langMenu.classList.add('hidden');
-}
-
-// Menu Déroulant du Formulaire
-function toggleDropdown() {
-  const drop = document.getElementById('custom-dropdown');
-  if (drop) drop.classList.toggle('hidden');
-}
-
-function selectOption(key) {
-  const selectedText = document.getElementById('selected-option-text');
-  const drop = document.getElementById('custom-dropdown');
-  if (selectedText) selectedText.innerText = translations[currentLang][key];
-  if (drop) drop.classList.add('hidden');
-}
-
-// Gestion du menu mobile (fermeture au clic sur un lien)
-function toggleMobileMenu() {
-  const mobileMenu = document.getElementById('mobile-menu');
-  if (mobileMenu) {
-    mobileMenu.classList.add('hidden');
-  }
-}
-
-// Navigation active au clic
-function setActiveNav(element) {
-  document.querySelectorAll('.nav-link').forEach(link => {
-    link.classList.remove('active-nav');
-    link.style.color = '';
-  });
-  element.classList.add('active-nav');
-  element.style.color = '#D95D26';
-}
-
-// Soumission du formulaire
-function handleFormSubmit(e) {
-  e.preventDefault();
-  const msg = currentLang === 'ar' ? 'تم إرسال رسالتك بنجاح!' : 'Votre message a été envoyé avec succès !';
-  alert(msg);
-  e.target.reset();
-}

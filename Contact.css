@@ -42,3 +42,204 @@ body {
   color: #D95D26 !important;
   font-weight: 700;
 }
+
+/* Animation de Bordure Orange */
+@keyframes borderPulse {
+  0% {
+    border-color: #D95D26;
+    box-shadow: 0 0 6px rgba(217, 93, 38, 0.4);
+  }
+  50% {
+    border-color: #ff7b42;
+    box-shadow: 0 0 16px rgba(217, 93, 38, 0.85);
+  }
+  100% {
+    border-color: #D95D26;
+    box-shadow: 0 0 6px rgba(217, 93, 38, 0.4);
+  }
+}
+
+.animated-border {
+  animation: borderPulse 2.5s infinite ease-in-out;
+}
+
+/* --- DESIGN DU FOOTER --- */
+footer {
+    position: relative;
+    background-color: #163B30;
+    color: #F9F7F2;
+    padding-top: 80px;
+    padding-bottom: 30px;
+    overflow: hidden;
+}
+
+/* Vague SVG animée en haut du footer */
+.wave-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+}
+
+.wave-container svg {
+    position: relative;
+    display: block;
+    width: calc(100% + 1.3px);
+    height: 60px;
+}
+
+.wave-container .shape-fill {
+    fill: var(--background);
+}
+
+/* Contenu du footer */
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    position: relative;
+    z-index: 2;
+}
+
+.footer-col h3 {
+    font-size: 1.2rem;
+    margin-bottom: 16px;
+    color: #F9F7F2;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.footer-col h3 span {
+    color: var(--primary-orange);
+}
+
+.footer-col p, .footer-col ul {
+    font-size: 0.95rem;
+    color: #d1d5db;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.footer-col ul li {
+    margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+    color: #d1d5db;
+    text-decoration: none;
+    transition: color 0.3s ease, padding-left 0.3s ease;
+    display: inline-block;
+}
+
+/* Animation au survol des liens */
+.footer-col ul li a:hover {
+    color: var(--primary-orange);
+    padding-left: 6px;
+}
+
+/* Bouton d'action rapide dans le footer */
+.footer-btn {
+    display: inline-block;
+    background-color: var(--primary-orange);
+    color: #F9F7F2;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 12px;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.footer-btn:hover {
+    background-color: #c44f1e;
+    transform: translateY(-2px);
+}
+
+/* Bas de footer (Copyright) */
+.footer-bottom {
+    max-width: 1200px;
+    margin: 50px auto 0 auto;
+    padding: 20px 24px 0 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    font-size: 0.85rem;
+    color: #9ca3af;
+    position: relative;
+    z-index: 2;
+}
+
+.footer-bottom-links {
+    display: flex;
+    gap: 20px;
+}
+
+.footer-bottom-links a {
+    color: #9ca3af;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.footer-bottom-links a:hover {
+    color: #F9F7F2;
+}
+/* --- ANIMATION DE LA VAGUE DU FOOTER --- */
+@keyframes waveAnimation {
+    0% {
+        transform: translateX(0);
+    }
+    50% {
+        transform: translateX(-25%);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.wave-container svg {
+    /* Permet d'élargir le SVG pour qu'il puisse défiler en boucle sans coupure */
+    width: 200%;
+    animation: waveAnimation 8s cubic-bezier(0.36, 0.45, 0.63, 0.53) infinite;
+}
+/* --- EFFET DE LUEUR PULSÉE ET REBOND --- */
+
+@keyframes pulseGlow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(217, 93, 38, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(217, 93, 38, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(217, 93, 38, 0);
+  }
+}
+
+/* Classe à appliquer pour faire pulser une lueur autour d'un élément */
+.pulse-glow-effect {
+  animation: pulseGlow 2s infinite;
+}
+
+/* Effet de rebond fluide au clic ou au survol */
+.smooth-bounce {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.smooth-bounce:hover {
+  transform: scale(1.08);
+}
+
+.smooth-bounce:active {
+  transform: scale(0.95);
+}
