@@ -1,128 +1,104 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Foundlets | Connexion</title>
-    <link rel="stylesheet" href="styleConnexion.css">
+    <title>Foundlets - Connexion</title>
+    <link rel="stylesheet" href="connexion.css">
 </head>
+
 <body>
 
-    <header class="header">
-        <a href="#" class="logo">
-            <span class="logo-icon">⌕</span>
-            <span>
-                <strong>Foundlets</strong>
-                <small>Lost & Found · University</small>
-            </span>
-        </a>
-        <p class="header-text">Ensemble pour retrouver ce qui compte</p>
-    </header>
+    <div class="container">
 
-    <main class="main-container">
+        <div class="login-box">
 
-        <section class="welcome-section">
-            <p class="subtitle">Bienvenue sur Foundlets</p>
-
-            <h1>Un objet perdu<br>peut toujours<br>se retrouver...</h1>
-
-            <p class="description">
-                Foundlets est la plateforme de la faculté
-                qui facilite la recherche des objets perdus
-                et trouvés.
-            </p>
-
-            <div class="faculty-image">
-                <img src="connexionImage.png" alt="Faculté des Sciences Semlalia">
+            <div class="logo">
+                <h1>Foundlets</h1>
+                <p>Université Cadi Ayyad</p>
             </div>
 
-            <div class="features">
-                <div class="feature">
-                    <span class="feature-icon">✓</span>
-                    <div>
-                        <h3>Simple</h3>
-                        <p>Signalez en quelques clics</p>
-                    </div>
-                </div>
-
-                <div class="feature">
-                    <span class="feature-icon">♧</span>
-                    <div>
-                        <h3>Solidaire</h3>
-                        <p>Une communauté engagée</p>
-                    </div>
-                </div>
-
-                <div class="feature">
-                    <span class="feature-icon">❧</span>
-                    <div>
-                        <h3>Pour tous</h3>
-                        <p>Une plateforme étudiante</p>
-                    </div>
-                </div>
+            <div class="tabs">
+                <button id="loginTab" class="active">Login</button>
+                <button id="signupTab">Sign Up</button>
             </div>
-        </section>
 
-        <section class="login-section">
-            <div class="login-card">
-                <div class="plant-icon">❧</div>
+            <!-- LOGIN FORM -->
 
-                <h2>Connexion</h2>
+            <form id="loginForm">
 
-                <p class="login-description">
-                    Connectez-vous avec votre email universitaire
-                    pour accéder à votre compte.
+                <h2>Welcome Back!</h2>
+                <p>Connectez-vous à votre compte.</p>
+
+                <label>Email universitaire</label>
+                <input type="email" id="loginEmail"
+                    placeholder="nom@uca.ac.ma" required>
+
+                <label>Password</label>
+                <input type="password" id="loginPassword"
+                    placeholder="Votre mot de passe" required>
+
+                <a href="#" class="forgot">Forgot Password?</a>
+
+                <button type="submit" class="main-btn">
+                    Login
+                </button>
+
+                <p class="switch">
+                    Don't have an account?
+                    <a href="#" id="goSignup">Sign Up</a>
                 </p>
 
-                <form id="loginForm">
-                    <label for="email">Email universitaire</label>
-                    <input
-                        type="email"
-                        id="email"
-                        placeholder="nom@uca.ac.ma"
-                        pattern="[A-Za-z0-9._%+-]+@uca\.ac\.ma"
-                        title="Utilisez votre adresse universitaire se terminant par @uca.ac.ma"
-                        required
-                    >
+            </form>
 
-                    <label for="password">Mot de passe</label>
-                    <input
-                        type="password"
-                        id="password"
-                        placeholder="Votre mot de passe"
-                        required
-                    >
 
-                    <div class="remember">
-                        <input type="checkbox" id="remember">
-                        <label for="remember">Se souvenir de moi</label>
-                    </div>
+            <!-- SIGNUP FORM -->
 
-                    <button type="submit">
-                        Se connecter <span>→</span>
-                    </button>
+            <form id="signupForm" style="display:none;">
 
-                    <p id="message"></p>
-                </form>
+                <h2>Create Account</h2>
+                <p>Rejoignez la communauté Foundlets.</p>
 
-                <a href="#" class="forgot-password">Mot de passe oublié ?</a>
+                <label>First Name</label>
+                <input type="text" id="firstName"
+                    placeholder="First name" required>
 
-                <p class="student-note">
-                    🔒 Accès réservé aux étudiants de la faculté
+                <label>Last Name</label>
+                <input type="text" id="lastName"
+                    placeholder="Last name" required>
+
+                <label>University Email</label>
+                <input type="email" id="signupEmail"
+                    placeholder="nom@uca.ac.ma" required>
+
+                <label>Password</label>
+                <input type="password" id="signupPassword"
+                    placeholder="Minimum 6 characters" required>
+
+                <label>Confirm Password</label>
+                <input type="password" id="confirmPassword"
+                    placeholder="Confirm password" required>
+
+                <button type="submit" class="main-btn">
+                    Create Account
+                </button>
+
+                <p class="switch">
+                    Already have an account?
+                    <a href="#" id="goLogin">Login</a>
                 </p>
+
+            </form>
+
+            <div class="footer">
+                © 2026 Foundlets - Tout les droit sont réserver
             </div>
-        </section>
 
-    </main>
+        </div>
 
-    <footer class="footer">
-        <strong>❧ Foundlets</strong>
-        <p>Un objet perdu aujourd'hui, retrouvé demain.</p>
-        <span>© 2026 · Faculté</span>
-    </footer>
+    </div>
 
-    <script src="scriptConnexion.js"></script>
+    <script src="connexion.js"></script>
+
 </body>
 </html>
-

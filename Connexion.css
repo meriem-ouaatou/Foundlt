@@ -1,0 +1,169 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+/* الصفحة كاملة */
+body {
+    min-height: 100vh;
+    margin: 0;
+    background-image: url("connexion.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+
+    padding: 30px 5%;
+    box-sizing: border-box;
+}
+
+/* تصغير عرض المستطيل قليلاً */
+.container {
+    width: 100%;
+    max-width: 460px;
+    margin-left: 5%;
+    margin-right: auto;
+}
+
+/* بيج فاتح قريب للأبيض */
+.login-box {
+    background-color: #fffaf0;
+    padding: 22px;
+    border-radius: 15px;
+    box-sizing: border-box;
+}
+
+/* الفوتر لتحت */
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    padding: 12px;
+    color: white;
+    background: rgba(0, 0, 0, 0.25);
+}
+
+
+
+
+
+.logo {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.logo h1 {
+    color: #26734d;
+    font-size: 32px;
+}
+
+.logo p {
+    color: #777;
+    margin-top: 5px;
+}
+
+.tabs {
+    display: flex;
+    margin-bottom: 25px;
+    background: #edf4ef;
+    border-radius: 8px;
+    padding: 4px;
+}
+
+.tabs button {
+    width: 50%;
+    border: none;
+    padding: 12px;
+    cursor: pointer;
+    background: transparent;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+.tabs button.active {
+    background: #26734d;
+    color: white;
+}
+
+form h2 {
+    color: #26734d;
+    margin-bottom: 8px;
+}
+
+form > p {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin: 13px 0 7px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #444;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #26734d;
+}
+
+.forgot {
+    display: block;
+    text-align: right;
+    margin-top: 12px;
+    color: #26734d;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.main-btn {
+    width: 100%;
+    padding: 13px;
+    margin-top: 22px;
+    background: #26734d;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.main-btn:hover {
+    background: #1d5b3c;
+}
+
+.switch {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 13px;
+}
+
+.switch a {
+    color: #26734d;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+
+
+@media (max-width: 480px) {
+    .login-box {
+        padding: 25px 20px;
+    }
+}
