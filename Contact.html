@@ -1,127 +1,132 @@
 <!DOCTYPE html>
-<html lang="fr" dir="ltr" class="scroll-smooth">
+<html lang="fr" dir="ltr" data-auth="out" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Foundlt - Support & Restitution</title>
-  
-  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Google Fonts -->
+  <script>tailwind.config = { darkMode: 'class' };</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
-  <!-- Fichier CSS externe -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Tajawal:wght@400;500;700&family=Marcellus&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="Contact.css" />
+  <style>
+    /* Notification de confirmation */
+    .toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 24px); opacity: 0; pointer-events: none; z-index: 200;
+      display: flex; align-items: center; gap: 14px; min-width: 280px; max-width: 90vw; padding: 14px 18px; border-radius: 12px;
+      background: rgba(22,59,48,.94); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,.16); color: #F9F7F2; box-shadow: 0 20px 40px rgba(0,0,0,.28);
+      transition: opacity .3s ease, transform .4s cubic-bezier(.34,1.56,.64,1); }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+    .toast-icon { width: 36px; height: 36px; border-radius: 50%; background: #D95D26; color: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .toast-title { font-weight: 700; font-size: .95rem; }
+    .toast-text { font-size: .85rem; color: rgba(249,247,242,.75); margin-top: 2px; }
+    .toast-close { margin-inline-start: auto; background: none; border: none; color: rgba(249,247,242,.6); font-size: 1.4rem; line-height: 1; cursor: pointer; padding: 0 4px; }
+    .toast-close:hover { color: #fff; }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between selection:bg-brandOrange selection:text-white">
+<body class="min-h-screen flex flex-col justify-between selection:bg-[#D95D26] selection:text-white">
 
-<!-- HEADER / NAVBAR -->
-<header class="sticky top-0 z-50 pt-4 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Plus+Jakarta+Sans:wght@500;600&display=swap" rel="stylesheet">
+<div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
 
-  <nav class="bg-[#1D4E3E] text-[#F4EFEA] rounded-full px-4 py-2.5 border-2 animated-border flex items-center justify-between transition-all duration-300">
-    
-    <div class="flex items-center space-x-3 rtl:space-x-reverse">
-      <!-- Bouton Menu Burger (Mobile) -->
-      <button id="menu-btn" type="button" class="md:hidden p-2 rounded-full border border-emerald-600/40 hover:bg-[#163e31] transition-colors focus:outline-none">
-        <svg class="w-5 h-5 text-[#F4EFEA]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-        </svg>
+<div class="nav-shell">
+  <header class="nav-glass">
+
+    <a class="logo" href="home.html" aria-label="Foundlt">F<svg class="lens" viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="20" cy="20" r="14.5" fill="none" stroke="#D95D26" stroke-width="5"/>
+      <path d="M12.5 17.5a8.5 8.5 0 0 1 6-5" fill="none" stroke="#D95D26" stroke-width="2.6" stroke-linecap="round" opacity=".55"/>
+      <line class="handle" x1="31" y1="31" x2="43" y2="43" stroke-width="6.5" stroke-linecap="round"/>
+    </svg>und<span class="it">lt</span></a>
+
+    <nav class="main-nav desktop-only">
+      <a href="home.html" class="nav-link" data-i18n="nav-home">Accueil</a>
+      <a href="#objets-perdus" class="nav-link" data-i18n="nav-lost">Objets perdus</a>
+      <a href="#objets-trouves" class="nav-link" data-i18n="nav-found">Objets trouvés</a>
+      <a href="javascript:void(0)" onclick="scrollToSection('contact-section')" class="nav-link active" data-i18n="nav-contact">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-button" id="theme-toggle" title="Thème" aria-label="Thème">
+        <svg id="theme-icon" width="18" height="18" viewBox="0 0 20 20" fill="currentColor"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
       </button>
 
-      <!-- Logo -->
-      <a href="home.html" class="flex items-center space-x-3 rtl:space-x-reverse group">
-          <div style="width: 45px; height: 45px;" class="rounded-full overflow-hidden bg-white/15 smooth-bounce flex items-center justify-center shrink-0 shadow-lg">
-            <img src="logo.jpeg" alt="Foundlt Logo" style="width: 100%; height: 100%; object-fit: cover;" />
-          </div>
-          <span class="font-bold tracking-wide transition-colors group-hover:text-[#D95D26]" style="font-family: 'French Script MT', 'Brush Script MT', cursive; font-size: 28px; color: var(--background);" data-i18n="brand-name">Foundlt</span>
-      </a>
-    </div>
-
-    <!-- Menu Liens (Desktop) -->
-    <div class="hidden md:flex items-center space-x-6 rtl:space-x-reverse text-sm font-semibold font-['Plus_Jakarta_Sans',sans-serif]">
-      <a href="home.html" data-i18n="nav-home" class="nav-link text-[#F4EFEA] hover:text-[#D95D26] transition-colors">Accueil</a>
-      <a href="#objets-perdus" onclick="setActiveNav(this)" data-i18n="nav-lost" class="nav-link text-[#F4EFEA] hover:text-[#D95D26] transition-colors">Objets perdus</a>
-      <a href="#objets-trouves" onclick="setActiveNav(this)" data-i18n="nav-found" class="nav-link text-[#F4EFEA] hover:text-[#D95D26] transition-colors">Objets trouvés</a>
-      <a href="javascript:void(0)" onclick="scrollToSection('contact-section')" data-i18n="nav-contact" class="nav-link text-[#F4EFEA] hover:text-[#D95D26] transition-colors">Contact</a>
-    </div>
-
-    <!-- Contrôles Droite -->
-    <div class="flex items-center space-x-3 rtl:space-x-reverse">
-      
-      <!-- Toggle Dark Mode -->
-      <button id="theme-toggle" class="p-2 rounded-full border border-emerald-600/40 text-[#F4EFEA] hover:bg-[#163e31] hover:text-[#D95D26] transition-colors focus:outline-none" title="Changer le thème">
-        <svg id="theme-icon-dark" class="w-4 h-4 text-amber-300 hidden" fill="currentColor" viewBox="0 0 20 20">
-          <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 100 2h1z"/>
-        </svg>
-        <svg id="theme-icon-light" class="w-4 h-4 text-amber-300" fill="currentColor" viewBox="0 0 20 20">
-          <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/>
-        </svg>
-      </button>
-
-      <!-- Sélecteur de Langues -->
-      <div class="relative">
-        <button id="lang-btn" type="button" class="flex items-center space-x-1.5 rtl:space-x-reverse px-2.5 py-1 text-xs font-semibold rounded-full border border-emerald-600/45 text-[#F4EFEA] hover:bg-[#163e31] hover:text-[#D95D26] transition-colors focus:outline-none font-['Plus_Jakarta_Sans',sans-serif]">
-          <span id="current-flag">🇫🇷</span>
+      <div class="lang-wrapper">
+        <button class="lang-btn" id="lang-btn" type="button">
           <span id="current-lang-text">FR</span>
-          <svg class="w-3 h-3 text-[#F4EFEA]/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-          </svg>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" opacity=".7"><path d="m6 9 6 6 6-6"/></svg>
         </button>
-        
-        <div id="lang-menu" class="hidden absolute right-0 rtl:right-auto rtl:left-0 mt-2 w-32 bg-white dark:bg-[#1a2622] rounded-xl shadow-xl border border-gray-200 dark:border-gray-700 py-1 text-xs font-medium z-50 text-gray-800 dark:text-gray-100">
-          <button onclick="setLanguage('fr')" class="flex items-center w-full px-3 py-2 hover:bg-[#F9F7F2] dark:hover:bg-[#253630] space-x-2 rtl:space-x-reverse">
-            <span>🇫🇷</span>
-            <span>Français</span>
-          </button>
-          <button onclick="setLanguage('ar')" class="flex items-center w-full px-3 py-2 hover:bg-[#F9F7F2] dark:hover:bg-[#253630] space-x-2 rtl:space-x-reverse text-right">
-            <span>🇲🇦</span>
-            <span class="font-arabic">العربية</span>
-          </button>
+        <div class="pop lang-menu hidden" id="lang-menu">
+          <button class="menu-item" data-lang="fr">Français</button>
+          <button class="menu-item" data-lang="ar">العربية</button>
         </div>
       </div>
 
-      <!-- Bouton Profil / Compte -->
-      <a href="connexion.html" class="p-2 rounded-full border border-emerald-600/40 text-[#F4EFEA] hover:bg-[#163e31] hover:text-[#D95D26] transition-colors flex items-center justify-center" title="Mon Compte">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
-        </svg>
-      </a>
+      <div class="notification-wrapper auth-in">
+        <button class="icon-button" id="notif-trigger" aria-label="Notifications">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span class="notification-badge hidden" id="notif-badge"></span>
+        </button>
+        <div class="pop notif-popover hidden" id="notif-popover">
+          <div class="notif-header"><span class="font-bold" data-i18n="notifs">Notifications</span><button id="mark-all-read" data-i18n="markall">Tout lire</button></div>
+          <div id="notif-list"></div>
+        </div>
+      </div>
 
-      <!-- Bouton Action Principal (Declarer) -->
-        <a href="publier.html" class="px-4 py-1.5 text-xs font-semibold rounded-full bg-[#D95D26] hover:bg-orange-600 text-white transition-all shadow-md flex items-center space-x-1 font-['Plus_Jakarta_Sans',sans-serif] smooth-bounce pulse-glow-effect">
-          <span>+</span>
-          <span data-i18n="nav-publish">Déclarer</span>
-        </a>
+      <div class="profile-wrapper">
+        <button class="icon-button auth-out" id="profile-trigger" title="Mon compte" aria-label="Mon compte">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+        </button>
+        <div class="pop profile-panel auth-out hidden" id="profile-panel">
+          <div class="profile-avatar">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4.5 4.5 0 100-9 4.5 4.5 0 000 9zM4 21a8 8 0 0116 0H4z"/></svg>
+          </div>
+          <p class="profile-title" data-i18n="login">Se connecter</p>
+          <p class="profile-sub" data-i18n="signup">Créer un compte</p>
+          <a href="connexion.html" class="panel-btn primary" data-i18n="login">Se connecter</a>
+          <a href="inscription.html" class="panel-btn outline" data-i18n="signup">Créer un compte</a>
+        </div>
 
+        <button class="profile-pill auth-in" id="profile-trigger-in" aria-label="Mon compte">
+          <span class="avatar-circle"><img class="user-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=Lina" alt=""></span>
+          <span class="profile-name" data-user-name>Lina</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="pop profile-menu auth-in hidden" id="profile-menu">
+          <div class="menu-header">
+            <span class="avatar-circle"><img class="user-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=Lina" alt=""></span>
+            <div><p class="font-bold" data-user-name>Lina</p><p class="menu-email" data-user-email>lina@example.com</p></div>
+          </div>
+          <div class="menu-divider"></div>
+          <button class="menu-item" id="goto-dashboard" data-i18n="myads">Mes annonces</button>
+          <button class="menu-item text-red" id="logout-btn" data-i18n="logout">Déconnexion</button>
+        </div>
+      </div>
+
+      <a href="publier.html" class="btn-declare desktop-only"><span>+</span><span data-i18n="nav-publish">Déclarer</span></a>
+
+      <button class="mobile-burger" id="menu-btn" aria-label="Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+      </button>
     </div>
-  </nav>
+  </header>
 
-  <!-- Menu Mobile (Déroulant) -->
-  <div id="mobile-menu" class="hidden md:hidden mt-2 bg-[#1D4E3E] text-[#F4EFEA] rounded-2xl p-4 shadow-xl border border-[#D95D26]/40 flex flex-col space-y-3 text-sm font-medium font-['Plus_Jakarta_Sans',sans-serif]">
-    <a href="home.html" data-i18n="nav-home" class="nav-link text-[#F4EFEA] hover:text-[#D95D26] transition-colors py-1">Accueil</a>
-    <a href="#objets-perdus" onclick="setActiveNav(this); toggleMobileMenu()" data-i18n="nav-lost" class="nav-link text-[#F4EFEA] hover:text-[#D95D26] transition-colors py-1">Objets perdus</a>
-    <a href="#objets-trouves" onclick="setActiveNav(this); toggleMobileMenu()" data-i18n="nav-found" class="nav-link text-[#F4EFEA] hover:text-[#D95D26] transition-colors py-1">Objets trouvés</a>
-    <a href="javascript:void(0)" onclick="scrollToSection('contact-section'); toggleMobileMenu()" data-i18n="nav-contact" class="nav-link text-[#F4EFEA] hover:text-[#D95D26] transition-colors py-1">Contact</a>
+  <div class="mobile-menu hidden" id="mobile-menu">
+    <a href="home.html" class="" data-i18n="nav-home">Accueil</a>
+    <a href="#objets-perdus" class="" data-i18n="nav-lost">Objets perdus</a>
+    <a href="#objets-trouves" class="" data-i18n="nav-found">Objets trouvés</a>
+    <a href="javascript:void(0)" onclick="scrollToSection('contact-section')" class="active" data-i18n="nav-contact">Contact</a>
+    <a href="publier.html" class="btn-declare"><span>+</span><span data-i18n="nav-publish">Déclarer</span></a>
   </div>
-</header>
+</div>
 
   <!-- BANNIÈRE HERO -->
-  <section id="contact-section" class="mt-6 w-full bg-[#1D4E3E] text-white py-12 px-4 sm:px-6 relative overflow-hidden border-y border-[#D95D26]/30">
+  <section id="contact-section" class="mt-6 w-[calc(100%-2rem)] sm:w-[calc(100%-3rem)] max-w-7xl mx-auto rounded-xl bg-[#163B30] text-white py-12 px-4 sm:px-6 relative overflow-hidden border border-white/10">
     <div class="absolute -top-12 -left-12 w-48 h-48 bg-white/5 rounded-full blur-2xl pointer-events-none"></div>
     <div class="absolute -bottom-12 -right-12 w-64 h-64 bg-[#D95D26]/10 rounded-full blur-3xl pointer-events-none"></div>
-
     <div class="max-w-4xl mx-auto text-center relative z-10 space-y-3">
       <span data-i18n="hero-tagline" class="text-xs uppercase tracking-widest text-emerald-300 font-bold">BESOIN D'AIDE ?</span>
       <h1 data-i18n="hero-title" class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">Contactez le Support</h1>
-      <p data-i18n="hero-sub" class="text-emerald-100/90 text-sm sm:text-base max-w-2xl mx-auto">
-        Signalez un objet ou demandez une restitution. Notre équipe administrative vous répond sous 24h.
-      </p>
-      
+      <p data-i18n="hero-sub" class="text-emerald-100/90 text-sm sm:text-base max-w-2xl mx-auto">Signalez un objet ou demandez une restitution. Notre équipe administrative vous répond sous 24h.</p>
       <div class="pt-2 flex justify-center items-center space-x-4 rtl:space-x-reverse text-xs text-emerald-200/80 font-medium">
         <span class="flex items-center gap-1">
           <svg class="w-3.5 h-3.5 text-[#D95D26]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -139,279 +144,343 @@
   <!-- CONTENU PRINCIPAL -->
   <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10 flex-grow">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-      
-      <!-- COLONNE GAUCHE: Guide & Cartes d'information -->
+
+      <!-- Colonne gauche -->
       <div class="lg:col-span-5 space-y-6">
-        <!-- Carte Guide -->
-        <div class="bg-[#F9F7F2] dark:bg-[#1a2622] rounded-3xl p-6 sm:p-7 shadow-xl shadow-gray-200/50 dark:shadow-none border border-gray-200/60 dark:border-gray-800 relative overflow-hidden">
-          <div class="absolute -top-6 -right-6 w-24 h-24 bg-[#1D4E3E]/5 rounded-full pointer-events-none"></div>
-          
-          <h2 data-i18n="guide-title" class="text-xl font-bold mb-6 text-[#1D4E3E] dark:text-emerald-400">Guide de Restitution</h2>
-          
-          <div class="space-y-5 text-sm">
-            <div class="flex items-start space-x-3.5 rtl:space-x-reverse">
-              <span class="w-7 h-7 rounded-full bg-[#EAF3EF] text-[#1D4E3E] dark:bg-[#163e31] dark:text-emerald-300 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
-              <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
-                <span data-i18n="guide-step1-prefix">Veuillez utiliser votre</span> <strong class="text-gray-900 dark:text-white" data-i18n="guide-step1-bold">Email académique</strong>.
-              </p>
-            </div>
-            
-            <div class="flex items-start space-x-3.5 rtl:space-x-reverse">
-              <span class="w-7 h-7 rounded-full bg-[#EAF3EF] text-[#1D4E3E] dark:bg-[#163e31] dark:text-emerald-300 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
-              <p data-i18n="guide-step2" class="text-gray-700 dark:text-gray-300 leading-relaxed">
-                Décrivez précisément l'objet pour confirmer l'appartenance.
-              </p>
-            </div>
-          </div>
-        </div>
-        <!-- Cartes Infos Administratives -->
-        <div class="space-y-4">
-          <div class="bg-[#F9F7F2] dark:bg-[#1a2622] rounded-2xl p-5 shadow-md border border-gray-200/60 dark:border-gray-800 flex items-center space-x-4 rtl:space-x-reverse">
-            <div class="w-12 h-12 rounded-2xl bg-[#EAF3EF] dark:bg-[#163e31] flex items-center justify-center text-[#1D4E3E] dark:text-emerald-300 shrink-0">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-              </svg>
-            </div>
-            <div>
-              <h3 data-i18n="card1-title" class="font-bold text-gray-900 dark:text-white text-base">Horaires Administratifs</h3>
-              <p data-i18n="card1-sub" class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Lun - Ven : 09:00 - 16:30</p>
-            </div>
-          </div>
-
-          <div class="bg-white dark:bg-[#1a2622] rounded-2xl p-5 shadow-md border border-gray-100 dark:border-gray-800 flex items-center space-x-4 rtl:space-x-reverse">
-            <div class="w-12 h-12 rounded-2xl bg-[#EAF3EF] dark:bg-[#163e31] flex items-center justify-center text-[#1D4E3E] dark:text-emerald-300 shrink-0">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-              </svg>
-            </div>
-            <div>
-              <h3 data-i18n="card2-title" class="font-bold text-gray-900 dark:text-white text-base">Support Technique</h3>
-              <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">support@foundlets-fss.ma</p>
-            </div>
+        <div class="card !rounded-2xl p-5 flex items-center space-x-4 rtl:space-x-reverse">
+          <div class="icon-box"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+          <div>
+            <h3 data-i18n="card1-title" class="font-bold text-gray-900 dark:text-white text-base">Horaires Administratifs</h3>
+            <p data-i18n="card1-sub" class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Lun - Ven : 09:00 - 16:30</p>
           </div>
         </div>
 
+        <div class="card !rounded-2xl p-5 flex items-center space-x-4 rtl:space-x-reverse">
+          <div class="icon-box"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></div>
+          <div>
+            <h3 data-i18n="card2-title" class="font-bold text-gray-900 dark:text-white text-base">Support Technique</h3>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">support@foundlt-fssm.ma</p>
+          </div>
+        </div>
       </div>
 
-      <!-- COLONNE DROITE: Formulaire -->
+      <!-- Colonne droite : formulaire -->
       <div class="lg:col-span-7">
-        <div class="bg-white dark:bg-[#1a2622] rounded-3xl p-6 sm:p-8 shadow-xl shadow-gray-200/50 dark:shadow-none border border-gray-100 dark:border-gray-800">
-          
+        <div class="card p-6 sm:p-8">
           <form id="contact-form" onsubmit="handleFormSubmit(event)" class="space-y-5">
-            
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
-                <label data-i18n="form-name-label" class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-2">Nom Complet</label>
-                <input 
-                  type="text" 
-                  required 
-                  placeholder="Ahmed Bennani"
-                  data-i18n-ph="form-name-ph"
-                  class="w-full px-4 py-3 rounded-2xl bg-gray-50 dark:bg-[#141f1c] border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#1D4E3E] transition-all"
-                />
+                <label data-i18n="form-name-label" class="label">Nom Complet</label>
+                <input type="text" required placeholder="Ahmed Bennani" data-i18n-ph="form-name-ph" class="field" />
               </div>
-
               <div>
-                <label data-i18n="form-email-label" class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-2">Email Universitaire</label>
-                <input 
-                  type="email" 
-                  required 
-                  placeholder="nom.prenom@uca.ac.ma"
-                  class="w-full px-4 py-3 rounded-2xl bg-gray-50 dark:bg-[#141f1c] border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#1D4E3E] transition-all"
-                />
+                <label data-i18n="form-email-label" class="label">Email Universitaire</label>
+                <input type="email" required placeholder="nom.prenom@uca.ac.ma" class="field" />
               </div>
             </div>
 
-            <!-- Menu Déroulant Personnalisé -->
             <div>
-              <label data-i18n="form-subject-label" class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-2">Objet du message</label>
+              <label data-i18n="form-subject-label" class="label">Objet du message</label>
               <div class="relative">
-                <button 
-                  type="button" 
-                  id="dropdown-btn" 
-                  onclick="toggleDropdown()" 
-                  class="w-full px-4 py-3 rounded-2xl bg-gray-50 dark:bg-[#141f1c] border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white text-sm flex items-center justify-between focus:outline-none focus:ring-2 focus:ring-[#1D4E3E]"
-                >
+                <button type="button" id="dropdown-btn" onclick="toggleDropdown()" class="field flex items-center justify-between text-start">
                   <span id="selected-option-text" data-i18n="option-1">Suivi de récupération</span>
                   <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                 </button>
-                
                 <div id="custom-dropdown" class="hidden absolute left-0 right-0 mt-2 bg-white dark:bg-[#1a2622] rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 py-2 z-30">
-                  <div onclick="selectOption('option-1')" class="dropdown-item px-4 py-2.5 text-[#1D1D1D] dark:text-gray-100 text-sm cursor-pointer font-medium transition-colors" data-i18n="option-1">
-                    Suivi de récupération
-                  </div>
-                  <div onclick="selectOption('option-2')" class="dropdown-item px-4 py-2.5 text-[#1D1D1D] dark:text-gray-100 text-sm cursor-pointer font-medium transition-colors" data-i18n="option-2">
-                    Problème dans le site
-                  </div>
-                  <div onclick="selectOption('option-3')" class="dropdown-item px-4 py-2.5 text-[#1D1D1D] dark:text-gray-100 text-sm cursor-pointer font-medium transition-colors" data-i18n="option-3">
-                    Autre
-                  </div>
+                  <div onclick="selectOption('option-1')" class="dropdown-item px-4 py-2.5 text-[#1D1D1D] dark:text-gray-100 text-sm cursor-pointer font-medium transition-colors" data-i18n="option-1">Suivi de récupération</div>
+                  <div onclick="selectOption('option-2')" class="dropdown-item px-4 py-2.5 text-[#1D1D1D] dark:text-gray-100 text-sm cursor-pointer font-medium transition-colors" data-i18n="option-2">Problème dans le site</div>
+                  <div onclick="selectOption('option-3')" class="dropdown-item px-4 py-2.5 text-[#1D1D1D] dark:text-gray-100 text-sm cursor-pointer font-medium transition-colors" data-i18n="option-3">Autre</div>
                 </div>
               </div>
             </div>
 
             <div>
-              <label data-i18n="form-msg-label" class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-2">Votre message</label>
-              <textarea 
-                rows="4" 
-                required 
-                placeholder="Précisez le lieu, l'heure et la description de l'objet..."
-                data-i18n-ph="form-msg-ph"
-                class="w-full px-4 py-3 rounded-2xl bg-gray-50 dark:bg-[#141f1c] border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#1D4E3E] transition-all resize-none"
-              ></textarea>
+              <label data-i18n="form-msg-label" class="label">Votre message</label>
+              <textarea rows="4" required placeholder="Précisez le lieu, l'heure et la description de l'objet..." data-i18n-ph="form-msg-ph" class="field resize-none"></textarea>
             </div>
 
-            <button 
-              type="submit" 
-              data-i18n="form-submit-btn"
-              class="w-full py-3.5 px-6 rounded-2xl bg-[#1D4E3E] hover:bg-[#163e31] text-white font-bold text-sm shadow-lg shadow-[#1D4E3E]/20 hover:shadow-none transition-all duration-200 active:scale-[0.99]"
-            >
-              Envoyer le message
-            </button>
-
+            <button type="submit" data-i18n="form-submit-btn" class="w-full py-3.5 px-6 rounded-2xl bg-[#1D4E3E] hover:bg-[#163e31] text-white font-bold text-sm shadow-lg shadow-[#1D4E3E]/20 hover:shadow-none transition-all duration-200 active:scale-[0.99]">Envoyer le message</button>
           </form>
-
         </div>
       </div>
-
     </div>
 
-    <!-- SECTION CONFIDENTIALITÉ & PROTECTION DES DONNÉES -->
-    <section id="confidentialite" class="mt-12 bg-white dark:bg-[#1a2622] rounded-3xl p-6 sm:p-8 shadow-xl border border-gray-100 dark:border-gray-800">
+    <!-- CONFIDENTIALITÉ -->
+    <section id="confidentialite" class="card mt-12 p-6 sm:p-8">
       <div class="flex items-center space-x-3 rtl:space-x-reverse mb-6">
-        <div class="w-10 h-10 rounded-2xl bg-[#EAF3EF] dark:bg-[#163e31] flex items-center justify-center text-[#1D4E3E] dark:text-emerald-300 shrink-0">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-          </svg>
-        </div>
+        <div class="icon-box !w-10 !h-10"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg></div>
         <div>
           <span data-i18n="privacy-badge" class="text-xs uppercase tracking-wider text-[#D95D26] font-bold">PROTECTION DES DONNÉES</span>
           <h3 data-i18n="privacy-title" class="text-xl font-bold text-gray-900 dark:text-white mt-0.5">Politique de Confidentialité</h3>
         </div>
       </div>
-
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-gray-700 dark:text-gray-300">
-        <div class="bg-gray-50 dark:bg-[#141f1c] p-4 rounded-2xl border border-gray-100 dark:border-gray-800">
-          <h4 class="font-bold text-[#1D4E3E] dark:text-emerald-400 mb-1" data-i18n="privacy-item1-title">🔒 Données Collectées</h4>
-          <p data-i18n="privacy-item1-desc">Seuls votre nom complet, e-mail universitaire (@uca.ac.ma) et les descriptions d'objets sont demandés pour traiter vos requêtes.</p>
-        </div>
-
-        <div class="bg-gray-50 dark:bg-[#141f1c] p-4 rounded-2xl border border-gray-100 dark:border-gray-800">
-          <h4 class="font-bold text-[#1D4E3E] dark:text-emerald-400 mb-1" data-i18n="privacy-item2-title">🎯 Usage Exclusif</h4>
-          <p data-i18n="privacy-item2-desc">Vos données servent uniquement au bureau des objets perdus pour vérifier votre identité lors de la restitution.</p>
-        </div>
-
-        <div class="bg-gray-50 dark:bg-[#141f1c] p-4 rounded-2xl border border-gray-100 dark:border-gray-800">
-          <h4 class="font-bold text-[#1D4E3E] dark:text-emerald-400 mb-1" data-i18n="privacy-item3-title">🛡️ Partage & Sécurité</h4>
-          <p data-i18n="privacy-item3-desc">Vos informations personnelles ne sont jamais vendues ni cédées à des tiers à des fins commerciales.</p>
-        </div>
-
-        <div class="bg-gray-50 dark:bg-[#141f1c] p-4 rounded-2xl border border-gray-100 dark:border-gray-800">
-          <h4 class="font-bold text-[#1D4E3E] dark:text-emerald-400 mb-1" data-i18n="privacy-item4-title">✏️ Vos Droits</h4>
-          <p data-i18n="privacy-item4-desc">Vous pouvez demander la modification ou suppression de vos données en contactant <strong>support@foundlets-fss.ma</strong>.</p>
-        </div>
+        <div class="mini"><h4 class="font-bold text-[#1D4E3E] dark:text-emerald-400 mb-1" data-i18n="privacy-item1-title">🔒 Données Collectées</h4><p data-i18n="privacy-item1-desc">Seuls votre nom complet, e-mail universitaire (@uca.ac.ma) et les descriptions d'objets sont demandés pour traiter vos requêtes.</p></div>
+        <div class="mini"><h4 class="font-bold text-[#1D4E3E] dark:text-emerald-400 mb-1" data-i18n="privacy-item2-title">🎯 Usage Exclusif</h4><p data-i18n="privacy-item2-desc">Vos données servent uniquement au bureau des objets perdus pour vérifier votre identité lors de la restitution.</p></div>
+        <div class="mini"><h4 class="font-bold text-[#1D4E3E] dark:text-emerald-400 mb-1" data-i18n="privacy-item3-title">🛡️ Partage & Sécurité</h4><p data-i18n="privacy-item3-desc">Vos informations personnelles ne sont jamais vendues ni cédées à des tiers à des fins commerciales.</p></div>
+        <div class="mini"><h4 class="font-bold text-[#1D4E3E] dark:text-emerald-400 mb-1" data-i18n="privacy-item4-title">✏️ Vos Droits</h4><p data-i18n="privacy-item4-desc">Vous pouvez demander la modification ou suppression de vos données en contactant support@foundlt-fssm.ma.</p></div>
       </div>
     </section>
 
-    <!-- CARTE DE LOCALISATION (FSSM SEMLALIA) -->
-    <section class="mt-12 bg-white dark:bg-[#1a2622] rounded-3xl p-6 sm:p-8 shadow-xl border border-gray-100 dark:border-gray-800">
+    <!-- CARTE FSSM -->
+    <section class="card mt-12 p-6 sm:p-8">
       <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-6">
         <div>
           <span data-i18n="map-badge" class="text-xs uppercase tracking-wider text-[#D95D26] font-bold">CAMPUS MARRAKECH</span>
           <h3 data-i18n="map-title" class="text-xl font-bold text-gray-900 dark:text-white mt-1">Localisation de la Faculté des Sciences Semlalia (FSSM)</h3>
         </div>
-        <a 
-          href="https://maps.google.com/?q=Faculte+des+Sciences+Semlalia+Marrakech" 
-          target="_blank" 
-          rel="noopener noreferrer"
-          data-i18n="map-btn"
-          class="px-4 py-2 rounded-full border border-[#1D4E3E] text-[#1D4E3E] dark:text-emerald-300 text-xs font-bold hover:bg-[#1D4E3E] hover:text-white transition-colors"
-        >
-          Ouvrir dans Google Maps ↗
-        </a>
+        <a href="https://maps.google.com/?q=Faculte+des+Sciences+Semlalia+Marrakech" target="_blank" rel="noopener noreferrer" data-i18n="map-btn" class="px-4 py-2 rounded-full border border-[#1D4E3E] text-[#1D4E3E] dark:text-emerald-300 text-xs font-bold hover:bg-[#1D4E3E] hover:text-white transition-colors">Ouvrir dans Google Maps ↗</a>
       </div>
-
       <div class="w-full h-80 rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 shadow-inner">
-        <iframe 
-          title="FSS Semlalia Marrakech Map"
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3396.953683269411!2d-8.016335123518296!3d31.648834440815244!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xda7dcb360e20f3d%3A0x6a059b0d1e57c5a0!2sFacult%C3%A9%20des%20Sciences%20Semlalia!5e0!3m2!1sfr!2sma!4v1700000000000!5m2!1sfr!2sma" 
-          width="100%" 
-          height="100%" 
-          style="border:0;" 
-          allowfullscreen="" 
-          loading="lazy" 
-          referrerpolicy="no-referrer-when-downgrade">
-        </iframe>
+        <iframe title="FSS Semlalia Marrakech Map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3396.953683269411!2d-8.016335123518296!3d31.648834440815244!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xda7dcb360e20f3d%3A0x6a059b0d1e57c5a0!2sFacult%C3%A9%20des%20Sciences%20Semlalia!5e0!3m2!1sfr!2sma!4v1700000000000!5m2!1sfr!2sma" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
-      
-      <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-gray-600 dark:text-gray-400">
-        <div class="flex items-center space-x-2 rtl:space-x-reverse">
-          <span class="text-[#D95D26] font-bold">📍</span>
-          <span data-i18n="map-info-1">Bd. Prince My Abdellah, B.P. 2390, Marrakech</span>
-        </div>
-        <div class="flex items-center space-x-2 rtl:space-x-reverse">
-          <span class="text-[#D95D26] font-bold">🏛️</span>
-          <span data-i18n="map-info-2">Bureau des Objets Perdus : Bloc Administratif</span>
-        </div>
-        <div class="flex items-center space-x-2 rtl:space-x-reverse">
-          <span class="text-[#D95D26] font-bold">🆔</span>
-          <span data-i18n="map-info-3">Carte d'étudiant requise pour la restitution</span>
-        </div>
+      <div class="mt-4 grid grid-cols-1 gap-4 text-xs text-gray-600 dark:text-gray-400">
+        <div class="flex items-center space-x-2 rtl:space-x-reverse"><span class="text-[#D95D26] font-bold">📍</span><span data-i18n="map-info-1">Bd. Prince My Abdellah, B.P. 2390, Marrakech</span></div>
       </div>
     </section>
-
   </main>
 
-<!-- FOOTER ANIMÉ -->
+<footer class="site-footer">
+  <div class="waves" aria-hidden="true">
+    <svg viewBox="0 24 150 28" preserveAspectRatio="none">
+      <defs><path id="wave" d="M-160 44c30 0 58-18 88-18s58 18 88 18 58-18 88-18 58 18 88 18v44h-352z"/></defs>
+      <g>
+        <use href="#wave" x="48" y="0" fill="rgba(29,78,62,.35)"/>
+        <use href="#wave" x="48" y="3" fill="rgba(29,78,62,.5)"/>
+        <use href="#wave" x="48" y="5" fill="rgba(22,59,48,.7)"/>
+        <use href="#wave" x="48" y="7" fill="#163B30"/>
+      </g>
+    </svg>
+  </div>
+  <div class="footer-brand">
+    <a class="logo" href="home.html" aria-label="Foundlt">F<svg class="lens" viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="20" cy="20" r="14.5" fill="none" stroke="#D95D26" stroke-width="5"/>
+      <path d="M12.5 17.5a8.5 8.5 0 0 1 6-5" fill="none" stroke="#D95D26" stroke-width="2.6" stroke-linecap="round" opacity=".55"/>
+      <line class="handle" x1="31" y1="31" x2="43" y2="43" stroke-width="6.5" stroke-linecap="round"/>
+    </svg>und<span class="it">lt</span></a>
+  </div>
 
-          <!-- FOOTER ANIMÉ -->
- <!-- FOOTER ANIMÉ -->
-  <footer dir="ltr">
-      <!-- Vague SVG de transition unique -->
-      <div class="wave-container">
-          <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
-              <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
-          </svg>
+  <div class="footer-grid">
+
+    <div class="footer-col">
+      <h3 data-i18n="f-nav">Navigation</h3>
+      <ul>
+        <li><a href="home.html" data-i18n="f-home">Accueil</a></li>
+        <li><a href="#objets-perdus" data-i18n="f-lost">Objets perdus</a></li>
+        <li><a href="#objets-trouves" data-i18n="f-found">Objets trouvés</a></li>
+        <li><a href="publier.html" data-i18n="f-declare">Déclarer un objet</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3 data-i18n="f-res">Ressources</h3>
+      <ul>
+        <li><a href="#a-propos" data-i18n="f-about">À propos</a></li>
+        <li><a href="javascript:void(0)" onclick="scrollToSection('contact-section')" data-i18n="f-contact">Contact</a></li>
+        <li><a href="#comment-ca-marche" data-i18n="f-how">Comment ça marche</a></li>
+        <li><a href="#faq" data-i18n="f-faq">FAQ</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3 data-i18n="f-love">Love the idea?</h3>
+      <p data-i18n="f-spread">Spread the word!</p>
+      <p data-i18n="f-like">Like, subscribe and share our social media</p>
+      <div class="socials">
+        <a href="#" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24 24 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49 49 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24 24 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49 49 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="#" aria-label="GitHub"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
       </div>
+    </div>
 
-      <div class="footer-content">
-          <!-- Colonne 1 : À propos -->
-          <div class="footer-col">
-              <h3 style="font-family: 'French Script MT', 'Brush Script MT', cursive; font-size: 45px; color: var(--background);">Foundlt</h3>
-              <p data-i18n="footer-mission">La solution solidaire pour connecter les étudiants et retrouver plus facilement les objets égarés dans l'enceinte de la faculté.</p>
-          </div>
+    <div class="footer-col">
+      <h3 data-i18n="f-find">Une trouvaille ?</h3>
+      <p data-i18n="f-findtxt">Vous avez mis la main sur un objet oublié dans un amphi ou la bibliothèque ?</p>
+      <a href="publier.html" class="footer-btn" data-i18n="f-report">Signaler un objet</a>
+    </div>
 
-          <!-- Colonne 2 : Navigation rapide -->
-          <div class="footer-col">
-              <h3 data-i18n="footer-nav-title">Navigation</h3>
-              <ul>
-                  <li><a href="#" data-i18n="nav-lost">Objets perdus</a></li>
-                  <li><a href="#" data-i18n="nav-found">Objets trouvés</a></li>
-                  <li><a href="javascript:void(0)" onclick="scrollToSection('contact-section')" data-i18n="nav-contact">Contact</a></li>
-                  <li><a href="#" data-i18n="footer-faq">Centre d'aide</a></li>
-              </ul>
-          </div>
+  </div>
 
-          <!-- Colonne 3 : Action / Signalement -->
-          <div class="footer-col">
-              <h3 data-i18n="footer-found-title">Une trouvaille ?</h3>
-              <p data-i18n="footer-found-desc">Vous avez mis la main sur un objet oublié dans un amphi ou la bibliothèque ?</p>
-              <a href="publier.html" class="footer-btn" data-i18n="nav-publish">Signaler un objet</a>
-          </div>
-      </div>
+  <div class="footer-bottom">
+    <p data-i18n="f-copy">© 2026 Foundlt - Faculté des Sciences Semlalia Marrakech. Tous droits réservés.</p>
+  </div>
+</footer>
 
-      <!-- Bas du footer -->
-      <div class="footer-bottom">
-          <p data-i18n="footer-text">&copy; 2026 Foundlt - Faculté des Sciences Semlalia Marrakech. Tous droits réservés.</p>
-          <div class="footer-bottom-links">
-              <a href="javascript:void(0)" onclick="scrollToSection('confidentialite')" data-i18n="footer-privacy">Confidentialité</a>
-              <a href="#" data-i18n="footer-faq">FAQ</a>
-              <a href="javascript:void(0)" onclick="scrollToSection('contact-section')" data-i18n="footer-contact">Contactez-nous</a>
-          </div>
-      </div>
-  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span class="toast-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+    <div><p id="toast-title" class="toast-title"></p><p id="toast-text" class="toast-text"></p></div>
+    <button type="button" class="toast-close" aria-label="Fermer" onclick="document.getElementById('toast').classList.remove('show')">×</button>
+  </div>
 
-  <!-- Fichier JS externe -->
-  <script src="Contact.js"></script>
+  <script>
+// ===== Traductions et fonctions de la page (autonome : plus besoin de Contact.js) =====
+const translations = {
+  fr: {
+    "nav-home": "Accueil", "nav-lost": "Objets perdus", "nav-found": "Objets trouvés", "nav-contact": "Contact", "nav-publish": "Déclarer",
+    "hero-tagline": "BESOIN D'AIDE ?", "hero-title": "Contactez le Support",
+    "hero-sub": "Signalez un objet ou demandez une restitution. Notre équipe administrative vous répond sous 24h.",
+    "hero-badge-1": "Support 24/7", "hero-badge-2": "Réponse sous 24h",
+    "card1-title": "Horaires Administratifs", "card1-sub": "Lun - Ven : 09:00 - 16:30", "card2-title": "Support Technique",
+    "form-name-label": "Nom Complet", "form-name-ph": "Ahmed Bennani", "form-email-label": "Email Universitaire",
+    "form-subject-label": "Objet du message", "option-1": "Suivi de récupération", "option-2": "Problème dans le site", "option-3": "Autre",
+    "form-msg-label": "Votre message", "form-msg-ph": "Précisez le lieu, l'heure et la description de l'objet...", "form-submit-btn": "Envoyer le message",
+    "privacy-badge": "PROTECTION DES DONNÉES", "privacy-title": "Politique de Confidentialité",
+    "privacy-item1-title": "🔒 Données Collectées", "privacy-item1-desc": "Seuls votre nom complet, e-mail universitaire (@uca.ac.ma) et les descriptions d'objets sont demandés pour traiter vos requêtes.",
+    "privacy-item2-title": "🎯 Usage Exclusif", "privacy-item2-desc": "Vos données servent uniquement au bureau des objets perdus pour vérifier votre identité lors de la restitution.",
+    "privacy-item3-title": "🛡️ Partage & Sécurité", "privacy-item3-desc": "Vos informations personnelles ne sont jamais vendues ni cédées à des tiers à des fins commerciales.",
+    "privacy-item4-title": "✏️ Vos Droits", "privacy-item4-desc": "Vous pouvez demander la modification ou suppression de vos données en contactant support@foundlt-fssm.ma.",
+    "map-badge": "CAMPUS MARRAKECH", "map-title": "Localisation de la Faculté des Sciences Semlalia (FSSM)", "map-btn": "Ouvrir dans Google Maps ↗",
+    "map-info-1": "Bd. Prince My Abdellah, B.P. 2390, Marrakech"
+  },
+  ar: {
+    "nav-home": "الرئيسية", "nav-lost": "الأغراض المفقودة", "nav-found": "الأغراض المعثور عليها", "nav-contact": "اتصل بنا", "nav-publish": "إبلاغ",
+    "hero-tagline": "هل تحتاج إلى مساعدة؟", "hero-title": "الاتصال بالدعم",
+    "hero-sub": "أبلغ عن غرض مفقود أو اطلب استرجاعه. يجيب فريقنا الإداري في غضون 24 ساعة.",
+    "hero-badge-1": "دعم على مدار 24/7", "hero-badge-2": "إجابة خلال 24 ساعة",
+    "card1-title": "أوقات العمل الإدارية", "card1-sub": "الإثنين - الجمعة : 09:00 - 16:30", "card2-title": "الدعم الفني",
+    "form-name-label": "الاسم الكامل", "form-name-ph": "أحمد بناني", "form-email-label": "البريد الإلكتروني الجامعي",
+    "form-subject-label": "موضوع الرسالة", "option-1": "متابعة الاسترجاع", "option-2": "مشكلة في الموقع", "option-3": "آخر",
+    "form-msg-label": "رسالتك", "form-msg-ph": "حدد المكان، الوقت، ووصف الغرض...", "form-submit-btn": "إرسال الرسالة",
+    "privacy-badge": "حماية البيانات", "privacy-title": "سياسة الخصوصية",
+    "privacy-item1-title": "🔒 البيانات المجمعة", "privacy-item1-desc": "يطلب فقط اسمك الكامل، البريد الجامعي (@uca.ac.ma) ووصف الأغراض لمعالجة طلباتك.",
+    "privacy-item2-title": "🎯 الاستخدام الحصري", "privacy-item2-desc": "تستخدم بياناتك فقط من طرف مكتب الأغراض المفقودة للتحقق من هويتك عند الاسترجاع.",
+    "privacy-item3-title": "🛡️ المشاركة والأمان", "privacy-item3-desc": "لا يتم بيع أو مشاركة معلوماتك الشخصية مطلقاً مع أي طرف ثالث لأغراض تجارية.",
+    "privacy-item4-title": "✏️ حقوقك", "privacy-item4-desc": "يمكنك طلب تعديل أو حذف بياناتك في أي وقت عبر التواصل مع support@foundlt-fssm.ma.",
+    "map-badge": "المجمع الجامعي مراكش", "map-title": "موقع كلية العلوم السملالية (FSSM)", "map-btn": "الفتح في خرائط جوجل ↗",
+    "map-info-1": "شارع الأمير مولاي عبد الله، ص.ب 2390، مراكش"
+  }
+};
+let currentLang = 'fr';
+
+function toggleDropdown() {
+  const d = document.getElementById('custom-dropdown');
+  if (d) d.classList.toggle('hidden');
+}
+function selectOption(key) {
+  const s = document.getElementById('selected-option-text');
+  if (s) { s.setAttribute('data-i18n', key); s.textContent = translations[currentLang][key]; }
+  toggleDropdown();
+}
+function scrollToSection(id) {
+  const s = document.getElementById(id);
+  if (s) s.scrollIntoView({ behavior: 'smooth' });
+  const m = document.getElementById('mobile-menu');
+  if (m) m.classList.add('hidden');
+}
+function handleFormSubmit(e) {
+  e.preventDefault();
+  e.target.reset();
+  showToast();
+}
+function showToast() {
+  const ar = currentLang === 'ar', t = document.getElementById('toast');
+  document.getElementById('toast-title').textContent = ar ? 'تم إرسال رسالتك' : 'Message envoyé';
+  document.getElementById('toast-text').textContent = ar ? 'سنرد عليك خلال 24 ساعة.' : 'Nous vous répondrons sous 24h.';
+  t.classList.add('show');
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(() => t.classList.remove('show'), 4500);
+}
+</script>
+  <script>
+// Complète Contact.js : traductions de la navbar/footer, profil, notifications et état connecté.
+// À charger APRÈS Contact.js.
+document.addEventListener('DOMContentLoaded', function () {
+  const $ = id => document.getElementById(id);
+
+  // 1) Traductions manquantes (on ne touche pas à celles de Contact.js)
+  const T = {
+  fr: { 'nav-home': 'Accueil', 'nav-lost': 'Objets perdus', 'nav-found': 'Objets trouvés', 'nav-contact': 'Contact', 'nav-publish': 'Déclarer', login: 'Se connecter', signup: 'Créer un compte', 'f-nav': 'Navigation', 'f-home': 'Accueil', 'f-lost': 'Objets perdus', 'f-found': 'Objets trouvés', 'f-declare': 'Déclarer un objet', 'f-res': 'Ressources', 'f-about': 'À propos', 'f-contact': 'Contact', 'f-how': 'Comment ça marche', 'f-faq': 'FAQ', 'f-love': 'Vous aimez l’idée ?', 'f-spread': 'Faites passer le mot !', 'f-like': 'Aimez, abonnez-vous et partagez nos réseaux sociaux', 'f-find': 'Une trouvaille ?', 'f-findtxt': 'Vous avez mis la main sur un objet oublié dans un amphi ou la bibliothèque ?', 'f-report': 'Signaler un objet', 'f-copy': '© 2026 Foundlt - Faculté des Sciences Semlalia Marrakech. Tous droits réservés.', myads: 'Mes annonces', logout: 'Déconnexion', notifs: 'Notifications', markall: 'Tout lire' },
+  ar: { 'nav-home': 'الرئيسية', 'nav-lost': 'الأشياء المفقودة', 'nav-found': 'الأشياء الموجودة', 'nav-contact': 'اتصل بنا', 'nav-publish': 'أعلن', login: 'تسجيل الدخول', signup: 'إنشاء حساب', 'f-nav': 'التنقل', 'f-home': 'الرئيسية', 'f-lost': 'الأشياء المفقودة', 'f-found': 'الأشياء الموجودة', 'f-declare': 'التصريح بشيء', 'f-res': 'الموارد', 'f-about': 'حول', 'f-contact': 'اتصل بنا', 'f-how': 'كيف يعمل', 'f-faq': 'الأسئلة الشائعة', 'f-love': 'أعجبتك الفكرة؟', 'f-spread': 'انشر الخبر!', 'f-like': 'أعجب بصفحاتنا واشترك وشارك على مواقع التواصل', 'f-find': 'وجدت شيئاً؟', 'f-findtxt': 'هل عثرت على شيء منسي في مدرج أو في المكتبة؟', 'f-report': 'التصريح بشيء', 'f-copy': '© 2026 Foundlt - كلية العلوم السملالية مراكش. جميع الحقوق محفوظة.', myads: 'إعلاناتي', logout: 'تسجيل الخروج', notifs: 'الإشعارات', markall: 'قراءة الكل' }
+};
+  if (typeof translations !== 'undefined') ['fr', 'ar'].forEach(l => { for (const k in T[l]) if (!(k in translations[l])) translations[l][k] = T[l][k]; });
+
+  // 2) Panneaux profil / notifications
+  const popups = ['profile-panel', 'profile-menu', 'notif-popover'];
+  const closeAll = except => {
+    popups.forEach(p => p !== except && $(p).classList.add('hidden'));
+    ['profile-trigger', 'profile-trigger-in'].forEach(t => $(t).classList.remove('open'));
+  };
+  function toggle(id, trigger) {
+    const el = $(id), open = el.classList.contains('hidden');
+    closeAll(id); el.classList.toggle('hidden', !open);
+    if (trigger) $(trigger).classList.toggle('open', open);
+  }
+  $('profile-trigger').onclick = () => toggle('profile-panel', 'profile-trigger');
+  $('profile-trigger-in').onclick = () => toggle('profile-menu', 'profile-trigger-in');
+  $('notif-trigger').onclick = () => toggle('notif-popover');
+  document.addEventListener('click', e => { if (!e.target.closest('.profile-wrapper, .notification-wrapper')) closeAll(); });
+
+  // 3) État connecté : lu depuis localStorage (rempli par connexion.html)
+  function setAuth(user) {
+    document.documentElement.dataset.auth = user ? 'in' : 'out';
+    closeAll();
+    if (!user) return;
+    document.querySelectorAll('[data-user-name]').forEach(e => e.textContent = user.name);
+    document.querySelectorAll('[data-user-email]').forEach(e => e.textContent = user.email || '');
+    document.querySelectorAll('.user-avatar').forEach(i => i.src = 'https://api.dicebear.com/7.x/avataaars/svg?seed=' + encodeURIComponent(user.name));
+  }
+  let user = null;
+  try { user = JSON.parse(localStorage.getItem('foundit_user') || 'null'); } catch (e) {}
+  setAuth(user);
+  $('logout-btn').onclick = () => { localStorage.removeItem('foundit_user'); setAuth(null); };
+  $('goto-dashboard').onclick = () => { alert('Mes annonces : page à venir'); closeAll(); };
+
+  // 4) Notifications (exemple)
+  const notifs = [{ text: 'Quelqu’un a trouvé votre objet : clés', read: false }, { text: 'Votre annonce a été publiée', read: true }];
+  function renderNotifs() {
+    $('notif-list').innerHTML = notifs.map(n => `<div class="notif-item ${n.read ? '' : 'unread'}">${n.text}</div>`).join('');
+    const c = notifs.filter(n => !n.read).length;
+    $('notif-badge').textContent = c; $('notif-badge').classList.toggle('hidden', c === 0);
+  }
+  $('mark-all-read').onclick = () => { notifs.forEach(n => n.read = true); renderNotifs(); };
+  renderNotifs();
+  // 5) Boutons de la navbar : on retire les gestionnaires de Contact.js pour éviter un double clic
+  const fresh = id => { const o = $(id), n = o.cloneNode(true); o.replaceWith(n); return n; };
+
+  // Mode sombre (mémorisé)
+  const themeBtn = fresh('theme-toggle');
+  let saved = null;
+  try { saved = localStorage.getItem('foundit_theme'); } catch (e) {}
+  document.documentElement.classList.toggle('dark', saved === 'dark');
+  themeBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    const dark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('foundit_theme', dark ? 'dark' : 'light'); } catch (e) {}
+  });
+
+  // Langue : ouverture du menu + choix FR / AR
+  const langBtn = fresh('lang-btn');
+  langBtn.addEventListener('click', e => { e.stopPropagation(); closeAll(); $('lang-menu').classList.toggle('hidden'); });
+  function applyLang(l) {
+    try {
+      const dict = (typeof translations !== 'undefined' && translations[l]) || {};
+      document.querySelectorAll('[data-i18n]').forEach(el => { const t = dict[el.getAttribute('data-i18n')]; if (t) el.textContent = t; });
+      document.querySelectorAll('[data-i18n-ph]').forEach(el => { const t = dict[el.getAttribute('data-i18n-ph')]; if (t) el.placeholder = t; });
+      document.documentElement.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');
+      document.documentElement.setAttribute('lang', l);
+      $('current-lang-text').textContent = l.toUpperCase();
+      if (typeof currentLang !== 'undefined') currentLang = l;
+      try { localStorage.setItem('foundit_lang', l); } catch (e) {}
+    } catch (err) { console.error('[Foundlt] langue :', err); }
+  }
+  window.setLanguage = applyLang;
+  document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', e => {
+    e.stopPropagation();
+    applyLang(b.dataset.lang);
+    $('lang-menu').classList.add('hidden');
+  }));
+  let savedLang = null;
+  try { savedLang = localStorage.getItem('foundit_lang'); } catch (e) {}
+  if (savedLang === 'ar') applyLang('ar');
+
+  // Menu burger (mobile)
+  const burger = fresh('menu-btn');
+  burger.addEventListener('click', () => $('mobile-menu').classList.toggle('hidden'));
+
+  console.log('[Foundlt] navbar/footer prêts');
+});
+</script>
 </body>
 </html>
