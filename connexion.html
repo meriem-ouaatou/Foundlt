@@ -1,104 +1,210 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-auth="out">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Foundlets - Connexion</title>
-    <link rel="stylesheet" href="connexion.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foundlt</title>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Plus+Jakarta+Sans:wght@500;600;700&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+ <link rel="stylesheet" href="Connexion.css" />
+ 
 </head>
-
 <body>
-
-    <div class="container">
-
-        <div class="login-box">
-
-            <div class="logo">
-                <h1>Foundlets</h1>
-                <p>Université Cadi Ayyad</p>
-            </div>
-
-            <div class="tabs">
-                <button id="loginTab" class="active">Login</button>
-                <button id="signupTab">Sign Up</button>
-            </div>
-
-            <!-- LOGIN FORM -->
-
-            <form id="loginForm">
-
-                <h2>Welcome Back!</h2>
-                <p>Connectez-vous à votre compte.</p>
-
-                <label>Email universitaire</label>
-                <input type="email" id="loginEmail"
-                    placeholder="nom@uca.ac.ma" required>
-
-                <label>Password</label>
-                <input type="password" id="loginPassword"
-                    placeholder="Votre mot de passe" required>
-
-                <a href="#" class="forgot">Forgot Password?</a>
-
-                <button type="submit" class="main-btn">
-                    Login
-                </button>
-
-                <p class="switch">
-                    Don't have an account?
-                    <a href="#" id="goSignup">Sign Up</a>
-                </p>
-
-            </form>
-
-
-            <!-- SIGNUP FORM -->
-
-            <form id="signupForm" style="display:none;">
-
-                <h2>Create Account</h2>
-                <p>Rejoignez la communauté Foundlets.</p>
-
-                <label>First Name</label>
-                <input type="text" id="firstName"
-                    placeholder="First name" required>
-
-                <label>Last Name</label>
-                <input type="text" id="lastName"
-                    placeholder="Last name" required>
-
-                <label>University Email</label>
-                <input type="email" id="signupEmail"
-                    placeholder="nom@uca.ac.ma" required>
-
-                <label>Password</label>
-                <input type="password" id="signupPassword"
-                    placeholder="Minimum 6 characters" required>
-
-                <label>Confirm Password</label>
-                <input type="password" id="confirmPassword"
-                    placeholder="Confirm password" required>
-
-                <button type="submit" class="main-btn">
-                    Create Account
-                </button>
-
-                <p class="switch">
-                    Already have an account?
-                    <a href="#" id="goLogin">Login</a>
-                </p>
-
-            </form>
-
-            <div class="footer">
-                © 2026 Foundlets - Tout les droit sont réserver
-            </div>
-
+ 
+<div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+ 
+<div class="nav-shell">
+  <header class="nav-glass">
+ 
+    <a class="logo" id="logo-home" aria-label="Foundlt">F<svg class="lens" viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="20" cy="20" r="14.5" fill="none" stroke="#D95D26" stroke-width="5"/>
+      <path d="M12.5 17.5a8.5 8.5 0 0 1 6-5" fill="none" stroke="#D95D26" stroke-width="2.6" stroke-linecap="round" opacity=".55"/>
+      <line class="handle" x1="31" y1="31" x2="43" y2="43" stroke-width="6.5" stroke-linecap="round"/>
+    </svg>und<span class="it">lt</span></a>
+ 
+    
+ 
+    <div class="header-actions">
+      <button class="icon-button" id="theme-toggle" title="Thème" aria-label="Thème">
+        <svg id="theme-icon" width="18" height="18" viewBox="0 0 20 20" fill="currentColor"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
+      </button>
+ 
+      <div class="lang-wrapper">
+        <button class="lang-btn" id="lang-btn" type="button">
+          <span id="current-lang-text">FR</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" opacity=".7"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="pop lang-menu hidden" id="lang-menu">
+          <button class="menu-item" data-lang="fr">Français</button>
+          <button class="menu-item" data-lang="ar">العربية</button>
         </div>
+      </div>
+ 
+ 
+      
+  </header>
+ 
+  <div class="mobile-menu hidden" id="mobile-menu">
+    <a href="#" class="active" data-view="home" data-i18n="nav-home">Accueil</a>
+    <a href="#" data-view="lost" data-i18n="nav-lost">Objets perdus</a>
+    <a href="#" data-view="found" data-i18n="nav-found">Objets trouvés</a>
+    <a href="#" data-view="contact" data-i18n="nav-contact">Contact</a>
+    <a href="#" class="btn-declare"><span>+</span><span data-i18n="nav-publish">Déclarer</span></a>
+  </div>
+</div>
+ 
+<main>
+       <section class="form-center">
+
+    <div class="auth-card">
+
+        <div class="form-icon">🌿</div>
+
+        <h2 id="formTitle">Bienvenue !</h2>
+        <p id="formSubtitle">Connectez-vous à votre espace universitaire</p>
+
+        <!-- CONNEXION -->
+        <form id="loginForm">
+
+            <label>Email académique</label>
+            <input type="email" id="loginEmail"
+                   placeholder="exemple@uca.ma" required>
+
+            <label>Mot de passe</label>
+            <div class="password-field">
+                <input type="password" id="loginPassword"
+                       placeholder="Votre mot de passe" required>
+                <button type="button" onclick="togglePassword('loginPassword')">👁</button>
+            </div>
+
+            <a href="#" class="forgot">Mot de passe oublié ?</a>
+
+            <button type="submit" class="submit-btn">
+                Se connecter →
+            </button>
+
+        </form>
+
+        <!-- INSCRIPTION -->
+        <form id="registerForm" class="hidden">
+
+            <label>Nom complet</label>
+            <input type="text" id="fullName"
+                   placeholder="Votre nom complet" required>
+
+            <label>Email académique</label>
+            <input type="email" id="registerEmail"
+                   placeholder="exemple@uca.ma" required>
+
+            <label>Mot de passe</label>
+            <input type="password" id="registerPassword"
+                   placeholder="Créer un mot de passe" required minlength="6">
+
+            <label>Confirmer le mot de passe</label>
+            <input type="password" id="confirmPassword"
+                   placeholder="Confirmer le mot de passe" required>
+
+            <button type="submit" class="submit-btn">
+                Créer mon compte →
+            </button>
+
+        </form>
+
+        <div class="form-divider"><span>ou</span></div>
+
+        <button type="button" class="google-btn" id="googleButton">
+            <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg">
+            Continuer avec Google
+        </button>
+
+        <p class="switch-account" id="loginText">
+            Vous n'avez pas de compte ?
+            <button type="button" onclick="showRegister()">Créer un compte</button>
+        </p>
+
+        <p class="switch-account hidden" id="registerText">
+            Vous avez déjà un compte ?
+            <button type="button" onclick="showLogin()">Se connecter</button>
+        </p>
 
     </div>
 
+</section>
+
+    </main>
+
+
     <script src="connexion.js"></script>
+
+</body>
+ 
+<footer class="site-footer">
+  <div class="waves" aria-hidden="true">
+    <svg viewBox="0 24 150 28" preserveAspectRatio="none">
+      <defs><path id="wave" d="M-160 44c30 0 58-18 88-18s58 18 88 18 58-18 88-18 58 18 88 18v44h-352z"/></defs>
+      <g>
+        <use href="#wave" x="48" y="0" fill="rgba(29,78,62,.35)"/>
+        <use href="#wave" x="48" y="3" fill="rgba(29,78,62,.5)"/>
+        <use href="#wave" x="48" y="5" fill="rgba(22,59,48,.7)"/>
+        <use href="#wave" x="48" y="7" fill="#163B30"/>
+      </g>
+    </svg>
+  </div>
+  <div class="footer-brand">
+    <a class="logo" href="home.html" aria-label="Foundlt">F<svg class="lens" viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="20" cy="20" r="14.5" fill="none" stroke="#D95D26" stroke-width="5"/>
+      <path d="M12.5 17.5a8.5 8.5 0 0 1 6-5" fill="none" stroke="#D95D26" stroke-width="2.6" stroke-linecap="round" opacity=".55"/>
+      <line class="handle" x1="31" y1="31" x2="43" y2="43" stroke-width="6.5" stroke-linecap="round"/>
+    </svg>und<span class="it">lt</span></a>
+  </div>
+ 
+  <div class="footer-grid">
+ 
+    <div class="footer-col">
+      <h3 data-i18n="f-nav">Navigation</h3>
+      <ul>
+        <li><a href="home.html" data-i18n="f-home">Accueil</a></li>
+        <li><a href="#objets-perdus" data-i18n="f-lost">Objets perdus</a></li>
+        <li><a href="#objets-trouves" data-i18n="f-found">Objets trouvés</a></li>
+        <li><a href="publier.html" data-i18n="f-declare">Déclarer un objet</a></li>
+      </ul>
+    </div>
+ 
+    <div class="footer-col">
+      <h3 data-i18n="f-res">Ressources</h3>
+      <ul>
+        <li><a href="#a-propos" data-i18n="f-about">À propos</a></li>
+        <li><a href="#contact-section" data-i18n="f-contact">Contact</a></li>
+        <li><a href="#comment-ca-marche" data-i18n="f-how">Comment ça marche</a></li>
+        <li><a href="#faq" data-i18n="f-faq">FAQ</a></li>
+      </ul>
+    </div>
+ 
+    <div class="footer-col">
+      <h3 data-i18n="f-love">Love the idea?</h3>
+      <p data-i18n="f-spread">Spread the word!</p>
+      <p data-i18n="f-like">Like, subscribe and share our social media</p>
+      <div class="socials">
+        <a href="#" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24 24 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49 49 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24 24 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49 49 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="#" aria-label="GitHub"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+      </div>
+    </div>
+ 
+    <div class="footer-col">
+      <h3 data-i18n="f-find">Une trouvaille ?</h3>
+      <p data-i18n="f-findtxt">Vous avez mis la main sur un objet oublié dans un amphi ou la bibliothèque ?</p>
+      <a href="publier.html" class="footer-btn" data-i18n="f-report">Signaler un objet</a>
+    </div>
+ 
+  </div>
+ 
+  <div class="footer-bottom">
+    <p data-i18n="f-copy">© 2026 Foundlt - Faculté des Sciences Semlalia Marrakech. Tous droits réservés.</p>
+  </div>
+</footer>
+ 
 
 </body>
 </html>
