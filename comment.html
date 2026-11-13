@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoundIt — Comment ça marche ? | Objets trouvés de l'université</title>
+  <meta name="description" content="Découvrez comment FoundIt centralise les objets perdus et trouvés via le Bureau officiel des objets trouvés. Perdu ou trouvé ? On vous guide étape par étape.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/comment.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <main id="main">
+    <!-- HERO VIDEO -->
+    <section class="video-hero" aria-label="Présentation vidéo FoundIt">
+      <div class="container video-hero-inner">
+        <div class="video-hero-text reveal">
+          <p class="kicker kicker-center">Comment ça marche ?</p>
+          <h1>Chaque objet perdu mérite de <span class="accent-underline">retrouver son propriétaire.</span></h1>
+          <p class="lede">Suivez l'histoire d'une étudiante de la FSSM : elle perd son portefeuille sur le campus, le déclare en 2 minutes sur FoundIt, une camarade le dépose au Bureau des objets trouvés, le responsable vérifie son identité, et elle le récupère avec le sourire. Une ambiance universitaire marocaine, solidaire et sécurisée.</p>
+          <div class="hero-ctas">
+            <a href="#how-it-works" class="btn btn-primary btn-lg" data-goto-path="lost"><i data-lucide="search"></i> J'ai perdu un objet</a>
+            <a href="#how-it-works" class="btn btn-outline btn-lg" data-goto-path="found"><i data-lucide="hand-heart"></i> J'ai trouvé un objet</a>
+          </div>
+        </div>
+        <div class="video-shell reveal">
+          <div class="video-frame">
+            <video id="foundit-video" class="video-el" controls preload="metadata" poster="https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=1280&auto=format&fit=crop" playsinline>
+              <source src="/video/foundit-presentation.mp4" type="video/mp4">
+              Votre navigateur ne prend pas en charge la lecture vidéo. La vidéo de présentation « FoundIt » sera bientôt disponible. En attendant, découvrez les étapes ci-dessous.
+            </video>
+            <div class="video-overlay" id="video-overlay">
+              <button class="play-btn" id="play-btn" aria-label="Lire la vidéo de présentation"><i data-lucide="play"></i></button>
+              <div class="video-badges"><span class="v-badge"><i data-lucide="clock"></i> 1:45</span><span class="v-badge">HD</span><span class="v-badge"><i data-lucide="captions"></i> Sous-titres FR</span></div>
+              <p class="video-caption" id="video-caption">Un objet perdu ?</p>
+            </div>
+          </div>
+          <div class="caption-row" aria-label="Moments clés de la vidéo">
+            <span class="cap is-active">Un objet perdu ?</span>
+            <span class="cap">Une communauté prête à aider.</span>
+            <span class="cap">Une récupération sécurisée.</span>
+            <span class="cap">Avec FoundIt, chaque objet mérite de retrouver son propriétaire.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- HERO TEXTE -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="grid-pattern"></div></div>
+      <div class="container hero-inner">
+        <div class="hero-eyebrow reveal">
+          <span class="pill"><i data-lucide="shield-check"></i> Bureau officiel des objets trouvés</span>
+          <span class="pill pill-light"><i data-lucide="sparkles"></i> Plébiscité par 24 000+ étudiants</span>
+        </div>
+        <h2 class="hero-title reveal">Perdu quelque chose ?<br><span class="accent-underline">On vous aide à le retrouver.</span></h2>
+        <p class="hero-sub reveal">FoundIt n'est pas une marketplace entre particuliers. Chaque récupération physique est centralisée, vérifiée et remise par le Bureau officiel des objets trouvés de votre université — en toute sécurité, avec suivi et confidentialité.</p>
+        <div class="hero-stats reveal" role="list" aria-label="Statistiques de la plateforme">
+          <div class="stat" role="listitem"><strong data-count-target="92" data-count-suffix="%">92&nbsp;%</strong><span>taux de récupération</span></div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat" role="listitem"><strong data-count-target="48" data-count-suffix="h">48&nbsp;h</strong><span>correspondance moyenne</span></div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat" role="listitem"><strong data-count-target="100" data-count-suffix="%">100&nbsp;%</strong><span>remises vérifiées</span></div>
+        </div>
+        <div class="office-card reveal">
+          <div class="office-icon"><i data-lucide="landmark"></i></div>
+          <div class="office-text">
+            <p class="office-label"><i data-lucide="lock"></i> Pourquoi centraliser ? Jamais de rendez-vous entre inconnus.</p>
+            <p>Les personnes qui trouvent déposent au Bureau. Les propriétaires récupèrent au Bureau avec pièce d'identité + preuve. Votre adresse et votre téléphone restent privés.</p>
+          </div>
+          <div class="office-hours"><i data-lucide="clock"></i><div><strong>Centre étudiant, Bur. 104</strong><span>Lun–Ven · 9h–17h</span></div></div>
+        </div>
+      </div>
+    </section>
+    <!-- PARCOURS -->
+    <section id="how-it-works" class="section guide">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">Fonctionnement</p>
+          <h2>Choisissez votre situation</h2>
+          <p class="lede">Deux parcours simples, une seule destination sûre — le Bureau des objets trouvés. Sélectionnez votre parcours pour voir étape par étape ce qui se passe.</p>
+        </div>
+        <div id="path-toggle" class="path-toggle reveal" role="tablist" aria-label="Choisissez votre parcours" data-active="lost">
+          <span class="toggle-bg" id="toggle-bg" aria-hidden="true"></span>
+          <button id="tab-lost" class="toggle-btn is-active" role="tab" aria-selected="true" aria-controls="steps-lost" data-path="lost">
+            <i data-lucide="search"></i><span><strong>J'ai perdu un objet</strong><small>Déclarer et récupérer</small></span>
+          </button>
+          <button id="tab-found" class="toggle-btn" role="tab" aria-selected="false" aria-controls="steps-found" data-path="found">
+            <i data-lucide="package-plus"></i><span><strong>J'ai trouvé un objet</strong><small>Déposer et aider</small></span>
+          </button>
+        </div>
+        <p class="toggle-hint" id="toggle-hint" aria-live="polite">Affichage : <strong>Parcours Perdu</strong> — 5 étapes vers la récupération</p>
+        <section id="steps-lost" class="steps-panel is-visible" role="tabpanel" aria-labelledby="tab-lost" data-panel="lost">
+          <div class="timeline">
+            <article class="step-card reveal"><div class="step-num"><span>01</span></div><div class="step-body"><div class="step-icon"><i data-lucide="clipboard-list"></i></div><p class="step-tag">Étape 1 · 2 minutes</p><h3>Déclarez votre perte en quelques secondes</h3><p>Indiquez quoi, où et quand. Ajoutez photos, couleur, marque et dernier lieu aperçu. Plus c'est détaillé, plus notre recherche intelligente va vite.</p><ul class="check-list"><li><i data-lucide="check"></i> Formulaire guidé par catégories</li><li><i data-lucide="check"></i> Photos de référence</li></ul></div><div class="step-side"><div class="mock"><i data-lucide="file-text"></i><strong>Perdu : AirPods Pro</strong><span>Bibliothèque · 2e étage · Mar. 15h</span><em class="mock-pill">Recherche en cours…</em></div></div></article>
+            <article class="step-card reveal"><div class="step-num"><span>02</span></div><div class="step-body"><div class="step-icon"><i data-lucide="radar"></i></div><p class="step-tag">Étape 2 · Automatique</p><h3>Recevez des correspondances intelligentes</h3><p>Nous comparons chaque nouvel objet déposé au Bureau avec votre description. Vous recevez un e-mail et une alerte dès qu'un objet ressemble au vôtre.</p><div class="match-bar"><span style="width:94%"></span><em>94 % — Portefeuille noir, bibliothèque</em></div></div><div class="step-side"><div class="mock"><i data-lucide="bell-ring"></i><strong>Correspondance potentielle !</strong><span>Vérifiez les photos en privé, sans coordonnées exposées</span><em class="mock-pill accent">Voir la correspondance</em></div></div></article>
+            <article class="step-card reveal"><div class="step-num"><span>03</span></div><div class="step-body"><div class="step-icon"><i data-lucide="badge-check"></i></div><p class="step-tag">Étape 3 · Vérification</p><h3>Prouvez que c'est à vous, en privé</h3><p>Confirmez des détails que seul le propriétaire connaît — gravure, fond d'écran, contenu. Le Bureau vérifie. Aucune réclamation publique, aucun rendez-vous gênant.</p><ul class="check-list"><li><i data-lucide="check"></i> 2 questions secrètes</li><li><i data-lucide="check"></i> Double contrôle du Bureau</li></ul></div><div class="step-side"><div class="mock"><i data-lucide="shield-check"></i><strong>Propriété vérifiée</strong><span>Ticket n° F-2841 émis</span><em class="mock-pill">QR prêt</em></div></div></article>
+            <article class="step-card reveal"><div class="step-num"><span>04</span></div><div class="step-body"><div class="step-icon"><i data-lucide="building-2"></i></div><p class="step-tag">Étape 4 · Retrait</p><h3>Récupérez au Bureau</h3><p>Présentez votre carte étudiante + QR au Centre étudiant Bur. 104. Montrez, signez, et vous êtes réunis. Moins de 3 minutes.</p></div><div class="step-side"><div class="mock"><i data-lucide="qr-code"></i><strong>QR de retrait</strong><span>Valide 7 jours · Bur. 104</span><em class="mock-pill accent">Lun–Ven 9h–17h</em></div></div></article>
+            <article class="step-card reveal"><div class="step-num"><span>05</span></div><div class="step-body"><div class="step-icon"><i data-lucide="party-popper"></i></div><p class="step-tag">Étape 5 · Terminé</p><h3>Clôturez et remerciez</h3><p>Confirmez la récupération, donnez votre avis et remerciez anonymement la personne. Les objets non réclamés sont conservés 60 jours en sécurité.</p></div><div class="step-side"><div class="mock success"><i data-lucide="heart-handshake"></i><strong>Retrouvé !</strong><span>Merci envoyé anonymement</span></div></div></article>
+          </div>
+        </section>
+        <section id="steps-found" class="steps-panel" role="tabpanel" aria-labelledby="tab-found" data-panel="found" hidden>
+          <div class="timeline alt">
+            <article class="step-card reveal"><div class="step-num"><span>01</span></div><div class="step-body"><div class="step-icon green"><i data-lucide="camera"></i></div><p class="step-tag">Étape 1 · 1 minute</p><h3>Signalez ce que vous avez trouvé</h3><p>Prenez une photo sur place, épinglez le lieu, l'heure et la catégorie — sans publier votre numéro de téléphone.</p><ul class="check-list"><li><i data-lucide="check"></i> Photo + lieu</li><li><i data-lucide="check"></i> Anonyme par défaut</li></ul></div><div class="step-side"><div class="mock"><i data-lucide="map-pin"></i><strong>Trouvé : Clés + USB</strong><span>Bât. Sciences · Banc extérieur</span><em class="mock-pill">Brouillon enregistré</em></div></div></article>
+            <article class="step-card reveal"><div class="step-num"><span>02</span></div><div class="step-body"><div class="step-icon green"><i data-lucide="package"></i></div><p class="step-tag">Étape 2 · Le jour même</p><h3>Déposez au Bureau</h3><p>Apportez l'objet au Centre étudiant Bur. 104. L'équipe l'enregistre, le met sous scellé et le relie à votre signalement. Reçu de dépôt immédiat.</p><div class="match-bar green"><span style="width:100%"></span><em>Dépôt terminé — suivi et sécurisé</em></div></div><div class="step-side"><div class="mock"><i data-lucide="receipt-text"></i><strong>Reçu de dépôt</strong><span>Étiquette n° IN-9032 · Sachet scellé</span><em class="mock-pill accent">Fait en 2 min</em></div></div></article>
+            <article class="step-card reveal"><div class="step-num"><span>03</span></div><div class="step-body"><div class="step-icon green"><i data-lucide="scan-search"></i></div><p class="step-tag">Étape 3 · Automatique</p><h3>On s'occupe de la correspondance</h3><p>Le système et l'équipe comparent l'objet à toutes les déclarations de perte. S'il y a un match, le propriétaire est prévenu — vous n'avez rien d'autre à faire.</p></div><div class="step-side"><div class="mock"><i data-lucide="git-compare-arrows"></i><strong>Comparaison auto…</strong><span>3 déclarations analysées</span><em class="mock-pill">Aucune action requise</em></div></div></article>
+            <article class="step-card reveal"><div class="step-num"><span>04</span></div><div class="step-body"><div class="step-icon green"><i data-lucide="user-check"></i></div><p class="step-tag">Étape 4 · Vérifié</p><h3>Le propriétaire vérifie et récupère</h3><p>Le demandeur prouve la propriété à l'équipe et récupère avec sa pièce d'identité. On ne vous demandera jamais de rencontrer quelqu'un ni de partager vos coordonnées.</p></div><div class="step-side"><div class="mock"><i data-lucide="lock"></i><strong>Confidentialité protégée</strong><span>Votre nom reste masqué sauf accord</span></div></div></article>
+            <article class="step-card reveal"><div class="step-num"><span>05</span></div><div class="step-body"><div class="step-icon green"><i data-lucide="award"></i></div><p class="step-tag">Étape 5 · Bravo</p><h3>Gagnez des points Bon Citoyen</h3><p>Recevez un badge de remerciement sur votre profil et participez aux tirages mensuels. La gentillesse, reconnue.</p></div><div class="step-side"><div class="mock success"><i data-lucide="medal"></i><strong>+50 points gagnés</strong><span>Badge Bon Citoyen débloqué</span></div></div></article>
+          </div>
+        </section>
+      </div>
+    </section>
+    <!-- SECURITE -->
+    <section id="security" class="section security">
+      <div class="container">
+        <div class="section-head center reveal">
+          <p class="kicker kicker-center">Sécurité et confidentialité</p>
+          <h2>Pensé pour la confiance, pas pour les transactions</h2>
+          <p class="lede">Contrairement aux marketplaces, FoundIt n'encourage jamais les rencontres entre inconnus. Le Bureau est le seul point de remise, supervisé.</p>
+        </div>
+        <div class="sec-grid">
+          <article class="sec-card reveal"><div class="sec-icon"><i data-lucide="shield-check"></i></div><h3>Remises vérifiées par le Bureau</h3><p>Chaque objet est enregistré, scellé et remis uniquement avec carte étudiante + QR. Traçabilité complète, de bout en bout.</p><span class="sec-link">Registre de traçabilité <i data-lucide="arrow-right"></i></span></article>
+          <article class="sec-card reveal"><div class="sec-icon"><i data-lucide="eye-off"></i></div><h3>Confidentiel par conception</h3><p>Numéros et adresses jamais affichés. Messagerie masquée et modérée si besoin. Signalement anonyme possible.</p><span class="sec-link">Comment ça protège <i data-lucide="arrow-right"></i></span></article>
+          <article class="sec-card reveal"><div class="sec-icon"><i data-lucide="fingerprint"></i></div><h3>Preuve de propriété</h3><p>Les demandeurs répondent à des questions réservées au propriétaire. L'équipe refuse les réclamations vagues.</p><span class="sec-link">Politique de vérification <i data-lucide="arrow-right"></i></span></article>
+          <article class="sec-card reveal"><div class="sec-icon"><i data-lucide="database-zap"></i></div><h3>Vos données restent sur le campus</h3><p>Hébergées par l'université, conservées 90 jours après clôture, supprimables à tout moment. Conforme RGPD.</p><span class="sec-link">Données et conservation <i data-lucide="arrow-right"></i></span></article>
+        </div>
+        <div class="sec-banner reveal">
+          <div class="sec-banner-icon"><i data-lucide="siren"></i></div>
+          <div><strong>Objets de valeur ? Soin renforcé.</strong><p>Ordinateurs, pièces d'identité et portefeuilles vont directement au coffre. Série, photo ou nom requis.</p></div>
+          <a href="#cta" class="btn btn-dark">Lire le guide sécurité</a>
+        </div>
+      </div>
+    </section>
+    <!-- CONFIG PARTAGE - LIENS : facebook https://www.facebook.com/foundit.univ / instagram https://www.instagram.com/foundit.univ / youtube https://www.youtube.com/@foundit-univ / linkedin https://www.linkedin.com/company/foundit-univ / github https://github.com/foundit-univ - ABONNES modifiables dans .share-followers - QR auto via app.js SOCIAL_LINKS -->
+    <section id="partage" class="section share">
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+          <symbol id="dog-top-symbol" viewBox="0 0 120 92">
+            <ellipse cx="60" cy="84" rx="34" ry="7" fill="#EEDDCB" opacity=".8"/>
+            <g class="dog-tail"><path d="M92 66 Q108 60 105 40 Q104 33 99 33 Q94 33 95 41 Q97 53 88 57 Z" fill="#E67E22"/><circle cx="100" cy="34" r="5" fill="#FFF8EE"/></g>
+            <ellipse cx="38" cy="78" rx="10" ry="7" fill="#FFF8EE" stroke="#EEDDCB" stroke-width="2"/>
+            <ellipse cx="82" cy="78" rx="10" ry="7" fill="#FFF8EE" stroke="#EEDDCB" stroke-width="2"/>
+            <g><ellipse cx="60" cy="64" rx="26" ry="17" fill="#F5A93E"/><ellipse cx="60" cy="68" rx="15" ry="10" fill="#FFF8EE"/><path d="M44 56 L76 56 L72 66 L48 66 Z" fill="#7A9A6B"/><circle cx="60" cy="61" r="4" fill="#fff"/><circle cx="58" cy="60" r="1.3" fill="#7A9A6B"/><circle cx="62" cy="60" r="1.3" fill="#7A9A6B"/></g>
+            <g>
+              <ellipse cx="32" cy="30" rx="9" ry="18" fill="#C96A12" transform="rotate(16 32 30)"/>
+              <ellipse cx="88" cy="30" rx="9" ry="18" fill="#C96A12" transform="rotate(-16 88 30)"/>
+              <ellipse cx="60" cy="32" rx="29" ry="27" fill="#E67E22"/>
+              <ellipse cx="60" cy="44" rx="17" ry="13" fill="#FFF3DF"/>
+              <ellipse cx="60" cy="49" rx="7" ry="5.5" fill="#fff"/>
+              <ellipse class="dog-eye" cx="49" cy="28" rx="3.6" ry="4.8" fill="#2D3436"/><circle cx="50" cy="26.5" r="1.2" fill="#fff"/>
+              <ellipse class="dog-eye" cx="71" cy="28" rx="3.6" ry="4.8" fill="#2D3436"/><circle cx="72" cy="26.5" r="1.2" fill="#fff"/>
+              <ellipse cx="60" cy="41" rx="4.2" ry="3.2" fill="#2D3436"/>
+              <path d="M57 47 Q60 53 63 47 Q62 51 60 51 Q58 51 57 47" fill="#E86A7A"/>
+              <path d="M60 44 Q60 47 56 47 M60 44 Q60 47 64 47" stroke="#2D3436" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+              <ellipse cx="42" cy="38" rx="4.5" ry="3" fill="#F5B04C" opacity=".7"/><ellipse cx="78" cy="38" rx="4.5" ry="3" fill="#F5B04C" opacity=".7"/>
+            </g>
+          </symbol>
+        </defs>
+      </svg>
+      <div class="share-decor" aria-hidden="true">
+        <span class="paw p1"></span><span class="paw p2"></span><span class="paw p3"></span>
+        <span class="leaf l1"></span><span class="leaf l2"></span>
+        <span class="float-heart h1">♥</span><span class="float-heart h2">♥</span>
+      </div>
+      <div class="container">
+        <div class="section-head center reveal">
+          <p class="kicker kicker-center">Faites passer le mot</p>
+          <h2>Aidez FoundIt à grandir</h2>
+          <p class="lede">Vous admirez l'idée et souhaitez aider à faire connaître FoundIt ? Parlez-en autour de vous. Likez et partagez notre page sur Facebook, Instagram, YouTube, LinkedIn et GitHub.</p>
+        </div>
+        <div class="dog-hero-row reveal" id="share-hero">
+          <svg class="dog-hero-section" role="img" aria-label="Mascotte chien FoundIt avec foulard vert"><use href="#dog-top-symbol"></use></svg>
+          <div class="dog-speech">
+            <strong>Ouaf ! Un partage = un objet retrouvé 🐾</strong>
+            <span>Scannez un QR ou partagez — merci pour votre aide !</span>
+          </div>
+        </div>
+        <p class="share-promo reveal">Plus la communauté partage, plus les objets retrouvent vite leurs propriétaires. Un simple partage peut réunir un étudiant avec son ordinateur, ses clés ou ses souvenirs. Merci pour votre soutien !</p>
+        <div class="share-grid reveal">
+          <!-- LIEN FACEBOOK : https://www.facebook.com/foundit.univ -->
+          <article class="share-card" data-share="facebook">
+            <div class="dog-peek dog-v1" aria-hidden="true">
+              <svg class="peek-svg" viewBox="0 0 120 78" focusable="false"><g class="peek-tail"><path d="M96 52 Q110 46 108 28 Q107 22 102 22 Q97 22 98 30 Q100 40 91 44 Z" fill="#E67E22"/><circle cx="103" cy="23" r="4.5" fill="#FFF8EE" stroke="#EEDDCB" stroke-width="1.5"/></g><g class="peek-head"><ellipse cx="34" cy="30" rx="8" ry="16" fill="#C96A12" transform="rotate(14 34 30)"/><ellipse cx="86" cy="30" rx="8" ry="16" fill="#C96A12" transform="rotate(-14 86 30)"/><ellipse cx="60" cy="32" rx="27" ry="24" fill="#E67E22"/><ellipse cx="60" cy="43" rx="15.5" ry="11.5" fill="#FFF3DF"/><ellipse class="peek-eye" cx="50" cy="29" rx="3.4" ry="4.4" fill="#2D3436"/><ellipse class="peek-eye" cx="70" cy="29" rx="3.4" ry="4.4" fill="#2D3436"/><circle class="peek-glint" cx="51" cy="27.5" r="1.1" fill="#fff"/><circle class="peek-glint" cx="71" cy="27.5" r="1.1" fill="#fff"/><path class="peek-wink" d="M64 28 Q70 31 76 28" stroke="#2D3436" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="60" cy="40" rx="4" ry="3" fill="#2D3436"/><path d="M60 43 Q60 46 56.5 46 M60 43 Q60 46 63.5 46" stroke="#2D3436" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M46 54 L74 54 L71 62 L49 62 Z" fill="#7A9A6B"/><circle cx="60" cy="58" r="3.2" fill="#fff"/><ellipse cx="43" cy="37" rx="4" ry="2.6" fill="#F5B04C" opacity=".7"/><ellipse cx="77" cy="37" rx="4" ry="2.6" fill="#F5B04C" opacity=".7"/><path class="peek-tongue" d="M57 47 Q60 56 63 47 Q60 49 57 47" fill="#E86A7A"/></g><g class="peek-paws"><g class="paw-l"><ellipse cx="42" cy="66" rx="11" ry="9" fill="#FFF8EE" stroke="#EEDDCB" stroke-width="2"/><path d="M38 63 L38 69 M43 62 L43 70" stroke="#EEDDCB" stroke-width="1.6" stroke-linecap="round"/></g><g class="paw-r"><ellipse cx="78" cy="66" rx="11" ry="9" fill="#FFF8EE" stroke="#EEDDCB" stroke-width="2"/><path d="M74 63 L74 69 M79 62 L79 70" stroke="#EEDDCB" stroke-width="1.6" stroke-linecap="round"/></g></g></svg>
+            </div>
+            <div class="share-banner fb" aria-hidden="true"></div>
+            <span class="share-logo-badge fb"><i data-lucide="facebook"></i></span>
+            <div class="share-body">
+              <strong class="share-name">Facebook</strong>
+              <small class="share-followers">12,4 k abonnés</small>
+              <a class="share-btn fb" data-action="share" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ffoundit.univ%2Fcomment-ca-marche" target="_blank" rel="noopener">Partager</a>
+              <img class="share-qr" data-qr="https://www.facebook.com/foundit.univ" alt="QR code vers la page Facebook FoundIt" loading="lazy">
+              <a class="share-profile-link" data-profile="facebook" href="https://www.facebook.com/foundit.univ" target="_blank" rel="noopener">facebook.com/foundit.univ</a>
+            </div>
+            <span class="mini-paw" aria-hidden="true"></span>
+          </article>
+          <!-- LIEN INSTAGRAM : https://www.instagram.com/foundit.univ -->
+          <article class="share-card" data-share="instagram">
+            <div class="dog-peek dog-v2" aria-hidden="true">
+              <svg class="peek-svg" viewBox="0 0 120 78" focusable="false"><g class="peek-tail"><path d="M96 52 Q110 46 108 28 Q107 22 102 22 Q97 22 98 30 Q100 40 91 44 Z" fill="#E67E22"/><circle cx="103" cy="23" r="4.5" fill="#FFF8EE" stroke="#EEDDCB" stroke-width="1.5"/></g><g class="peek-head"><ellipse cx="34" cy="30" rx="8" ry="16" fill="#C96A12" transform="rotate(14 34 30)"/><ellipse cx="86" cy="30" rx="8" ry="16" fill="#C96A12" transform="rotate(-14 86 30)"/><ellipse cx="60" cy="32" rx="27" ry="24" fill="#E67E22"/><ellipse cx="60" cy="43" rx="15.5" ry="11.5" fill="#FFF3DF"/><ellipse class="peek-eye" cx="50" cy="29" rx="3.4" ry="4.4" fill="#2D3436"/><ellipse class="peek-eye" cx="70" cy="29" rx="3.4" ry="4.4" fill="#2D3436"/><circle class="peek-glint" cx="51" cy="27.5" r="1.1" fill="#fff"/><circle class="peek-glint" cx="71" cy="27.5" r="1.1" fill="#fff"/><path class="peek-wink" d="M64 28 Q70 31 76 28" stroke="#2D3436" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="60" cy="40" rx="4" ry="3" fill="#2D3436"/><path d="M60 43 Q60 46 56.5 46 M60 43 Q60 46 63.5 46" stroke="#2D3436" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M46 54 L74 54 L71 62 L49 62 Z" fill="#7A9A6B"/><circle cx="60" cy="58" r="3.2" fill="#fff"/><ellipse cx="43" cy="37" rx="4" ry="2.6" fill="#F5B04C" opacity=".7"/><ellipse cx="77" cy="37" rx="4" ry="2.6" fill="#F5B04C" opacity=".7"/><path class="peek-tongue" d="M57 47 Q60 56 63 47 Q60 49 57 47" fill="#E86A7A"/></g><g class="peek-paws"><g class="paw-l"><ellipse cx="42" cy="66" rx="11" ry="9" fill="#FFF8EE" stroke="#EEDDCB" stroke-width="2"/><path d="M38 63 L38 69 M43 62 L43 70" stroke="#EEDDCB" stroke-width="1.6" stroke-linecap="round"/></g><g class="paw-r"><ellipse cx="78" cy="66" rx="11" ry="9" fill="#FFF8EE" stroke="#EEDDCB" stroke-width="2"/><path d="M74 63 L74 69 M79 62 L79 70" stroke="#EEDDCB" stroke-width="1.6" stroke-linecap="round"/></g></g></svg>
+            </div>
+            <div class="share-banner ig" aria-hidden="true"></div>
+            <span class="share-logo-badge ig"><i data-lucide="instagram"></i></span>
+            <div class="share-body">
+              <strong class="share-name">Instagram</strong>
+              <small class="share-followers">8,9 k abonnés</small>
+              <button class="share-btn ig" data-action="copy" data-copy="https://www.instagram.com/foundit.univ" type="button">Copier le lien</button>
+              <img class="share-qr" data-qr="https://www.instagram.com/foundit.univ" alt="QR code vers la page Instagram FoundIt" loading="lazy">
+              <a class="share-profile-link" data-profile="instagram" href="https://www.instagram.com/foundit.univ" target="_blank" rel="noopener">@foundit.univ</a>
+            </div>
+            <span class="mini-paw" aria-hidden="true"></span>
+          </article>
+          <!-- LIEN YOUTUBE : https://www.youtube.com/@foundit-univ -->
+          <article class="share-card" data-share="youtube">
+            <div class="dog-peek dog-v3" aria-hidden="true">
+              <svg class="peek-svg" viewBox="0 0 120 78" focusable="false"><g class="peek-tail"><path d="M96 52 Q110 46 108 28 Q107 22 102 22 Q97 22 98 30 Q100 40 91 44 Z" fill="#E67E22"/><circle cx="103" cy="23" r="4.5" fill="#FFF8EE" stroke="#EEDDCB" stroke-width="1.5"/></g><g class="peek-head"><ellipse cx="34" cy="30" rx="8" ry="16" fill="#C96A12" transform="rotate(14 34 30)"/><ellipse cx="86" cy="30" rx="8" ry="16" fill="#C96A12" transform="rotate(-14 86 30)"/><ellipse cx="60" cy="32" rx="27" ry="24" fill="#E67E22"/><ellipse cx="60" cy="43" rx="15.5" ry="11.5" fill="#FFF3DF"/><ellipse class="peek-eye" cx="50" cy="29" rx="3.4" ry="4.4" fill="#2D3436"/><ellipse class="peek-eye" cx="70" cy="29" rx="3.4" ry="4.4" fill="#2D3436"/><circle class="peek-glint" cx="51" cy="27.5" r="1.1" fill="#fff"/><circle class="peek-glint" cx="71" cy="27.5" r="1.1" fill="#fff"/><path class="peek-wink" d="M64 28 Q70 31 76 28" stroke="#2D3436" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="60" cy="40" rx="4" ry="3" fill="#2D3436"/><path d="M60 43 Q60 46 56.5 46 M60 43 Q60 46 63.5 46" stroke="#2D3436" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M46 54 L74 54 L71 62 L49 62 Z" fill="#7A9A6B"/><circle cx="60" cy="58" r="3.2" fill="#fff"/><ellipse cx="43" cy="37" rx="4" ry="2.6" fill="#F5B04C" opacity=".7"/><ellipse cx="77" cy="37" rx="4" ry="2.6" fill="#F5B04C" opacity=".7"/><path class="peek-tongue" d="M57 47 Q60 56 63 47 Q60 49 57 47" fill="#E86A7A"/></g><g class="peek-paws"><g class="paw-l"><ellipse cx="42" cy="66" rx="11" ry="9" fill="#FFF8EE" stroke="#EEDDCB" stroke-width="2"/><path d="M38 63 L38 69 M43 62 L43 70" stroke="#EEDDCB" stroke-width="1.6" stroke-linecap="round"/></g><g class="paw-r"><ellipse cx="78" cy="66" rx="11" ry="9" fill="#FFF8EE" stroke="#EEDDCB" stroke-width="2"/><path d="M74 63 L74 69 M79 62 L79 70" stroke="#EEDDCB" stroke-width="1.6" stroke-linecap="round"/></g></g></svg>
+            </div>
+            <div class="share-banner yt" aria-hidden="true"></div>
+            <span class="share-logo-badge yt"><i data-lucide="youtube"></i></span>
+            <div class="share-body">
+              <strong class="share-name">YouTube</strong>
+              <small class="share-followers">3,2 k abonnés</small>
+              <button class="share-btn yt" data-action="copy" data-copy="https://www.youtube.com/@foundit-univ" type="button">Copier le lien</button>
+              <img class="share-qr" data-qr="https://www.youtube.com/@foundit-univ" alt="QR code vers la chaîne YouTube FoundIt" loading="lazy">
+              <a class="share-profile-link" data-profile="youtube" href="https://www.youtube.com/@foundit-univ" target="_blank" rel="noopener">youtube.com/@foundit-univ</a>
+            </div>
+            <span class="mini-paw" aria-hidden="true"></span>
+          </article>
+          <!-- LIEN LINKEDIN : https://www.linkedin.com/company/foundit-univ -->
+          <article class="share-card" data-share="linkedin">
+            <div class="dog-peek dog-v4" aria-hidden="true">
+              <svg class="peek-svg" viewBox="0 0 120 78" focusable="false"><g class="peek-tail"><path d="M96 52 Q110 46 108 28 Q107 22 102 22 Q97 22 98 30 Q100 40 91 44 Z" fill="#E67E22"/><circle cx="103" cy="23" r="4.5" fill="#FFF8EE" stroke="#EEDDCB" stroke-width="1.5"/></g><g class="peek-head"><ellipse cx="34" cy="30" rx="8" ry="16" fill="#C96A12" transform="rotate(14 34 30)"/><ellipse cx="86" cy="30" rx="8" ry="16" fill="#C96A12" transform="rotate(-14 86 30)"/><ellipse cx="60" cy="32" rx="27" ry="24" fill="#E67E22"/><ellipse cx="60" cy="43" rx="15.5" ry="11.5" fill="#FFF3DF"/><ellipse class="peek-eye" cx="50" cy="29" rx="3.4" ry="4.4" fill="#2D3436"/><ellipse class="peek-eye" cx="70" cy="29" rx="3.4" ry="4.4" fill="#2D3436"/><circle class="peek-glint" cx="51" cy="27.5" r="1.1" fill="#fff"/><circle class="peek-glint" cx="71" cy="27.5" r="1.1" fill="#fff"/><path class="peek-wink" d="M64 28 Q70 31 76 28" stroke="#2D3436" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="60" cy="40" rx="4" ry="3" fill="#2D3436"/><path d="M60 43 Q60 46 56.5 46 M60 43 Q60 46 63.5 46" stroke="#2D3436" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M46 54 L74 54 L71 62 L49 62 Z" fill="#7A9A6B"/><circle cx="60" cy="58" r="3.2" fill="#fff"/><ellipse cx="43" cy="37" rx="4" ry="2.6" fill="#F5B04C" opacity=".7"/><ellipse cx="77" cy="37" rx="4" ry="2.6" fill="#F5B04C" opacity=".7"/><path class="peek-tongue" d="M57 47 Q60 56 63 47 Q60 49 57 47" fill="#E86A7A"/></g><g class="peek-paws"><g class="paw-l"><ellipse cx="42" cy="66" rx="11" ry="9" fill="#FFF8EE" stroke="#EEDDCB" stroke-width="2"/><path d="M38 63 L38 69 M43 62 L43 70" stroke="#EEDDCB" stroke-width="1.6" stroke-linecap="round"/></g><g class="paw-r"><ellipse cx="78" cy="66" rx="11" ry="9" fill="#FFF8EE" stroke="#EEDDCB" stroke-width="2"/><path d="M74 63 L74 69 M79 62 L79 70" stroke="#EEDDCB" stroke-width="1.6" stroke-linecap="round"/></g></g></svg>
+            </div>
+            <div class="share-banner li" aria-hidden="true"></div>
+            <span class="share-logo-badge li"><i data-lucide="linkedin"></i></span>
+            <div class="share-body">
+              <strong class="share-name">LinkedIn</strong>
+              <small class="share-followers">6,7 k abonnés</small>
+              <a class="share-btn li" data-action="share" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffoundit.univ%2Fcomment-ca-marche" target="_blank" rel="noopener">Partager</a>
+              <img class="share-qr" data-qr="https://www.linkedin.com/company/foundit-univ" alt="QR code vers la page LinkedIn FoundIt" loading="lazy">
+              <a class="share-profile-link" data-profile="linkedin" href="https://www.linkedin.com/company/foundit-univ" target="_blank" rel="noopener">linkedin.com/company/foundit-univ</a>
+            </div>
+            <span class="mini-paw" aria-hidden="true"></span>
+          </article>
+          <!-- LIEN GITHUB : https://github.com/foundit-univ -->
+          <article class="share-card" data-share="github">
+            <div class="dog-peek dog-v5" aria-hidden="true">
+              <svg class="peek-svg" viewBox="0 0 120 78" focusable="false"><g class="peek-tail"><path d="M96 52 Q110 46 108 28 Q107 22 102 22 Q97 22 98 30 Q100 40 91 44 Z" fill="#E67E22"/><circle cx="103" cy="23" r="4.5" fill="#FFF8EE" stroke="#EEDDCB" stroke-width="1.5"/></g><g class="peek-head"><ellipse cx="34" cy="30" rx="8" ry="16" fill="#C96A12" transform="rotate(14 34 30)"/><ellipse cx="86" cy="30" rx="8" ry="16" fill="#C96A12" transform="rotate(-14 86 30)"/><ellipse cx="60" cy="32" rx="27" ry="24" fill="#E67E22"/><ellipse cx="60" cy="43" rx="15.5" ry="11.5" fill="#FFF3DF"/><ellipse class="peek-eye" cx="50" cy="29" rx="3.4" ry="4.4" fill="#2D3436"/><ellipse class="peek-eye" cx="70" cy="29" rx="3.4" ry="4.4" fill="#2D3436"/><circle class="peek-glint" cx="51" cy="27.5" r="1.1" fill="#fff"/><circle class="peek-glint" cx="71" cy="27.5" r="1.1" fill="#fff"/><path class="peek-wink" d="M64 28 Q70 31 76 28" stroke="#2D3436" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="60" cy="40" rx="4" ry="3" fill="#2D3436"/><path d="M60 43 Q60 46 56.5 46 M60 43 Q60 46 63.5 46" stroke="#2D3436" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M46 54 L74 54 L71 62 L49 62 Z" fill="#7A9A6B"/><circle cx="60" cy="58" r="3.2" fill="#fff"/><ellipse cx="43" cy="37" rx="4" ry="2.6" fill="#F5B04C" opacity=".7"/><ellipse cx="77" cy="37" rx="4" ry="2.6" fill="#F5B04C" opacity=".7"/><path class="peek-tongue" d="M57 47 Q60 56 63 47 Q60 49 57 47" fill="#E86A7A"/></g><g class="peek-paws"><g class="paw-l"><ellipse cx="42" cy="66" rx="11" ry="9" fill="#FFF8EE" stroke="#EEDDCB" stroke-width="2"/><path d="M38 63 L38 69 M43 62 L43 70" stroke="#EEDDCB" stroke-width="1.6" stroke-linecap="round"/></g><g class="paw-r"><ellipse cx="78" cy="66" rx="11" ry="9" fill="#FFF8EE" stroke="#EEDDCB" stroke-width="2"/><path d="M74 63 L74 69 M79 62 L79 70" stroke="#EEDDCB" stroke-width="1.6" stroke-linecap="round"/></g></g></svg>
+            </div>
+            <div class="share-banner gh" aria-hidden="true"></div>
+            <span class="share-logo-badge gh"><i data-lucide="github"></i></span>
+            <div class="share-body">
+              <strong class="share-name">GitHub</strong>
+              <small class="share-followers">Open-source · Soutenez-nous</small>
+              <a class="share-btn gh" data-action="visit" href="https://github.com/foundit-univ" target="_blank" rel="noopener">Voir le projet</a>
+              <img class="share-qr" data-qr="https://github.com/foundit-univ" alt="QR code vers le projet GitHub FoundIt" loading="lazy">
+              <a class="share-profile-link" data-profile="github" href="https://github.com/foundit-univ" target="_blank" rel="noopener">github.com/foundit-univ</a>
+            </div>
+            <span class="mini-paw" aria-hidden="true"></span>
+          </article>
+        </div>
+        <p class="share-count" aria-live="polite">Déjà <strong id="share-total">2 348 partages</strong> par la communauté étudiante</p>
+      </div>
+    </section>
+    <!-- CTA -->
+    <section id="cta" class="section cta-wrap">
+      <div class="container">
+        <div class="cta reveal">
+          <div class="cta-bg" aria-hidden="true"></div>
+          <div class="cta-content">
+            <p class="cta-pill"><i data-lucide="zap"></i> Moins de 2 minutes</p>
+            <h2>Prêt à retrouver<br>vos affaires ?</h2>
+            <p>Après avoir compris le fonctionnement, passez à l'action : rejoignez 24 000+ étudiants qui ont récupéré portefeuilles, clés, ordinateurs et cette fameuse gourde adorée.</p>
+            <div class="cta-actions">
+              <a href="/dashboard" class="btn btn-declare btn-lg"><i data-lucide="megaphone"></i> Déclarer un objet</a>
+              <a href="/dashboard" class="btn btn-white btn-lg"><i data-lucide="layout-dashboard"></i> Aller au tableau de bord</a>
+              <a href="#how-it-works" class="btn btn-glass btn-lg">Relire les étapes</a>
+            </div>
+            <p class="cta-note"><i data-lucide="lock"></i> Connexion universitaire · Zéro spam · Gratuit pour toujours</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="/comment.js" type="module"></script>
+</body>
+</html>
