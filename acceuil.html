@@ -483,6 +483,77 @@
   </div>
   <svg class="wave wave-bottom" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 C240,90 480,10 720,45 C960,80 1200,20 1440,55 L1440,90 L0,90 Z" fill="#fdfcf0"/></svg>
 </section>
+<section id="contact" class="section cream reveal" aria-labelledby="contact-title">
+  <div class="wrap">
+    <p class="eyebrow center"><span class="dot"></span> Contactez-nous</p>
+    <h2 id="contact-title" class="h2 center">Une question ? <span class="hl">Écrivez-nous</span></h2>
+    <p class="sub center">Un doute sur un dépôt, une déclaration ou une restitution ? Écrivez-nous simplement : l'équipe vous oriente avec bienveillance, dans l'esprit d'entraide du campus.</p>
+    <div class="contact-grid">
+      <div class="contact-info-card">
+        <h3><i data-lucide="mail"></i> Nos coordonnées</h3>
+        <ul class="contact-lines">
+          <li>
+            <span class="contact-ico"><i data-lucide="at-sign"></i></span>
+            <div><strong>Email officiel</strong><p>foundit@uca.ac.ma</p>
+            <button type="button" class="btn-copy btn-copy-light" data-copy="foundit@uca.ac.ma" aria-label="Copier l'adresse email foundit@uca.ac.ma"><i data-lucide="copy"></i><span>Copier</span></button></div>
+          </li>
+          <li>
+            <span class="contact-ico"><i data-lucide="map-pin"></i></span>
+            <div><strong>Adresse</strong><p>Bd Prince Moulay Abdellah, Marrakech — Faculté des Sciences Semlalia</p></div>
+          </li>
+          <li>
+            <span class="contact-ico"><i data-lucide="clock"></i></span>
+            <div><strong>Accueil aux dépôts</strong><p>Lun – Ven, aux heures d'ouverture de la faculté. Présentez-vous avec votre carte d'étudiant.</p></div>
+          </li>
+          <li>
+            <span class="contact-ico"><i data-lucide="hourglass"></i></span>
+            <div><strong>Délai de réponse</strong><p>Nous répondons dès que possible, en priorisant les situations urgentes du campus.</p></div>
+          </li>
+        </ul>
+        <div class="contact-reminder">
+          <p><i data-lucide="archive"></i> Rappel — 3 points de dépôt officiels :</p>
+          <ol>
+            <li><strong>01</strong> Sécurité · Entrée principale</li>
+            <li><strong>02</strong> Sécurité · Intérieur</li>
+            <li><strong>03</strong> Commerce · Devant la fac</li>
+          </ol>
+          <div class="contact-mini-links"><a href="/perdu">Objets perdus</a><span>·</span><a href="/trouve">Objets trouvés</a><span>·</span><a href="/declarer">Déclarer</a></div>
+        </div>
+      </div>
+      <div class="contact-form-card">
+        <h3><i data-lucide="send"></i> Envoyer un message</h3>
+        <p class="contact-form-hint">Ce formulaire ouvre votre messagerie avec un email pré-rempli. Aucune donnée n'est stockée en ligne.</p>
+        <form id="contact-form" action="mailto:foundit@uca.ac.ma" method="post" enctype="text/plain">
+          <div class="field-row">
+            <div class="field">
+              <label for="contact-nom">Votre nom</label>
+              <input type="text" id="contact-nom" name="nom" autocomplete="name" placeholder="Ex. Salma El Fassi" required>
+            </div>
+            <div class="field">
+              <label for="contact-email">Votre email</label>
+              <input type="email" id="contact-email" name="email" autocomplete="email" placeholder="Ex. prenom.nom@etu.uca.ma" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="contact-sujet">Sujet</label>
+            <select id="contact-sujet" name="sujet" required>
+              <option value="" disabled selected>Choisissez un sujet</option>
+              <option value="perdu">Objet perdu — demander de l'aide</option>
+              <option value="trouve">Objet trouvé — signaler un dépôt</option>
+              <option value="autre">Autre question sur FoundIt</option>
+          </div>
+          <div class="field">
+            <label for="contact-message">Votre message</label>
+            <textarea id="contact-message" name="message" rows="5" placeholder="Décrivez votre situation : objet, lieu, moment…" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-orange contact-submit"><i data-lucide="send"></i> Envoyer via ma messagerie</button>
+          <p id="contact-confirm" aria-live="polite" hidden></p>
+        </form>
+      </div>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 90" preserveAspect="none" aria-hidden="true"><path d="M0,50 C240,90 480,10 720,40 C960,70 1200,90 1440,40 L1440,90 L0,90 Z" fill="#fdfcf0"/></svg>
+</section>
 <section id="cta-final" class="final reveal">
   <div class="wrap final-box">
     <span class="final-pill"><i data-lucide="siren"></i> Un objet à signaler ? C'est le moment.</span>

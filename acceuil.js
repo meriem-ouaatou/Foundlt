@@ -43,7 +43,7 @@
   function addStagger(root) {
     try {
       if (!root || !root.querySelectorAll) return;
-      var kids = root.querySelectorAll('.parc-lost, .parc-found, .obj-card, .tip-card, .cp-card, .disc-card, .annonce-card, .engage-grid article, .depot-vignette, .browser-mock, .shield-illus, .hero-illus, .teaser-visual, .soc-card, .contact-pill, .suivez-art');
+      var kids = root.querySelectorAll('.parc-lost, .parc-found, .obj-card, .tip-card, .cp-card, .disc-card, .annonce-card, .engage-grid article, .depot-vignette, .browser-mock, .shield-illus, .hero-illus, .teaser-visual, .soc-card, .contact-pill, .suivez-art, .contact-info-card, .contact-form-card');
       kids.forEach(function (el, i) {
         el.classList.add('stagger');
         if (!reduceMotion) el.style.transitionDelay = Math.min(i * 70, 420) + 'ms';
@@ -241,6 +241,49 @@
   }
   if (document.readyState !== 'loading') { bindCopy(); }
   else { document.addEventListener('DOMContentLoaded', bindCopy); }
+  function bindContactForm() {
+    try {
+      var form = document.getElementById('contact-form');
+      if (!form) return;
+      if (form.dataset.bound) return;
+      form.dataset.bound = '1';
+      form.addEventListener('submit', function (ev) {
+        try {
+          ev.preventDefault();
+          var nomEl = document.getElementById('contact-nom');
+          var emailEl = document.getElementById('contact-email');
+          var sujetEl = document.getElementById('contact-sujet');
+          var msgEl = document.getElementById('contact-message');
+          var confirm = document.getElementById('contact-confirm');
+          var nom = nomEl && nomEl.value ? nomEl.value.trim() : '';
+          var email = emailEl && emailEl.value ? emailEl.value.trim() : '';
+          var sujet = sujetEl && sujetEl.value ? sujetEl.value : '';
+          var message = msgEl && msgEl.value ? msgEl.value.trim() : '';
+          if (!nom || !email || !sujet || !message) {
+            if (confirm) {
+              confirm.hidden = false;
+              confirm.textContent = 'Merci de remplir tous les champs avant d\u2019envoyer votre message.';
+            }
+            if (typeof form.reportValidity === 'function') { try { form.reportValidity(); } catch (e) {} }
+            return;
+          }
+          var sujetLabel = sujet === 'perdu' ? 'Objet perdu' : (sujet === 'trouve' ? 'Objet trouvé' : 'Autre question');
+          var subject = '[FoundIt - ' + sujetLabel + '] Message de ' + nom;
+          var body = 'Nom : ' + nom + '\nEmail : ' + email + '\nSujet : ' + sujetLabel + '\n\nMessage :\n' + message + '\n\n— Envoyé depuis FoundIt FSSM (page Accueil, section Contactez-nous).';
+          var href = 'mailto:foundit@uca.ac.ma?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+          try { window.location.href = href; } catch (e) { console.warn('mailto failed', e); }
+          if (confirm) {
+            confirm.hidden = false;
+            confirm.textContent = 'Merci ' + nom + ' ! Votre messagerie vient de s\u2019ouvrir avec un email pré-rempli à foundit@uca.ac.ma. Il ne reste qu\u2019à cliquer sur Envoyer.';
+          }
+          try { if (msgEl) { msgEl.value = ''; } } catch (e) {}
+          try { initIcons(); } catch (e) {}
+        } catch (e) { console.warn('contact submit failed', e); }
+      });
+    } catch (e) { console.warn('contact bind failed', e); }
+  }
+  if (document.readyState !== 'loading') { bindContactForm(); }
+  else { document.addEventListener('DOMContentLoaded', bindContactForm); }
   var ticking = false;
   function parallax() {
     ticking = false;
