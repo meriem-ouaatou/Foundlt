@@ -6,6 +6,181 @@
 <title>Foundlt</title>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Plus+Jakarta+Sans:wght@500;600;700&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
  <link rel="stylesheet" href="Apropos.css" />
+ <style>
+:root {
+  --background: #F9F7F2; --foreground: #1D1D1D;
+  --primary-orange: #D95D26; --primary-found: #1D4E3E;
+  --muted-foreground: #5f6670;
+  --nav-bg: rgba(255,255,255,.55); --nav-border: rgba(255,255,255,.7); --btn-bg: rgba(255,255,255,.78); --btn-border: rgba(29,29,29,.1); --pop-bg: rgba(255,255,255,.88); --text-soft: rgba(29,29,29,.62); --line: rgba(29,29,29,.1);
+  --cream: #F9F7F2;
+}
+html.dark { --background: #0f1513; --foreground: #F9F7F2; --muted-foreground: #a3adb0; --nav-bg: rgba(26,38,34,.55); --nav-border: rgba(255,255,255,.12); --btn-bg: rgba(26,38,34,.85); --btn-border: rgba(255,255,255,.12); --pop-bg: rgba(26,38,34,.92); --text-soft: rgba(249,247,242,.7); --line: rgba(255,255,255,.12); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+.hidden { display: none !important; }
+body { font-family: 'Plus Jakarta Sans', Tajawal, sans-serif; color: var(--foreground); background: var(--background); min-height: 100vh; display: flex; flex-direction: column; transition: background .3s, color .3s; }
+html[dir="rtl"] body { font-family: Tajawal, 'Plus Jakarta Sans', sans-serif; }
+ 
+/* FOND */
+.bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: var(--background); }
+.blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: .5; }
+.b1 { width: 520px; height: 520px; background: var(--primary-orange); top: -140px; left: -120px; }
+.b2 { width: 600px; height: 600px; background: var(--primary-found); top: 30%; right: -200px; opacity: .4; }
+.b3 { width: 460px; height: 460px; background: #f0c9a8; bottom: -160px; left: 25%; }
+html.dark .blob { opacity: .3; }
+@media (prefers-reduced-motion: no-preference) {
+  .b1 { animation: d1 22s ease-in-out infinite alternate; } .b2 { animation: d2 28s ease-in-out infinite alternate; }
+}
+@keyframes d1 { to { transform: translate(160px,120px); } } @keyframes d2 { to { transform: translate(-140px,-100px); } }
+ 
+/* NAVBAR VERTE (verre) */
+.nav-shell { position: sticky; top: 14px; z-index: 100; padding: 0 16px; }
+.nav-glass {
+  position: relative; /* AJOUT : sert de repère pour centrer les liens */
+  max-width: 80rem; margin: 0 auto; height: 68px; padding: 0 20px;
+  display: flex; align-items: center; gap: 28px;
+  background: var(--nav-bg); backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid var(--nav-border); border-radius: 12px;
+  box-shadow: 0 18px 40px rgba(29,78,62,.14), inset 0 1px 0 rgba(255,255,255,.5);
+}
+ 
+/* LOGO (version claire sur fond vert) */
+.logo { display: inline-flex; align-items: baseline; font-family: 'Marcellus', Georgia, serif; font-size: 30px; line-height: 1; color: var(--primary-orange); text-decoration: none; cursor: pointer; flex-shrink: 0; }
+.logo .it { color: var(--primary-found); }
+html.dark .logo .it { color: #4fae8e; }
+.logo .handle { stroke: var(--primary-found); }
+html.dark .logo .handle { stroke: #4fae8e; }
+.logo .lens { width: .83em; height: .83em; flex-shrink: 0; margin: 0 -.04em 0 .01em; transform: translateY(.235em); overflow: visible; direction: ltr; }
+ 
+/* LIENS */
+.main-nav { display: flex; gap: 26px; }
+/* AJOUT : liens centrés au milieu de la barre */
+@media (min-width: 900px) {
+  .main-nav { position: absolute; left: 50%; transform: translateX(-50%); }
+}
+.nav-link { color: var(--text-soft); text-decoration: none; font-weight: 600; font-size: .92rem; padding: 6px 0; border-bottom: 2px solid transparent; transition: color .2s, border-color .2s; }
+.nav-link:hover { color: var(--primary-orange); }
+.nav-link.active { color: var(--primary-orange); border-bottom-color: var(--primary-orange); }
+ 
+/* ACTIONS */
+.header-actions { display: flex; align-items: center; gap: 10px; margin-inline-start: auto; }
+.icon-button, .mobile-burger, .lang-btn {
+  height: 42px; border-radius: 999px; display: flex; align-items: center; justify-content: center; gap: 6px;
+  background: var(--btn-bg); color: var(--foreground); border: 1px solid var(--btn-border); cursor: pointer; transition: border-color .2s, background .2s;
+}
+.icon-button, .mobile-burger { width: 42px; }
+.lang-btn { padding: 0 14px; font: 600 .85rem 'Plus Jakarta Sans', sans-serif; }
+.icon-button:hover, .lang-btn:hover, .mobile-burger:hover { border-color: var(--primary-orange); background: var(--btn-bg); }
+.icon-button.open { border-color: var(--primary-orange); box-shadow: 0 0 0 3px rgba(217,93,38,.3); }
+#theme-icon { color: #e0a100; }
+.desktop-only { display: none; } .mobile-burger { display: flex; }
+@media (min-width: 900px) { .desktop-only { display: flex; } .mobile-burger { display: none; } }
+ 
+.btn-declare { align-items: center; gap: 4px; padding: 0 20px; height: 42px; border-radius: 999px; background: var(--primary-orange); color: #fff; font-weight: 700; font-size: .88rem; text-decoration: none; box-shadow: 0 8px 20px rgba(217,93,38,.4); transition: transform .25s cubic-bezier(.34,1.56,.64,1), background .2s; }
+.btn-declare:hover { background: #c44f1e; transform: scale(1.05); }
+.lang-wrapper, .profile-wrapper { position: relative; }
+ 
+/* POPOVERS */
+.pop { position: absolute; top: 58px; inset-inline-end: 0; z-index: 101; background: var(--pop-bg); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 24px 50px rgba(29,78,62,.18); color: var(--foreground); }
+.lang-menu { width: 160px; padding: 6px; }
+.menu-item { width: 100%; background: transparent; border: none; color: var(--foreground); font: 600 .9rem inherit; font-family: inherit; text-align: start; padding: 11px 14px; border-radius: 10px; cursor: pointer; display: flex; gap: 8px; }
+.menu-item:hover { background: rgba(29,78,62,.1); }
+ 
+/* PANNEAU PROFIL (invité) */
+.profile-panel { width: 320px; max-width: 88vw; padding: 26px 20px 20px; text-align: center; }
+.profile-avatar { width: 72px; height: 72px; margin: 0 auto 14px; border-radius: 50%; background: rgba(217,93,38,.18); display: flex; align-items: center; justify-content: center; color: var(--primary-orange); }
+.profile-title { font-size: 1.15rem; font-weight: 700; }
+.profile-sub { font-size: .85rem; color: var(--text-soft); margin: 6px 0 22px; }
+.panel-btn { display: block; width: 100%; padding: 14px; border-radius: 12px; font-weight: 700; font-size: .95rem; text-decoration: none; transition: all .2s; font-family: inherit; }
+.panel-btn.primary { background: var(--primary-orange); color: #fff; border: 1px solid var(--primary-orange); margin-bottom: 10px; }
+.panel-btn.primary:hover { background: #c44f1e; }
+.panel-btn.outline { background: transparent; color: var(--foreground); border: 1px solid var(--line); }
+.panel-btn.outline:hover { border-color: var(--primary-orange); color: var(--primary-orange); }
+ 
+/* MENU MOBILE */
+.mobile-menu { max-width: 80rem; margin: 8px auto 0; padding: 8px 20px 16px; border-radius: 12px; background: var(--nav-bg); backdrop-filter: blur(18px); border: 1px solid var(--nav-border); }
+.mobile-menu a { display: block; padding: 12px 0; color: var(--foreground); text-decoration: none; font-weight: 600; }
+.mobile-menu a.active { color: var(--primary-orange); }
+.mobile-menu .btn-declare { display: inline-flex; margin-top: 8px; color: #fff; }
+ 
+/* ===== FOOTER ===== */
+.site-footer { background: #163B30; color: #F9F7F2; position: relative; margin-top: 90px; }
+.waves { position: absolute; left: 0; width: 100%; top: -89px; height: 90px; line-height: 0; pointer-events: none; }
+.waves svg { width: 100%; height: 100%; display: block; }
+.waves use { animation: wave-move 25s cubic-bezier(.55,.5,.45,.5) infinite; }
+.waves use:nth-child(1) { animation-delay: -2s; animation-duration: 8s; }
+.waves use:nth-child(2) { animation-delay: -3s; animation-duration: 12s; }
+.waves use:nth-child(3) { animation-delay: -4s; animation-duration: 16s; }
+.waves use:nth-child(4) { animation-delay: -5s; animation-duration: 22s; }
+@keyframes wave-move { 0% { transform: translate3d(-90px,0,0); } 100% { transform: translate3d(85px,0,0); } }
+@media (prefers-reduced-motion: reduce) { .waves use { animation: none; } }
+.footer-grid {
+  max-width: 80rem; margin: 0 auto; padding: 64px 24px 48px;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px;
+}
+.footer-col h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 20px; color: #F9F7F2; }
+.footer-col ul { list-style: none; }
+.footer-col li + li { margin-top: 14px; }
+.footer-col a { color: rgba(249,247,242,.72); text-decoration: none; font-size: .95rem; transition: color .2s; }
+.footer-col a:hover { color: var(--primary-orange); }
+.footer-col p { color: rgba(249,247,242,.72); font-size: .95rem; line-height: 1.65; }
+.footer-col p + p { margin-top: 10px; }
+ 
+/* Love the idea */
+.socials { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+.socials a {
+  width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,.06); border: 1px solid rgba(249,247,242,.2); color: rgba(249,247,242,.8); transition: all .2s;
+}
+.socials a:hover { background: var(--primary-orange); border-color: var(--primary-orange); color: #fff; transform: translateY(-2px); }
+ 
+/* Une trouvaille ? */
+.footer-btn {
+  display: inline-block; margin-top: 20px; padding: 13px 22px; border-radius: 12px;
+  background: var(--primary-orange); color: #fff !important; font-weight: 700; font-size: .95rem;
+  transition: background .2s, transform .25s cubic-bezier(.34,1.56,.64,1);
+}
+.footer-btn:hover { background: #c44f1e; transform: translateY(-2px); }
+ 
+/* Petite barre du bas */
+.footer-bottom { padding: 0 16px 20px; }
+.footer-bottom p { max-width: 80rem; margin: 0 auto; padding: 18px 24px; font-size: .85rem; color: rgba(249,247,242,.7); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 12px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+ 
+@media (max-width: 960px) { .footer-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .footer-grid { grid-template-columns: 1fr; padding: 48px 20px 32px; } }
+ 
+main { flex: 1; min-height: 80vh; }
+ 
+/* Le logo ne s'inverse jamais en arabe (RTL) */
+.logo { direction: ltr; unicode-bidi: isolate; }
+ 
+/* ===== LOGO DANS LE FOOTER ===== */
+.footer-brand { max-width: 80rem; margin: 0 auto; padding: 56px 24px 0; }
+.footer-brand .logo { font-size: 36px; }
+html .site-footer .logo .it { color: #F9F7F2; }
+html .site-footer .logo .handle { stroke: #F9F7F2; }
+.site-footer .footer-grid { padding-top: 36px; }
+ 
+/* ===== ÉTATS CONNECTÉ / INVITÉ ===== */
+html[data-auth="out"] .auth-in { display: none !important; }
+html[data-auth="in"] .auth-out { display: none !important; }
+.notification-wrapper { position: relative; }
+.font-bold { font-weight: 700; } .text-red { color: #ef4444 !important; }
+.notif-popover { width: 320px; max-width: 88vw; overflow: hidden; }
+.notif-header { padding: 16px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+#mark-all-read { background: none; border: none; color: var(--primary-orange); font: 700 .72rem 'Plus Jakarta Sans', sans-serif; cursor: pointer; }
+.notif-item { padding: 14px 16px; font-size: .87rem; border-bottom: 1px solid var(--line); }
+.notif-item:last-child { border-bottom: none; }
+.notif-item.unread { background: rgba(217,93,38,.1); }
+.profile-pill { display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 12px 0 4px; border-radius: 999px; background: var(--btn-bg); color: var(--foreground); border: 1px solid var(--btn-border); cursor: pointer; font: 600 .9rem 'Plus Jakarta Sans', sans-serif; transition: border-color .2s; }
+.profile-pill:hover, .profile-pill.open { border-color: var(--primary-orange); }
+.avatar-circle { width: 32px; height: 32px; border-radius: 50%; overflow: hidden; background: #e8e4da; flex-shrink: 0; display: block; }
+.avatar-circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.profile-menu { width: 250px; padding: 8px; }
+.menu-header { display: flex; align-items: center; gap: 12px; padding: 12px; }
+.menu-email { font-size: .75rem; color: var(--text-soft); }
+.menu-divider { height: 1px; background: var(--line); margin: 4px 0; }
+@media (max-width: 899px) { .profile-pill .profile-name { display: none; } .profile-pill { padding: 0 10px 0 4px; } }
+</style>
 </head>
 <body>
  
@@ -19,14 +194,13 @@
       <path d="M12.5 17.5a8.5 8.5 0 0 1 6-5" fill="none" stroke="#D95D26" stroke-width="2.6" stroke-linecap="round" opacity=".55"/>
       <line class="handle" x1="31" y1="31" x2="43" y2="43" stroke-width="6.5" stroke-linecap="round"/>
     </svg>und<span class="it">lt</span></a>
- 
-    <nav class="main-nav desktop-only">
-      <a href="#" class="nav-link active" data-view="home" data-i18n="nav-home">Accueil</a>
-      <a href="#" class="nav-link" data-view="lost" data-i18n="nav-lost">Objets perdus</a>
-      <a href="#" class="nav-link" data-view="found" data-i18n="nav-found">Objets trouvés</a>
-      <a href="#" class="nav-link" data-view="contact" data-i18n="nav-contact">Contact</a>
-      <a href="#" class="nav-link" data-view="A propos" data-i18n="nav-contact">À propos</a>
-    </nav>
+ <nav class="main-nav desktop-only">
+  <a href="acceuil.html" class="nav-link">Accueil</a>
+  <a href="objets perdus.html" class="nav-link">Objets perdus</a>
+  <a href="objets trouves.html" class="nav-link">Objets trouvés</a>
+  <a href="contact.html" class="nav-link">Contact</a>
+  <a href="Apropos.html" class="nav-link">À propos</a>
+</nav>
  
     <div class="header-actions">
       <button class="icon-button" id="theme-toggle" title="Thème" aria-label="Thème">
@@ -93,75 +267,97 @@
     </div>
   </header>
  
-  <div class="mobile-menu hidden" id="mobile-menu">
-    <a href="#" class="active" data-view="home" data-i18n="nav-home">Accueil</a>
-    <a href="#" data-view="lost" data-i18n="nav-lost">Objets perdus</a>
-    <a href="#" data-view="found" data-i18n="nav-found">Objets trouvés</a>
-    <a href="#" data-view="contact" data-i18n="nav-contact">Contact</a>
-    <a href="#" class="btn-declare"><span>+</span><span data-i18n="nav-publish">Déclarer</span></a>
-  </div>
+ <div class="mobile-menu hidden" id="mobile-menu">
+  <a href="acceuil.html">Accueil</a>
+  <a href="objets perdus.html">Objets perdus</a>
+  <a href="objets trouves.html">Objets trouvés</a>
+  <a href="contact.html">Contact</a>
+  <a href="apropos.html">À propos</a>
 </div>
- 
-<main><main class="about-page">
 
-    <!-- HERO SECTION -->
+<main class="about-page">
+
+    <!-- INTRO SECTION -->
     <section class="about-hero">
 
         <div class="about-hero-content">
-
-            <span class="about-tag">🌿 À PROPOS DE FOUNDLETS</span>
+            <span class="about-label">QUI SOMMES-NOUS ?</span>
 
             <h1>
-                Plus qu'une plateforme,<br>
-                <span>une communauté solidaire.</span>
+                Derrière chaque objet perdu,
+                <span>il y a une histoire.</span>
             </h1>
 
             <p>
-                Parce que chaque objet compte, Foundlets rapproche
-                les étudiants pour faciliter la recherche et la
-                récupération des objets perdus au sein de notre faculté.
+                Nous sommes trois étudiantes qui avons décidé de transformer
+                un problème quotidien à l'université en une solution simple,
+                organisée et utile pour tous.
             </p>
 
-            <a href="home.html" class="about-btn">
-                Découvrir notre plateforme →
+            <a href="#our-story" class="about-btn">
+                Découvrir notre histoire
+                <span>→</span>
             </a>
-
         </div>
 
-        <div class="about-illustration">
-            <div class="illustration-box">
-                📦
+        <div class="about-hero-visual">
+            <div class="visual-circle circle-one"></div>
+            <div class="visual-circle circle-two"></div>
+
+            <div class="visual-card">
+                <span class="visual-icon">✦</span>
+                <h3>Lost?</h3>
+                <p>Don't worry, we're here to help!</p>
+                <div class="visual-line"></div>
+                <span class="visual-brand">FOUNDLETS</span>
             </div>
-            <span class="floating-icon icon-one">🔎</span>
-            <span class="floating-icon icon-two">🌱</span>
-            <span class="floating-icon icon-three">💚</span>
+
+            <span class="floating-item item-one">⌕</span>
+            <span class="floating-item item-two">✧</span>
+            <span class="floating-item item-three">+</span>
         </div>
 
     </section>
 
 
-    <!-- OUR MISSION -->
-    <section class="mission-section">
+    <!-- OUR STORY -->
+    <section class="about-story" id="our-story">
 
         <div class="section-heading">
-            <span>NOTRE OBJECTIF</span>
-            <h2>Pourquoi Foundlets ?</h2>
+            <span class="about-label">NOTRE HISTOIRE</span>
+            <h2>Comment <span>tout a commencé</span> ?</h2>
         </div>
 
-        <div class="mission-card">
+        <div class="story-box">
 
-            <div class="mission-icon">🎯</div>
+            <div class="story-number">01</div>
 
-            <div>
-                <h3>Notre mission</h3>
+            <div class="story-content">
+                <h3>Une idée née d'un problème réel</h3>
 
                 <p>
-                    Foundlets est une plateforme dédiée aux objets
-                    perdus et trouvés à la Faculté des Sciences Semlalia.
-                    Elle a pour objectif de faciliter la communication
-                    entre étudiants et de rendre la récupération des
-                    objets plus simple, rapide et organisée.
+                    Tout a commencé par une observation simple :
+                    à l'université, les annonces concernant les objets
+                    perdus et trouvés sont souvent dispersées dans
+                    différents groupes WhatsApp.
                 </p>
+
+                <p>
+                    Les informations se mélangent, les publications
+                    deviennent difficiles à retrouver et certains objets
+                    ne retrouvent jamais leurs propriétaires.
+                </p>
+
+                <p>
+                    Nous avons alors imaginé une plateforme centralisée
+                    qui rassemble toutes ces annonces dans un seul endroit,
+                    de manière claire, simple et organisée.
+                </p>
+
+                <div class="story-highlight">
+                    <span>✦</span>
+                    Une petite idée pour créer une grande différence.
+                </div>
             </div>
 
         </div>
@@ -169,81 +365,191 @@
     </section>
 
 
-    <!-- OUR VALUES -->
-    <section class="values-section">
+    <!-- OUR OBJECTIVES -->
+    <section class="about-objectives">
 
         <div class="section-heading">
-            <span>CE QUI NOUS GUIDE</span>
-            <h2>Nos valeurs</h2>
-            <p>Les principes qui donnent vie à notre projet.</p>
-        </div>
-
-        <div class="values-grid">
-
-            <div class="value-card">
-                <div class="value-icon">🤝</div>
-                <h3>Solidarité</h3>
-                <p>
-                    Encourager l'entraide et la coopération
-                    entre les étudiants.
-                </p>
-            </div>
-
-            <div class="value-card">
-                <div class="value-icon">🛡️</div>
-                <h3>Confiance</h3>
-                <p>
-                    Favoriser des échanges responsables
-                    au sein de la communauté universitaire.
-                </p>
-            </div>
-
-            <div class="value-card">
-                <div class="value-icon">💚</div>
-                <h3>Engagement</h3>
-                <p>
-                    Contribuer à améliorer la vie quotidienne
-                    sur notre campus.
-                </p>
-            </div>
-
-            <div class="value-card">
-                <div class="value-icon">✨</div>
-                <h3>Utilité</h3>
-                <p>
-                    Proposer une solution simple pour
-                    retrouver ce qui compte.
-                </p>
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- UNIVERSITY SECTION -->
-    <section class="university-section">
-
-        <div class="university-content">
-
-            <span>NOTRE COMMUNAUTÉ</span>
-
-            <h2>
-                Au service des étudiants
-                de la FSSM.
-            </h2>
+            <span class="about-label">NOTRE MISSION</span>
+            <h2>Ce que nous voulons <span>accomplir</span></h2>
 
             <p>
-                Foundlets est un projet universitaire imaginé
-                pour répondre à un besoin réel de notre communauté.
-                Ensemble, faisons de notre faculté un espace
-                plus organisé et solidaire.
+                Plus qu'une plateforme, nous voulons créer
+                un espace d'entraide au sein de notre université.
             </p>
+        </div>
+
+        <div class="objectives-grid">
+
+            <article class="objective-card">
+                <div class="objective-icon">♡</div>
+                <h3>Solidarité</h3>
+                <p>
+                    Encourager les étudiants à s'entraider
+                    et à retrouver ensemble les objets perdus.
+                </p>
+                <span class="objective-number">01</span>
+            </article>
+
+            <article class="objective-card">
+                <div class="objective-icon">⌕</div>
+                <h3>Organisation</h3>
+                <p>
+                    Regrouper les annonces dans un espace unique,
+                    clair et facile à consulter.
+                </p>
+                <span class="objective-number">02</span>
+            </article>
+
+            <article class="objective-card">
+                <div class="objective-icon">✧</div>
+                <h3>Technologie utile</h3>
+                <p>
+                    Utiliser le numérique pour résoudre
+                    un problème concret de la vie universitaire.
+                </p>
+                <span class="objective-number">03</span>
+            </article>
 
         </div>
 
-        <div class="university-icon">
-            🎓
+    </section>
+
+
+    <!-- OUR TEAM -->
+    <section class="about-team">
+
+        <div class="section-heading">
+            <span class="about-label">RENCONTREZ L'ÉQUIPE</span>
+            <h2>Trois étudiantes, <span>une seule idée.</span></h2>
+
+            <p>
+                Derrière Foundlets, il y a une équipe motivée
+                par l'envie de créer quelque chose d'utile.
+            </p>
+        </div>
+
+
+        <div class="team-grid">
+
+            <!-- ASSIA -->
+            <article class="team-card team-card-one">
+
+                <div class="team-top">
+                    <span class="team-index">01 / TEAM</span>
+                    <span class="team-decoration">✧</span>
+                </div>
+
+                <div class="team-avatar">A</div>
+
+                <h3>Assia Essataa</h3>
+                <span class="team-role">Étudiante</span>
+
+                <div class="team-divider"></div>
+
+                <div class="team-info">
+                    <span>NIVEAU D'ÉTUDES</span>
+                    <p>À compléter</p>
+                </div>
+
+                <div class="team-info">
+                    <span>RESPONSABILITÉ</span>
+                    <p>À compléter</p>
+                </div>
+
+                <div class="team-actions">
+                    <a href="mailto:EMAIL_ASSIA_A_REMPLACER"
+                       class="team-link">
+                        ✉ Email académique
+                    </a>
+
+                    <a href="assia.html" class="team-page-link"
+                       aria-label="Page personnelle d'Assia">
+                        →
+                    </a>
+                </div>
+
+            </article>
+
+
+            <!-- DOUNIA -->
+            <article class="team-card team-card-two">
+
+                <div class="team-top">
+                    <span class="team-index">02 / TEAM</span>
+                    <span class="team-decoration">✧</span>
+                </div>
+
+                <div class="team-avatar">D</div>
+
+                <h3>Dounia Abu Lkasim</h3>
+                <span class="team-role">Étudiante</span>
+
+                <div class="team-divider"></div>
+
+                <div class="team-info">
+                    <span>NIVEAU D'ÉTUDES</span>
+                    <p>À compléter</p>
+                </div>
+
+                <div class="team-info">
+                    <span>RESPONSABILITÉ</span>
+                    <p>À compléter</p>
+                </div>
+
+                <div class="team-actions">
+                    <a href="mailto:EMAIL_DOUNIA_A_REMPLACER"
+                       class="team-link">
+                        ✉ Email académique
+                    </a>
+
+                    <a href="dounia.html" class="team-page-link"
+                       aria-label="Page personnelle de Dounia">
+                        →
+                    </a>
+                </div>
+
+            </article>
+
+
+            <!-- MARIAM -->
+            <article class="team-card team-card-three">
+
+                <div class="team-top">
+                    <span class="team-index">03 / TEAM</span>
+                    <span class="team-decoration">✧</span>
+                </div>
+
+                <div class="team-avatar">M</div>
+
+                <h3>Mariam Ouatou</h3>
+                <span class="team-role">Étudiante</span>
+
+                <div class="team-divider"></div>
+
+                <div class="team-info">
+                    <span>NIVEAU D'ÉTUDES</span>
+                    <p>À compléter</p>
+                </div>
+
+                <div class="team-info">
+                    <span>RESPONSABILITÉ</span>
+                    <p>À compléter</p>
+                </div>
+
+                <div class="team-actions">
+                    <a href="mailto:EMAIL_MARIAM_A_REMPLACER"
+                       class="team-link">
+                        ✉ Email académique
+                    </a>
+
+                    <a href="mariam.html" class="team-page-link"
+                       aria-label="Page personnelle de Mariam">
+                        →
+                    </a>
+                </div>
+
+            </article>
+
         </div>
 
     </section>
@@ -252,21 +558,94 @@
     <!-- FINAL MESSAGE -->
     <section class="about-final">
 
-        <h2>Un objet retrouvé, un sourire retrouvé. 💚</h2>
+        <span class="final-star">✦</span>
+
+        <h2>
+            Ensemble, faisons de chaque objet perdu
+            une <span>histoire retrouvée.</span>
+        </h2>
 
         <p>
-            Rejoignez la communauté Foundlets et participez
-            à une expérience universitaire plus solidaire.
+            Foundlets, une initiative étudiante pour une université
+            plus solidaire et organisée.
         </p>
 
-        <a href="home.html" class="final-btn">
-            Rejoindre Foundlets →
-        </a>
+        <a href="acceuil.html" class="about-btn final-btn">
+            Retour à l'accueil →
+        </a><br><br>
 
-    </section>
+    </section><br><br>
+<!-- FAQ Section -->
+<section class="faq-section" id="faq">
+    <div class="faq-container">
 
-</main></main>
+        <div class="faq-header">
+            <span class="faq-subtitle">FAQ</span>
+            <h2>Questions fréquentes</h2>
+            <p>Vous avez des questions ? Nous avons les réponses !</p>
+        </div>
+
+        <div class="faq-list">
+
+            <details class="faq-item">
+                <summary>Comment publier un objet perdu ?</summary>
+                <p>
+                    Accédez à la page « Objets perdus », puis remplissez
+                    le formulaire avec les informations nécessaires.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Comment signaler un objet trouvé ?</summary>
+                <p>
+                    Rendez-vous dans la section « Objets trouvés »,
+                    ajoutez une description et indiquez le lieu où
+                    vous avez trouvé l'objet.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Comment récupérer mon objet perdu ?</summary>
+                <p>
+                    Si vous reconnaissez votre objet dans les annonces,
+                    vous pouvez contacter la personne qui l'a trouvé
+                    pour organiser sa récupération.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Est-ce que Foundlt est gratuit ?</summary>
+                <p>
+                    Oui, Foundlt est une plateforme gratuite destinée
+                    à faciliter les échanges entre les étudiants.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Dois-je utiliser mon adresse universitaire ?</summary>
+                <p>
+                    Oui, la connexion se fait avec votre adresse e-mail
+                    universitaire afin de réserver l'accès aux membres
+                    de la communauté universitaire.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Comment contacter l'équipe Foundlt ?</summary>
+                <p>
+                    Vous pouvez consulter la page « Contact » pour
+                    nous envoyer vos questions ou signaler un problème.
+                </p>
+            </details>
+
+        </div>
+    </div>
+</section>
+</main>
  
+  <script src="Apropos.js"></script>
+</body>
+</html>
 <footer class="site-footer">
   <div class="waves" aria-hidden="true">
     <svg viewBox="0 24 150 28" preserveAspectRatio="none">
@@ -280,7 +659,7 @@
     </svg>
   </div>
   <div class="footer-brand">
-    <a class="logo" href="home.html" aria-label="Foundlt">F<svg class="lens" viewBox="0 0 48 48" aria-hidden="true">
+    <a class="logo" href="acceuil.html" aria-label="Foundlt">F<svg class="lens" viewBox="0 0 48 48" aria-hidden="true">
       <circle cx="20" cy="20" r="14.5" fill="none" stroke="#D95D26" stroke-width="5"/>
       <path d="M12.5 17.5a8.5 8.5 0 0 1 6-5" fill="none" stroke="#D95D26" stroke-width="2.6" stroke-linecap="round" opacity=".55"/>
       <line class="handle" x1="31" y1="31" x2="43" y2="43" stroke-width="6.5" stroke-linecap="round"/>
@@ -292,7 +671,7 @@
     <div class="footer-col">
       <h3 data-i18n="f-nav">Navigation</h3>
       <ul>
-        <li><a href="home.html" data-i18n="f-home">Accueil</a></li>
+        <li><a href="acceuil.html" data-i18n="f-home">Accueil</a></li>
         <li><a href="#objets-perdus" data-i18n="f-lost">Objets perdus</a></li>
         <li><a href="#objets-trouves" data-i18n="f-found">Objets trouvés</a></li>
         <li><a href="publier.html" data-i18n="f-declare">Déclarer un objet</a></li>
@@ -302,7 +681,7 @@
     <div class="footer-col">
       <h3 data-i18n="f-res">Ressources</h3>
       <ul>
-        <li><a href="#a-propos" data-i18n="f-about">À propos</a></li>
+        <li><a href="apropos.html" data-i18n="f-about">À propos</a></li>
         <li><a href="#contact-section" data-i18n="f-contact">Contact</a></li>
         <li><a href="#comment-ca-marche" data-i18n="f-how">Comment ça marche</a></li>
         <li><a href="#faq" data-i18n="f-faq">FAQ</a></li>
