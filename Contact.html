@@ -32,7 +32,7 @@
 <div class="nav-shell">
   <header class="nav-glass">
 
-    <a class="logo" href="home.html" aria-label="Foundlt">F<svg class="lens" viewBox="0 0 48 48" aria-hidden="true">
+    <a class="logo" href="acceuil.html" aria-label="Foundlt">F<svg class="lens" viewBox="0 0 48 48" aria-hidden="true">
       <circle cx="20" cy="20" r="14.5" fill="none" stroke="#D95D26" stroke-width="5"/>
       <path d="M12.5 17.5a8.5 8.5 0 0 1 6-5" fill="none" stroke="#D95D26" stroke-width="2.6" stroke-linecap="round" opacity=".55"/>
       <line class="handle" x1="31" y1="31" x2="43" y2="43" stroke-width="6.5" stroke-linecap="round"/>
@@ -40,10 +40,10 @@
 
     <nav class="main-nav desktop-only">
       <a href="acceuil.html" class="nav-link" data-i18n="nav-home">Accueil</a>
-      <a href="#objets-perdus" class="nav-link" data-i18n="nav-lost">Objets perdus</a>
-      <a href="#objets-trouves" class="nav-link" data-i18n="nav-found">Objets trouvés</a>
-      <a href="Apropos.html" class="nav-link" data-i18n="nav-found">À propos</a>
-      <a href="javascript:void(0)" onclick="scrollToSection('contact-section')" class="nav-link active" data-i18n="nav-contact">Contact</a>
+      <a href="Perdus.html" class="nav-link" data-i18n="nav-lost">Objets perdus</a>
+      <a href="objettrouves.html" class="nav-link" data-i18n="nav-found">Objets trouvés</a>
+      <a href="Apropos.html" class="nav-link">À propos</a>
+      <a href="Contact.html" class="nav-link active" data-i18n="nav-contact">Contact</a>
     </nav>
 
     <div class="header-actions">
@@ -84,7 +84,7 @@
           <p class="profile-title" data-i18n="login">Se connecter</p>
           <p class="profile-sub" data-i18n="signup">Créer un compte</p>
           <a href="connexion.html" class="panel-btn primary" data-i18n="login">Se connecter</a>
-          <a href="inscription.html" class="panel-btn outline" data-i18n="signup">Créer un compte</a>
+          <a href="connexion.html#register" class="panel-btn outline" data-i18n="signup">Créer un compte</a>
         </div>
 
         <button class="profile-pill auth-in" id="profile-trigger-in" aria-label="Mon compte">
@@ -103,7 +103,7 @@
         </div>
       </div>
 
-      <a href="publier.html" class="btn-declare desktop-only"><span>+</span><span data-i18n="nav-publish">Déclarer</span></a>
+      <a href="declarer.html" class="btn-declare desktop-only"><span>+</span><span data-i18n="nav-publish">Déclarer</span></a>
 
       <button class="mobile-burger" id="menu-btn" aria-label="Menu">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
@@ -112,11 +112,11 @@
   </header>
 
   <div class="mobile-menu hidden" id="mobile-menu">
-    <a href="home.html" class="" data-i18n="nav-home">Accueil</a>
-    <a href="#objets-perdus" class="" data-i18n="nav-lost">Objets perdus</a>
-    <a href="#objets-trouves" class="" data-i18n="nav-found">Objets trouvés</a>
-    <a href="javascript:void(0)" onclick="scrollToSection('contact-section')" class="active" data-i18n="nav-contact">Contact</a>
-    <a href="publier.html" class="btn-declare"><span>+</span><span data-i18n="nav-publish">Déclarer</span></a>
+    <a href="acceuil.html" class="" data-i18n="nav-home">Accueil</a>
+    <a href="Perdus.html" class="" data-i18n="nav-lost">Objets perdus</a>
+    <a href="objettrouves.html" class="" data-i18n="nav-found">Objets trouvés</a>
+    <a href="Contact.html" class="active" data-i18n="nav-contact">Contact</a>
+    <a href="declarer.html" class="btn-declare"><span>+</span><span data-i18n="nav-publish">Déclarer</span></a>
   </div>
 </div>
 
@@ -254,7 +254,7 @@
     </svg>
   </div>
   <div class="footer-brand">
-    <a class="logo" href="home.html" aria-label="Foundlt">F<svg class="lens" viewBox="0 0 48 48" aria-hidden="true">
+    <a class="logo" href="acceuil.html" aria-label="Foundlt">F<svg class="lens" viewBox="0 0 48 48" aria-hidden="true">
       <circle cx="20" cy="20" r="14.5" fill="none" stroke="#D95D26" stroke-width="5"/>
       <path d="M12.5 17.5a8.5 8.5 0 0 1 6-5" fill="none" stroke="#D95D26" stroke-width="2.6" stroke-linecap="round" opacity=".55"/>
       <line class="handle" x1="31" y1="31" x2="43" y2="43" stroke-width="6.5" stroke-linecap="round"/>
@@ -266,20 +266,20 @@
     <div class="footer-col">
       <h3 data-i18n="f-nav">Navigation</h3>
       <ul>
-        <li><a href="home.html" data-i18n="f-home">Accueil</a></li>
-        <li><a href="#objets-perdus" data-i18n="f-lost">Objets perdus</a></li>
-        <li><a href="#objets-trouves" data-i18n="f-found">Objets trouvés</a></li>
-        <li><a href="publier.html" data-i18n="f-declare">Déclarer un objet</a></li>
+        <li><a href="acceuil.html" data-i18n="f-home">Accueil</a></li>
+        <li><a href="Perdus.html" data-i18n="f-lost">Objets perdus</a></li>
+        <li><a href="objettrouves.html" data-i18n="f-found">Objets trouvés</a></li>
+        <li><a href="declarer.html" data-i18n="f-declare">Déclarer un objet</a></li>
       </ul>
     </div>
 
     <div class="footer-col">
       <h3 data-i18n="f-res">Ressources</h3>
       <ul>
-        <li><a href="#a-propos" data-i18n="f-about">À propos</a></li>
-        <li><a href="javascript:void(0)" onclick="scrollToSection('contact-section')" data-i18n="f-contact">Contact</a></li>
-        <li><a href="#comment-ca-marche" data-i18n="f-how">Comment ça marche</a></li>
-        <li><a href="#faq" data-i18n="f-faq">FAQ</a></li>
+        <li><a href="Apropos.html" data-i18n="f-about">À propos</a></li>
+        <li><a href="Contact.html" data-i18n="f-contact">Contact</a></li>
+        <li><a href="comment.html" data-i18n="f-how">Comment ça marche</a></li>
+        <li><a href="Apropos.html#faq" data-i18n="f-faq">FAQ</a></li>
       </ul>
     </div>
 
@@ -299,7 +299,7 @@
     <div class="footer-col">
       <h3 data-i18n="f-find">Une trouvaille ?</h3>
       <p data-i18n="f-findtxt">Vous avez mis la main sur un objet oublié dans un amphi ou la bibliothèque ?</p>
-      <a href="publier.html" class="footer-btn" data-i18n="f-report">Signaler un objet</a>
+      <a href="declarer.html" class="footer-btn" data-i18n="f-report">Signaler un objet</a>
     </div>
 
   </div>
@@ -426,7 +426,7 @@ document.addEventListener('DOMContentLoaded', function () {
   try { user = JSON.parse(localStorage.getItem('foundit_user') || 'null'); } catch (e) {}
   setAuth(user);
   $('logout-btn').onclick = () => { localStorage.removeItem('foundit_user'); setAuth(null); };
-  $('goto-dashboard').onclick = () => { alert('Mes annonces : page à venir'); closeAll(); };
+  $('goto-dashboard').onclick = () => { window.location.href = 'Profil.html'; };
 
   // 4) Notifications (exemple)
   const notifs = [{ text: 'Quelqu’un a trouvé votre objet : clés', read: false }, { text: 'Votre annonce a été publiée', read: true }];
@@ -483,5 +483,6 @@ document.addEventListener('DOMContentLoaded', function () {
   console.log('[Foundlt] navbar/footer prêts');
 });
 </script>
+<script src="session.js"></script>
 </body>
 </html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Foundlt — Profil</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Plus+Jakarta+Sans:wght@500;600;700&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="Profil.css">
+
+</head>
+
+<body>
+
+<div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+
+ 
+
+<!-- NAVBAR -->
+
+<div class="nav-shell"><header class="nav-glass">
+
+  <a class="logo" href="acceuil.html" aria-label="Foundlt"></a>
+
+  <nav class="main-nav">
+
+    <a class="nav-link" href="acceuil.html" data-i18n="home">Accueil</a>
+
+    <a class="nav-link" href="Perdus.html" data-i18n="lost">Objets perdus</a>
+
+    <a class="nav-link" href="objettrouves.html" data-i18n="found">Objets trouvés</a>
+
+    <a class="nav-link" href="Contact.html" data-i18n="contact">Contact</a>
+
+  </nav>
+
+  <div class="actions">
+
+    <button class="ib" id="theme" aria-label="Thème">🌙</button>
+
+    <button class="ib" id="lang" aria-label="Langue">FR</button>
+
+    <div class="pw">
+
+      <button class="pill" id="pill" aria-label="Mon compte"><span class="av" id="nav-av"></span><span id="nav-name"></span> ▾</button>
+
+      <div class="menu hidden" id="menu">
+
+        <div class="mh"><span class="av" id="menu-av"></span><div><b id="menu-name"></b><small id="menu-mail"></small></div></div>
+
+        <hr>
+
+        <button id="to-pubs" data-i18n="myads">Mes annonces</button>
+
+        <button class="red" id="logout" data-i18n="logout">Déconnexion</button>
+
+      </div>
+
+    </div>
+
+    <a class="btn declare" href="declarer.html">+ <span data-i18n="declare">Déclarer</span></a>
+
+  </div>
+
+</header></div>
+
+ 
+
+<main>
+
+  <!-- EN-TÊTE PROFIL -->
+
+  <section class="card head">
+
+    <div class="big" id="big-av"><button class="edit" id="edit-av" aria-label="Changer l'avatar">✎</button></div>
+
+    <div>
+
+      <span class="rank" id="rank"></span>
+
+      <h1 id="h-name"></h1>
+
+      <p class="meta" id="h-meta"></p>
+
+      <div class="stats">
+
+        <div class="stat"><b id="n-lost">0</b><span data-i18n="s-lost">Perdus signalés</span></div>
+
+        <div class="stat"><b id="n-found">0</b><span data-i18n="s-found">Trouvés signalés</span></div>
+
+        <div class="stat"><b id="n-ret">0</b><span data-i18n="s-ret">Rendus</span></div>
+
+        <div class="stat"><b id="n-xp">0</b><span data-i18n="s-xp">XP total</span></div>
+
+      </div>
+
+      <div class="xp"><span id="next"></span><em id="xp-txt"></em></div>
+
+      <div class="bar"><i id="bar"></i></div>
+
+    </div>
+
+    <div class="side">
+
+      <a class="btn" href="declarer.html">+ <span data-i18n="newad">Nouvelle annonce</span></a>
+
+      <button class="btn out" id="share" data-i18n="share">Partager</button>
+
+    </div>
+
+  </section>
+
+ 
+
+  <!-- ONGLETS -->
+
+  <nav class="tabs" role="tablist">
+
+    <button class="on" data-tab="pubs">📦 <span data-i18n="t-pubs">Mes publications</span> <span class="cnt" id="cnt">0</span></button>
+
+    <button data-tab="badges">🏅 <span data-i18n="t-badges">Badges</span></button>
+
+    <button data-tab="set">⚙️ <span data-i18n="t-set">Paramètres</span></button>
+
+    <button data-tab="pw">🔑 <span data-i18n="t-pw">Mot de passe</span></button>
+
+  </nav>
+
+ 
+
+  <section class="card tab" id="tab-pubs">
+
+    <div class="top">
+
+      <div><h2 data-i18n="t-pubs">Mes publications</h2><p class="sub" data-i18n="pubs-sub">Gère tes objets perdus et trouvés.</p></div>
+
+      <div class="chips" id="filters">
+
+        <button class="chip on" data-f="all" data-i18n="f-all">Tous</button>
+
+        <button class="chip" data-f="lost" data-i18n="f-lost">Perdu</button>
+
+        <button class="chip" data-f="found" data-i18n="f-found">Trouvé</button>
+
+        <button class="chip" data-f="returned" data-i18n="f-ret">Rendu</button>
+
+      </div>
+
+    </div>
+
+    <div class="grid2" id="pubs"></div>
+
+  </section>
+
+ 
+
+  <section class="card tab hidden" id="tab-badges">
+
+    <div class="top">
+
+      <div><h2 data-i18n="b-title">Badges & exploits</h2><p class="sub" data-i18n="b-sub">Ta serviabilité récompensée.</p></div>
+
+      <div class="chips"><span class="tag" id="b-count"></span><button class="chip" id="all-badges" data-i18n="b-all">Voir tous les badges</button></div>
+
+    </div>
+
+    <div class="bgrid" id="badges"></div>
+
+  </section>
+
+ 
+
+  <section class="card tab hidden" id="tab-set">
+
+    <h2 data-i18n="set-title">Paramètres du compte</h2><p class="sub" data-i18n="set-sub">Mets à jour tes infos.</p>
+
+    <form id="f-set" novalidate>
+
+      <label><span data-i18n="name">Nom complet</span><input id="i-name"><span class="err"></span></label>
+
+      <label><span>Email</span><input id="i-mail" type="email"><span class="err"></span></label>
+
+      <label><span data-i18n="phone">Téléphone</span><input id="i-phone"><span class="err"></span></label>
+
+      <label><span data-i18n="fac">Filière / Faculté</span><input id="i-fac"><span class="err"></span></label>
+
+      <div class="full"><button class="btn" data-i18n="save">Enregistrer</button></div>
+
+    </form>
+
+  </section>
+
+ 
+
+  <section class="card tab hidden" id="tab-pw">
+
+    <h2 data-i18n="pw-title">Changer le mot de passe</h2><p class="sub" data-i18n="pw-sub">Mot de passe actuel requis.</p>
+
+    <form id="f-pw" novalidate>
+
+      <label><span data-i18n="pw-cur">Mot de passe actuel</span><div class="rel"><input id="p-cur" type="password" autocomplete="current-password"><button type="button" class="eye" data-eye>👁</button></div><span class="err"></span></label>
+
+      <label><span data-i18n="pw-new">Nouveau mot de passe</span><div class="rel"><input id="p-new" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye>👁</button></div><div class="str"><i id="str"></i></div><span class="err"></span></label>
+
+      <label><span data-i18n="pw-conf">Confirmer</span><input id="p-conf" type="password" autocomplete="new-password"><span class="err"></span></label>
+
+      <div class="full"><button class="btn" data-i18n="pw-btn">Mettre à jour</button></div>
+
+    </form>
+
+  </section>
+
+</main>
+
+ 
+
+<!-- FOOTER -->
+
+<footer class="site-footer">
+
+  <div class="waves" aria-hidden="true">
+
+    <svg viewBox="0 24 150 28" preserveAspectRatio="none">
+
+      <defs><path id="wave" d="M-160 44c30 0 58-18 88-18s58 18 88 18 58-18 88-18 58 18 88 18v44h-352z"/></defs>
+
+      <g><use href="#wave" x="48" y="0" fill="rgba(29,78,62,.35)"/><use href="#wave" x="48" y="3" fill="rgba(29,78,62,.5)"/><use href="#wave" x="48" y="5" fill="rgba(22,59,48,.7)"/><use href="#wave" x="48" y="7" fill="#163B30"/></g>
+
+    </svg>
+
+  </div>
+
+  <div class="fbrand"><a class="logo" href="acceuil.html" aria-label="Foundlt"></a></div>
+
+  <div class="fgrid">
+
+    <div><h3 data-i18n="f-nav">Navigation</h3><ul>
+
+      <li><a href="acceuil.html" data-i18n="home">Accueil</a></li>
+
+      <li><a href="Perdus.html" data-i18n="lost">Objets perdus</a></li>
+
+      <li><a href="objettrouves.html" data-i18n="found">Objets trouvés</a></li>
+
+      <li><a href="declarer.html" data-i18n="f-decl">Déclarer un objet</a></li></ul></div>
+
+    <div><h3 data-i18n="f-res">Ressources</h3><ul>
+
+      <li><a href="Apropos.html" data-i18n="f-about">À propos</a></li>
+
+      <li><a href="Contact.html" data-i18n="contact">Contact</a></li>
+
+      <li><a href="comment.html" data-i18n="f-how">Comment ça marche</a></li>
+
+      <li><a href="Apropos.html#faq">FAQ</a></li></ul></div>
+
+    <div><h3 data-i18n="f-love">Vous aimez l’idée ?</h3><p data-i18n="f-spread">Faites passer le mot !</p>
+
+      <div class="soc">
+
+        <a href="#" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+
+        <a href="#" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+
+        <a href="#" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 15 5-3-5-3z"/></svg></a>
+
+        <a href="#" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+
+        <a href="#" aria-label="GitHub"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+
+      </div></div>
+
+    <div><h3 data-i18n="f-find">Une trouvaille ?</h3><p data-i18n="f-txt">Vous avez mis la main sur un objet oublié dans un amphi ou la bibliothèque ?</p>
+
+      <a class="fbtn" href="declarer.html" data-i18n="f-report">Signaler un objet</a></div>
+
+  </div>
+
+  <div class="fbot"><p data-i18n="f-copy">© 2026 Foundlt - Faculté des Sciences Semlalia Marrakech. Tous droits réservés.</p></div>
+
+</footer>
+
+ 
+
+<div class="ov hidden" id="ov"><div class="modal" id="mod" role="dialog" aria-modal="true"></div></div>
+<script src="session.js"></script>
+<script src="Profil.js"></script>
+
+
+</body>
+
+</html>
