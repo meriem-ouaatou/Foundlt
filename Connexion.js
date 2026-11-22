@@ -1,3 +1,11 @@
+/* Connexion.js — inscription / connexion (démo, données dans localStorage)
+   Après inscription OU connexion, la session est partagée avec toutes les pages (base.js) :
+   la navbar affiche alors le profil de l'utilisateur au lieu de "Se connecter / Créer un compte". */
+
+// Page demandée avant la connexion (ex. ?next=declarer.html) — nom de fichier .html uniquement
+const nextParam = new URLSearchParams(window.location.search).get("next");
+const nextPage = nextParam && /^[\w-]+\.html$/i.test(nextParam) ? nextParam : null;
+
 const loginForm = document.getElementById("loginForm");
 const registerForm = document.getElementById("registerForm");
 
@@ -30,13 +38,41 @@ function togglePassword(id) {
     input.type = input.type === "password" ? "text" : "password";
 }
 
+// ===== Comptes : plusieurs utilisateurs, rangés par email dans « foundletsUsers » =====
+function getUsers() {
+    let users = {};
+    try { users = JSON.parse(localStorage.getItem("foundletsUsers") || "{}") || {}; } catch (e) {}
+    // ancien format (un seul compte) : on le récupère une fois
+    try {
+        const old = JSON.parse(localStorage.getItem("foundletsUser") || "null");
+        if (old && old.email) {
+            const k = old.email.toLowerCase();
+            if (!users[k]) users[k] = old;
+            localStorage.removeItem("foundletsUser");
+            localStorage.setItem("foundletsUsers", JSON.stringify(users));
+        }
+    } catch (e) {}
+    return users;
+}
+function saveUsers(users) { localStorage.setItem("foundletsUsers", JSON.stringify(users)); }
+
 // Validation de l'email académique
 function validEmail(email) {
     return /^[a-zA-Z0-9._%+-]+@uca\.ma$/i.test(email);
 }
 
-// Création de compte - démonstration
-registerForm.addEventListener("submit", function(e) {
+// Crée le profil de l'utilisateur (page Profil) s'il n'existe pas encore pour cet email
+function ensureProfile(name, email, password) {
+    let P = null;
+    try { P = JSON.parse(localStorage.getItem("fl-profil")); } catch (e) {}
+    if (P && P.email && P.email.toLowerCase() === email.toLowerCase()) return;
+    localStorage.setItem("fl-profil", JSON.stringify({
+        av: '🔬', xp: 0, since: Date.now(), name: name, email: email, phone: "", fac: "", pw: password, pubs: []
+    }));
+}
+
+// Création de compte -> connecté tout de suite -> page Profil
+registerForm.addEventListener("submit", function (e) {
     e.preventDefault();
 
     const name = document.getElementById("fullName").value.trim();
@@ -54,19 +90,21 @@ registerForm.addEventListener("submit", function(e) {
         return;
     }
 
-    localStorage.setItem("foundletsUser", JSON.stringify({
-        name: name,
-        email: email,
-        password: password
-    }));
+    const users = getUsers();
+    if (users[email.toLowerCase()]) {
+        alert("Un compte existe déjà avec cet email. Connectez-vous.");
+        return;
+    }
+    users[email.toLowerCase()] = { name: name, email: email, password: password };
+    saveUsers(users);
 
-    alert("Compte créé avec succès !");
-    registerForm.reset();
-    showLogin();
+    Base.login({ name: name, email: email });      // range le profil de l'ancien utilisateur, charge celui-ci
+    ensureProfile(name, email, password);      // la navbar affiche maintenant son profil
+    window.location.href = nextPage || "Profil.html";
 });
 
-// Connexion - démonstration
-loginForm.addEventListener("submit", function(e) {
+// Connexion -> accueil (la navbar affiche le profil)
+loginForm.addEventListener("submit", function (e) {
     e.preventDefault();
 
     const email = document.getElementById("loginEmail").value.trim();
@@ -77,13 +115,13 @@ loginForm.addEventListener("submit", function(e) {
         return;
     }
 
-    const savedUser = JSON.parse(localStorage.getItem("foundletsUser") || "null");
+    const savedUser = getUsers()[email.toLowerCase()] || null;
 
-    if (savedUser && savedUser.email === email &&
-        savedUser.password === password) {
+    if (savedUser && savedUser.password === password) {
 
-        alert("Bienvenue " + savedUser.name + " !");
-        window.location.href = "home.html";
+        Base.login({ name: savedUser.name, email: savedUser.email });
+        ensureProfile(savedUser.name, savedUser.email, savedUser.password);
+        window.location.href = nextPage || "acceuil.html";
 
     } else {
         alert("Compte introuvable ou informations incorrectes.");
@@ -91,6 +129,21 @@ loginForm.addEventListener("submit", function(e) {
 });
 
 // Google - bouton visuel seulement
-document.getElementById("googleButton").addEventListener("click", function() {
+document.getElementById("googleButton").addEventListener("click", function () {
     alert("La connexion Google sera bientôt disponible !");
 });
+
+// Déjà connecté ? inutile de revoir le formulaire : on va sur son profil
+if (Base.user()) {
+    window.location.replace(nextPage || "Profil.html");
+}
+// Lien "Créer un compte" de la navbar : connexion.html#register
+if (window.location.hash === "#register") {
+    showRegister();
+}
+
+// Arrivé ici depuis une page réservée : on explique pourquoi
+if (nextPage && !Base.user()) {
+    document.getElementById("formSubtitle").textContent =
+        "Connectez-vous pour consulter les objets ou faire une déclaration";
+}

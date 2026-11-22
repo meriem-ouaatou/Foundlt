@@ -1,7 +1,6 @@
 /* ===== Foundlt — objettrouves.js (JavaScript pur) ===== */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const LOGO = 'F<svg class="lens" viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><circle cx="20" cy="20" r="14.5" fill="none" stroke="#D95D26" stroke-width="5"/><line class="handle" x1="31" y1="31" x2="43" y2="43" stroke="#1D4E3E" stroke-width="6.5" stroke-linecap="round"/></svg>und<span class="it">lt</span>';
 
 const CATS = [['all', '▦'], ['keys', '🔑'], ['tech', '📱'], ['bags', '🎒'], ['docs', '📄'], ['clothes', '👕'], ['other', '📦']];
 const DEFAULT_ITEMS = [
@@ -21,29 +20,14 @@ function EMO_KEYS(k) {
   return ['keys', 'tech', 'bags', 'docs', 'clothes', 'other'].includes(k) ? k : 'other';
 }
 
-let customItems = [];
-try {
-  const saved = JSON.parse(localStorage.getItem('fl-trouves') || localStorage.getItem('fl-items') || '[]');
-  if (Array.isArray(saved)) {
-    customItems = saved
-      .filter(x => !x.type || x.type === 'found' || x.type === 'trouve')
-      .map((x, idx) => ({
-        id: x.id || (1000 + idx),
-        c: EMO_KEYS(x.c || x.cat),
-        t: x.t || x.title || 'Objet trouvé',
-        l: x.l || x.loc || 'Campus Semlalia',
-        d: Number.isFinite(x.d) ? x.d : 0,
-        r: Number(x.r || x.reward || 0),
-        ds: x.ds || x.desc || ''
-      }));
-  }
-} catch {}
+const customItems = Base.items('found');   // annonces publiées depuis la page Déclarer
 
 const ITEMS = [...customItems, ...DEFAULT_ITEMS];
 const EMO = { keys: '🔑', tech: '📱', bags: '🎒', docs: '📄', clothes: '👕', other: '📦' };
 const PERIODS = [['all', 0], ['today', 1], ['p7', 7], ['p30', 30]];
 const PAGE = 6;
 
+const ck = id => ((window.Base && Base.user()) || {}).email + ':' + id;   // une demande par utilisateur et par objet
 let CLAIMS = {};
 try { CLAIMS = JSON.parse(localStorage.getItem('fl-claims') || '{}'); } catch { CLAIMS = {}; }
 
@@ -93,7 +77,7 @@ function filtered() {
     (!q || (i.t + ' ' + i.l + ' ' + i.ds).toLowerCase().includes(q)));
   if (F.sort === 'old') list.sort((a, b) => b.d - a.d);
   else if (F.sort === 'reward') list.sort((a, b) => b.r - a.r || a.d - b.d);
-  else list.sort((a, b) => a.d - b.d);
+  else list.sort((a, b) => (b.created || 0) - (a.created || 0) || a.d - b.d);   // dernières annonces publiées en premier
   return list;
 }
 
@@ -122,7 +106,7 @@ function renderCards() {
     <div class="thumb">
       <span class="tg">✔ ${t('tag')}</span>
       ${i.r ? `<span class="rw">🎁 ${i.r} DH</span>` : ''}
-      ${CLAIMS[i.id] ? `<span class="clm">⏳ ${t('claimed')}</span>` : ''}
+      ${CLAIMS[ck(i.id)] ? `<span class="clm">⏳ ${t('claimed')}</span>` : ''}
       <span class="e">${EMO[i.c]}</span>${t('c-' + i.c)}
     </div>
     <div class="ib2">
@@ -173,7 +157,7 @@ $('#cards').onclick = e => {
   if (e.target.id === 'empty-reset') { resetAll(); return; }
   const card = e.target.closest('.it'); if (!card) return; e.preventDefault();
   const i = ITEMS.find(x => x.id == card.dataset.id);
-  const isClaimed = !!CLAIMS[i.id];
+  const isClaimed = !!CLAIMS[ck(i.id)];
 
   mod.innerHTML = `<h2>${esc(i.t)}</h2><div class="dthumb">${EMO[i.c]}</div>
     <div class="dl">
@@ -198,8 +182,9 @@ $('#cards').onclick = e => {
       ev.preventDefault();
       const proof = $('#proof').value.trim();
       if (proof.length < 10) { $('#perr').textContent = t('e-claim'); return; }
-      CLAIMS[i.id] = { proof, at: Date.now() };
+      CLAIMS[ck(i.id)] = { proof, at: Date.now() };
       localStorage.setItem('fl-claims', JSON.stringify(CLAIMS));
+      Base.respond(i.id, proof);   // notification dans la cloche du propriétaire de l'annonce
       closeM();
       renderCards();
       toast(t('sent'));
@@ -207,28 +192,11 @@ $('#cards').onclick = e => {
   }
 };
 
-function setLang(l) {
-  L = l; localStorage.setItem('fl-lang', l);
-  document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
-  $('#lang').textContent = l === 'ar' ? 'AR' : 'FR';
-  $$('[data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
+/* ===== LIAISON AVEC base.js (langue, navbar) ===== */
+// quand on clique sur FR/AR dans la navbar : on met à jour les textes de la page
+document.addEventListener('base:lang', e => {
+  L = e.detail;
   $$('[data-ph]').forEach(el => el.placeholder = t(el.dataset.ph));
   renderAll();
-}
-$('#lang').onclick = () => setLang(L === 'fr' ? 'ar' : 'fr');
-function setTheme(d) { document.documentElement.classList.toggle('dark', d); $('#theme').textContent = d ? '☀️' : '🌙'; localStorage.setItem('fl-dark', d ? '1' : ''); }
-$('#theme').onclick = () => setTheme(!document.documentElement.classList.contains('dark'));
-
-$$('.logo').forEach(l => {
-  l.innerHTML = LOGO;
-  l.addEventListener('click', e => {
-    const href = l.getAttribute('href');
-    if (href && href !== '#') {
-      e.preventDefault();
-      window.location.href = href;
-    }
-  });
 });
-try { const P = JSON.parse(localStorage.getItem('fl-profil')); if (P) { $('#nav-av').textContent = P.av; $('#nav-name').textContent = P.name.split(' ')[0]; } } catch { }
-setTheme(!!localStorage.getItem('fl-dark'));
-setLang(L);
+Base.addTranslations(T);   // traductions de la page + celles de la base (applique aussi la langue)

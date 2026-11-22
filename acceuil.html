@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
-<link rel="stylesheet" href="/acceuil.css">
+<link rel="stylesheet" href="acceuil.css">
 <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 </head>
 <body>
@@ -570,6 +570,13 @@
 </section>
 </main>
 <button id="toTop" aria-label="Back to top"><i data-lucide="arrow-up"></i></button>
-<script src="/acceuil.js" type="module"></script>
+<script src="base.js"></script>
+<style>
+/* garde le design propre de l'accueil (la base ajoute seulement navbar + footer) */
+body{display:block;font-family:'Inter',system-ui,sans-serif;background:var(--cream);color:var(--ink)}
+.bg{display:none}
+main{min-height:0}
+</style>
+<script src="acceuil.js" type="module"></script>
 </body>
 </html>

@@ -1,122 +1,5 @@
 const $ = (id) => document.getElementById(id);
 
-
-/* =========================================================
-   MENU - LANGUE - THEME
-   ========================================================= */
-
-const popupIds = [
-  'lang-menu',
-  'profile-panel',
-  'profile-menu',
-  'notif-popover'
-];
-
-
-function closeAll(except) {
-
-  popupIds.forEach(id => {
-
-    if (id !== except && $(id)) {
-      $(id).classList.add('hidden');
-    }
-
-  });
-
-  ['profile-trigger','profile-trigger-in'].forEach(id => {
-    $(id)?.classList.remove('open');
-  });
-
-}
-
-
-function togglePopup(id) {
-
-  const el = $(id);
-
-  const willOpen = el.classList.contains('hidden');
-
-  closeAll(id);
-
-  el.classList.toggle('hidden', !willOpen);
-
-  const trigger = {
-    'profile-panel':'profile-trigger',
-    'profile-menu':'profile-trigger-in'
-  }[id];
-
-  if (trigger) {
-    $(trigger)?.classList.toggle('open', willOpen);
-  }
-
-}
-
-
-/* MENU MOBILE */
-
-$('mobile-burger').addEventListener('click', () => {
-
-  $('mobile-menu').classList.toggle('hidden');
-
-});
-
-
-/* THEME */
-
-$('theme-toggle').addEventListener('click', () => {
-
-  document.documentElement.classList.toggle('dark');
-
-});
-
-
-/* LANGUE */
-
-$('lang-btn').addEventListener('click', () => {
-
-  togglePopup('lang-menu');
-
-});
-
-
-/* PROFILE */
-
-$('profile-trigger').addEventListener('click', () => {
-
-  togglePopup('profile-panel');
-
-});
-
-
-$('profile-trigger-in').addEventListener('click', () => {
-
-  togglePopup('profile-menu');
-
-});
-
-
-/* NOTIFICATIONS */
-
-$('notif-trigger').addEventListener('click', () => {
-
-  togglePopup('notif-popover');
-
-});
-
-
-document.addEventListener('click', e => {
-
-  if (!e.target.closest('.lang-wrapper,.profile-wrapper,.notification-wrapper')) {
-    closeAll();
-  }
-
-  if (!e.target.closest('.nav-shell') && $('mobile-menu')) {
-    $('mobile-menu').classList.add('hidden');
-  }
-
-});
-
-
 /* =========================================================
    TRADUCTIONS FR / AR
    ========================================================= */
@@ -183,7 +66,7 @@ eyebrow:'ESPACE DE DÉCLARATION',
 
 'email':'Adresse e-mail universitaire *',
 
-'email-hint':'Utilisez votre adresse universitaire se terminant par @uca.ac.ma.',
+'email-hint':'Utilisez votre adresse universitaire se terminant par @uca.ma ou @uca.ac.ma.',
 
 'phone':'Téléphone (facultatif)',
 
@@ -231,15 +114,15 @@ submit:'Envoyer ma déclaration',
 
 'privacy-note':'Vos informations seront utilisées uniquement dans le cadre du suivi de votre déclaration.',
 
-'email-error':'Veuillez utiliser une adresse universitaire valide se terminant par @uca.ac.ma.',
+'email-error':'Veuillez utiliser une adresse universitaire valide se terminant par @uca.ma ou @uca.ac.ma.',
 
 'required-error':'Ce champ est obligatoire.',
 
 'file-error':'La photo doit être au format PNG ou JPG et ne pas dépasser 5 Mo.',
 
-'success-lost':'Votre déclaration de perte a été vérifiée. (Démo : elle ne sera pas enregistrée sans serveur/backend.)',
+'success-lost':'Votre annonce est publiée dans « Objets perdus » et ajoutée à votre profil.',
 
-'success-found':'Votre déclaration de trouvaille a été vérifiée. (Démo : elle ne sera pas enregistrée sans serveur/backend.)'
+'success-found':'Votre annonce est publiée dans « Objets trouvés » et ajoutée à votre profil.'
 
 },
 
@@ -303,7 +186,7 @@ eyebrow:'فضاء التصريح',
 
 'email':'البريد الإلكتروني الجامعي *',
 
-'email-hint':'استعمل بريدك الجامعي الذي ينتهي بـ @uca.ac.ma.',
+'email-hint':'استعمل بريدك الجامعي الذي ينتهي بـ @uca.ma أو @uca.ac.ma.',
 
 'phone':'رقم الهاتف (اختياري)',
 
@@ -351,132 +234,25 @@ submit:'إرسال التصريح',
 
 'privacy-note':'ستُستخدم معلوماتك فقط من أجل متابعة التصريح الذي قدمته.',
 
-'email-error':'يرجى استعمال بريد جامعي صحيح ينتهي بـ @uca.ac.ma.',
+'email-error':'يرجى استعمال بريد جامعي صحيح ينتهي بـ @uca.ma أو @uca.ac.ma.',
 
 'required-error':'هذا الحقل إجباري.',
 
 'file-error':'يجب أن تكون الصورة PNG أو JPG وألا يتجاوز حجمها 5 ميغابايت.',
 
-'success-lost':'تم التحقق من تصريح الضياع. (نسخة تجريبية: لن يتم حفظه دون خادم وقاعدة بيانات.)',
+'success-lost':'تم نشر إعلانك في «الأشياء المفقودة» وإضافته إلى ملفك الشخصي.',
 
-'success-found':'تم التحقق من تصريح العثور. (نسخة تجريبية: لن يتم حفظه دون خادم وقاعدة بيانات.)'
+'success-found':'تم نشر إعلانك في «الأشياء الموجودة» وإضافته إلى ملفك الشخصي.'
 
 }
 
 };
 
-
-let currentLanguage = 'fr';
-
-
-function setLanguage(lang) {
-
-  currentLanguage = lang;
-
-  document.documentElement.lang = lang;
-
-  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-
-  $('current-lang-text').textContent = lang.toUpperCase();
-
-
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-
-    const key = el.dataset.i18n;
-
-    if (translations[lang][key]) {
-      el.textContent = translations[lang][key];
-    }
-
-  });
-
-
-  updateTypeLabels();
-
-  renderNotifications();
-
-  closeAll();
-
-}
-
-
-document.querySelectorAll('[data-lang]').forEach(btn => {
-
-  btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
-
-});
-
-
 /* =========================================================
-   COMPTE ET NOTIFICATIONS
+   LIAISON AVEC base.js (langue, navbar, session)
    ========================================================= */
 
-function setAuth(state) {
-
-  document.documentElement.dataset.auth = state;
-
-  renderNotifications();
-
-  closeAll();
-
-}
-
-
-$('logout-btn').addEventListener('click', () => {
-
-  setAuth('out');
-
-});
-
-
-$('goto-dashboard').addEventListener('click', () => {
-
-  alert(
-    currentLanguage === 'ar'
-      ? 'صفحة إعلاناتي غير مفعلة بعد.'
-      : 'La page Mes annonces n’est pas encore activée.'
-  );
-
-});
-
-
-const notifications = [
-  {
-    text:'Votre déclaration sera affichée après validation.',
-    read:false
-  }
-];
-
-
-function renderNotifications() {
-
-  const logged = document.documentElement.dataset.auth === 'in';
-
-  $('mark-all-read').classList.toggle('hidden', !logged);
-
-  $('notif-list').innerHTML = logged
-
-    ? notifications.map(n =>
-        `<div class="notif-item ${n.read?'':'unread'}">${n.text}</div>`
-      ).join('')
-
-    : `<div class="notif-item">
-        ${currentLanguage==='ar'
-          ? 'سجّل الدخول لعرض إشعاراتك.'
-          : 'Connectez-vous pour voir vos notifications.'}
-      </div>`;
-
-}
-
-
-$('mark-all-read').addEventListener('click', () => {
-
-  notifications.forEach(n => n.read = true);
-
-  renderNotifications();
-
-});
-
+let currentLanguage = document.documentElement.lang || 'fr';
 
 /* =========================================================
    CHOIX OBJET PERDU / OBJET TROUVE
@@ -650,6 +426,53 @@ $('photo').addEventListener('change', () => {
 });
 
 
+/* =========================================================
+   PUBLICATION : liste publique (fl-items) + profil (fl-profil)
+   ========================================================= */
+
+const CAT_MAP = {            // valeur du formulaire -> [catégorie des listes, emoji, couleur 1, couleur 2]
+  electronique: ['tech',    '📱', '#dfe7f5', '#8fa6d6'],
+  documents:    ['docs',    '📄', '#e8dccb', '#c9a97b'],
+  cles:         ['keys',    '🔑', '#e3f3ec', '#8fcdb0'],
+  vetements:    ['clothes', '👕', '#f1dfe8', '#d79ab8'],
+  sac:          ['bags',    '🎒', '#cfd5dc', '#8e99a6'],
+  autre:        ['other',   '📦', '#ece6d8', '#c4b58f']
+};
+
+function publishDeclaration() {
+  const [c, e, c1, c2] = CAT_MAP[$('category').value] || CAT_MAP.autre;
+  const id = Date.now();
+  const title = $('item-name').value.trim();
+  const place = $('place').value.trim();
+  const date = $('item-date').value;
+  const user = Base.user() || {};
+  const email = user.email || $('email').value.trim();
+  const name = user.name || $('fullname').value.trim();
+
+  /* 1) liste publique : lue par les pages Objets perdus / Objets trouvés */
+  try {
+    const items = JSON.parse(localStorage.getItem('fl-items') || '[]');
+    items.unshift({
+      id, type: declarationType, c, t: title, l: place, date,
+      ds: $('description').value.trim(), r: 0, st: 'open',
+      owner: email, by: name, phone: $('phone').value.trim(), created: id
+    });
+    localStorage.setItem('fl-items', JSON.stringify(items));
+  } catch (err) {}
+
+  /* 2) profil : apparaît dans « Mes publications » */
+  let P = null;
+  try { P = JSON.parse(localStorage.getItem('fl-profil')); } catch (err) {}
+  if (!P || (email && P.email !== email)) {
+    let acc = {};
+    try { acc = (JSON.parse(localStorage.getItem('foundletsUsers') || '{}') || {})[String(email).toLowerCase()] || {}; } catch (err) {}
+    P = { av: '🔬', xp: 0, since: Date.now(), name, email, phone: '', fac: '', pw: acc.password || '', pubs: [] };
+  }
+  if (!Array.isArray(P.pubs)) P.pubs = [];
+  P.pubs.unshift({ id, t: title, l: place, d: date, st: declarationType, e, c1, c2, created: id });
+  try { localStorage.setItem('fl-profil', JSON.stringify(P)); } catch (err) {}
+}
+
 /* ENVOI DU FORMULAIRE */
 
 form.addEventListener('submit', e => {
@@ -700,7 +523,7 @@ form.addEventListener('submit', e => {
   const email = $('email');
 
 
-  const universityEmail = /^[a-zA-Z0-9._%+-]+@uca\.ac\.ma$/i;
+  const universityEmail = /^[a-zA-Z0-9._%+-]+@uca(\.ac)?\.ma$/i;
 
 
   if (
@@ -753,6 +576,19 @@ form.addEventListener('submit', e => {
   }
 
 
+  /* Publier l'annonce (listes publiques + profil), puis vider le formulaire */
+
+  publishDeclaration();
+
+  form.reset();
+
+  $('declaration-type').value = declarationType;
+
+  $('file-name').textContent = translations[currentLanguage]['upload-hint'];
+
+  prefillFromSession();
+
+
   /* Message de réussite */
 
   $('success-message').textContent =
@@ -784,6 +620,20 @@ form.addEventListener('submit', e => {
 
 /* INITIALISATION */
 
-setLanguage('fr');
+function prefillFromSession() {
+  const u = Base.user();
+  if (!u) return;
+  if (!$('fullname').value) $('fullname').value = u.name || '';
+  if (!$('email').value) $('email').value = u.email || '';
+}
+prefillFromSession();
 
-renderNotifications();
+
+Base.addTranslations(translations);          // traductions de la page + celles de la base
+currentLanguage = document.documentElement.lang || 'fr';
+updateTypeLabels();
+
+document.addEventListener('base:lang', e => {  // quand on clique sur FR/AR dans la navbar
+  currentLanguage = e.detail;
+  updateTypeLabels();
+});

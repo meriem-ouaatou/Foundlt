@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foundlt — Objets perdus (en maintenance)</title>
+<style>
+  .maint-wrap{display:grid;place-items:center;padding:40px 16px;min-height:80vh}
+  .maint-card{max-width:560px;width:100%;text-align:center;padding:48px 32px;background:var(--pop-bg);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 40px rgba(29,78,62,.12)}
+  .maint-ico{font-size:64px;display:block;margin-bottom:12px}
+  .maint-card h1{font-family:'Marcellus',Georgia,serif;font-weight:400;font-size:clamp(1.8rem,5vw,2.4rem);margin-bottom:12px}
+  .maint-card p{color:var(--text-soft);line-height:1.7;margin-bottom:26px}
+  .maint-bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:0 auto 28px;max-width:280px}
+  .maint-bar i{display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,var(--primary-orange),var(--primary-found));animation:slide 2.2s ease-in-out infinite alternate}
+  @keyframes slide{to{transform:translateX(150%)}}
+  @media(prefers-reduced-motion:reduce){.maint-bar i{animation:none;width:60%}}
+  .maint-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .maint-actions a{padding:13px 22px;border-radius:999px;font-weight:700;text-decoration:none;border:1px solid var(--primary-orange);background:var(--primary-orange);color:#fff}
+  .maint-actions a.out{background:transparent;color:var(--foreground);border-color:var(--line)}
+</style>
+</head>
+<body>
+ 
+<main class="maint-wrap">
+  <section class="maint-card">
+    <span class="maint-ico" aria-hidden="true">🛠️</span>
+    <h1 data-i18n="p-title">Page en cours de maintenance</h1>
+    <p data-i18n="p-text">La liste des objets perdus est en cours d'amélioration. Elle sera de retour très bientôt.</p>
+    <div class="maint-bar" aria-hidden="true"><i></i></div>
+    <div class="maint-actions">
+      <a href="objettrouves.html" data-i18n="p-found">Voir les objets trouvés</a>
+      <a class="out" href="acceuil.html" data-i18n="p-home">Retour à l'accueil</a>
+    </div>
+  </section>
+</main>
+ 
+<script src="base.js"></script>
+<script>
+  Base.addTranslations({
+    fr: { 'p-title': 'Page en cours de maintenance', 'p-text': "La liste des objets perdus est en cours d'amélioration. Elle sera de retour très bientôt.", 'p-found': 'Voir les objets trouvés', 'p-home': "Retour à l'accueil" },
+    ar: { 'p-title': 'الصفحة قيد الصيانة', 'p-text': 'قائمة الأشياء المفقودة قيد التحسين وستعود قريباً جداً.', 'p-found': 'عرض الأشياء الموجودة', 'p-home': 'العودة إلى الرئيسية' }
+  });
+</script>
+</body>
+</html>

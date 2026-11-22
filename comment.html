@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/comment.css">
+  <link rel="stylesheet" href="comment.css">
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 </head>
 <body>
@@ -284,6 +284,13 @@
     </section>
   </main>
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-  <script src="/comment.js" type="module"></script>
+  <script src="base.js"></script>
+<style>
+/* garde le design propre de la page (la base ajoute seulement navbar + footer) */
+body{display:block;font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+.bg{display:none}
+main{min-height:0}
+</style>
+<script src="comment.js" type="module"></script>
 </body>
 </html>
