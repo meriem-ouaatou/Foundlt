@@ -5,95 +5,354 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Foundlt</title>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Plus+Jakarta+Sans:wght@500;600;700&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
- <link rel="stylesheet" href="Apropos.css" />
+<link rel="stylesheet" href="Apropos.css">
+<style>
+:root {
+  --background: #F9F7F2; --foreground: #1D1D1D;
+  --primary-orange: #D95D26; --primary-found: #1D4E3E;
+  --muted-foreground: #5f6670;
+  --nav-bg: rgba(255,255,255,.55); --nav-border: rgba(255,255,255,.7); --btn-bg: rgba(255,255,255,.78); --btn-border: rgba(29,29,29,.1); --pop-bg: rgba(255,255,255,.88); --text-soft: rgba(29,29,29,.62); --line: rgba(29,29,29,.1);
+  --cream: #F9F7F2;
+}
+html.dark { --background: #0f1513; --foreground: #F9F7F2; --muted-foreground: #a3adb0; --nav-bg: rgba(26,38,34,.55); --nav-border: rgba(255,255,255,.12); --btn-bg: rgba(26,38,34,.85); --btn-border: rgba(255,255,255,.12); --pop-bg: rgba(26,38,34,.92); --text-soft: rgba(249,247,242,.7); --line: rgba(255,255,255,.12); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+.hidden { display: none !important; }
+body { font-family: 'Plus Jakarta Sans', Tajawal, sans-serif; color: var(--foreground); background: var(--background); min-height: 100vh; display: flex; flex-direction: column; transition: background .3s, color .3s; }
+html[dir="rtl"] body { font-family: Tajawal, 'Plus Jakarta Sans', sans-serif; }
+ 
+/* FOND */
+.bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: var(--background); }
+.blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: .5; }
+.b1 { width: 520px; height: 520px; background: var(--primary-orange); top: -140px; left: -120px; }
+.b2 { width: 600px; height: 600px; background: var(--primary-found); top: 30%; right: -200px; opacity: .4; }
+.b3 { width: 460px; height: 460px; background: #f0c9a8; bottom: -160px; left: 25%; }
+html.dark .blob { opacity: .3; }
+@media (prefers-reduced-motion: no-preference) {
+  .b1 { animation: d1 22s ease-in-out infinite alternate; } .b2 { animation: d2 28s ease-in-out infinite alternate; }
+}
+@keyframes d1 { to { transform: translate(160px,120px); } } @keyframes d2 { to { transform: translate(-140px,-100px); } }
+ 
+/* NAVBAR VERTE (verre) */
+.nav-shell { position: sticky; top: 14px; z-index: 100; padding: 0 16px; }
+.nav-glass {
+  position: relative; /* AJOUT : sert de repère pour centrer les liens */
+  max-width: 80rem; margin: 0 auto; height: 68px; padding: 0 20px;
+  display: flex; align-items: center; gap: 28px;
+  background: var(--nav-bg); backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid var(--nav-border); border-radius: 12px;
+  box-shadow: 0 18px 40px rgba(29,78,62,.14), inset 0 1px 0 rgba(255,255,255,.5);
+}
+ 
+/* LOGO (version claire sur fond vert) */
+.logo { display: inline-flex; align-items: baseline; font-family: 'Marcellus', Georgia, serif; font-size: 30px; line-height: 1; color: var(--primary-orange); text-decoration: none; cursor: pointer; flex-shrink: 0; }
+.logo .it { color: var(--primary-found); }
+html.dark .logo .it { color: #4fae8e; }
+.logo .handle { stroke: var(--primary-found); }
+html.dark .logo .handle { stroke: #4fae8e; }
+.logo .lens { width: .83em; height: .83em; flex-shrink: 0; margin: 0 -.04em 0 .01em; transform: translateY(.235em); overflow: visible; direction: ltr; }
+ 
+/* LIENS */
+.main-nav { display: flex; gap: 26px; }
+/* AJOUT : liens centrés au milieu de la barre */
+@media (min-width: 900px) {
+  .main-nav { position: absolute; left: 50%; transform: translateX(-50%); }
+}
+.nav-link { color: var(--text-soft); text-decoration: none; font-weight: 600; font-size: .92rem; padding: 6px 0; border-bottom: 2px solid transparent; transition: color .2s, border-color .2s; }
+.nav-link:hover { color: var(--primary-orange); }
+.nav-link.active { color: var(--primary-orange); border-bottom-color: var(--primary-orange); }
+ 
+/* ACTIONS */
+.header-actions { display: flex; align-items: center; gap: 10px; margin-inline-start: auto; }
+.icon-button, .mobile-burger, .lang-btn {
+  height: 42px; border-radius: 999px; display: flex; align-items: center; justify-content: center; gap: 6px;
+  background: var(--btn-bg); color: var(--foreground); border: 1px solid var(--btn-border); cursor: pointer; transition: border-color .2s, background .2s;
+}
+.icon-button, .mobile-burger { width: 42px; }
+.lang-btn { padding: 0 14px; font: 600 .85rem 'Plus Jakarta Sans', sans-serif; }
+.icon-button:hover, .lang-btn:hover, .mobile-burger:hover { border-color: var(--primary-orange); background: var(--btn-bg); }
+.icon-button.open { border-color: var(--primary-orange); box-shadow: 0 0 0 3px rgba(217,93,38,.3); }
+#theme-icon { color: #e0a100; }
+.desktop-only { display: none; } .mobile-burger { display: flex; }
+@media (min-width: 900px) { .desktop-only { display: flex; } .mobile-burger { display: none; } }
+ 
+.btn-declare { align-items: center; gap: 4px; padding: 0 20px; height: 42px; border-radius: 999px; background: var(--primary-orange); color: #fff; font-weight: 700; font-size: .88rem; text-decoration: none; box-shadow: 0 8px 20px rgba(217,93,38,.4); transition: transform .25s cubic-bezier(.34,1.56,.64,1), background .2s; }
+.btn-declare:hover { background: #c44f1e; transform: scale(1.05); }
+.lang-wrapper, .profile-wrapper { position: relative; }
+ 
+/* POPOVERS */
+.pop { position: absolute; top: 58px; inset-inline-end: 0; z-index: 101; background: var(--pop-bg); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 24px 50px rgba(29,78,62,.18); color: var(--foreground); }
+.lang-menu { width: 160px; padding: 6px; }
+.menu-item { width: 100%; background: transparent; border: none; color: var(--foreground); font: 600 .9rem inherit; font-family: inherit; text-align: start; padding: 11px 14px; border-radius: 10px; cursor: pointer; display: flex; gap: 8px; }
+.menu-item:hover { background: rgba(29,78,62,.1); }
+ 
+/* PANNEAU PROFIL (invité) */
+.profile-panel { width: 320px; max-width: 88vw; padding: 26px 20px 20px; text-align: center; }
+.profile-avatar { width: 72px; height: 72px; margin: 0 auto 14px; border-radius: 50%; background: rgba(217,93,38,.18); display: flex; align-items: center; justify-content: center; color: var(--primary-orange); }
+.profile-title { font-size: 1.15rem; font-weight: 700; }
+.profile-sub { font-size: .85rem; color: var(--text-soft); margin: 6px 0 22px; }
+.panel-btn { display: block; width: 100%; padding: 14px; border-radius: 12px; font-weight: 700; font-size: .95rem; text-decoration: none; transition: all .2s; font-family: inherit; }
+.panel-btn.primary { background: var(--primary-orange); color: #fff; border: 1px solid var(--primary-orange); margin-bottom: 10px; }
+.panel-btn.primary:hover { background: #c44f1e; }
+.panel-btn.outline { background: transparent; color: var(--foreground); border: 1px solid var(--line); }
+.panel-btn.outline:hover { border-color: var(--primary-orange); color: var(--primary-orange); }
+ 
+/* MENU MOBILE */
+.mobile-menu { max-width: 80rem; margin: 8px auto 0; padding: 8px 20px 16px; border-radius: 12px; background: var(--nav-bg); backdrop-filter: blur(18px); border: 1px solid var(--nav-border); }
+.mobile-menu a { display: block; padding: 12px 0; color: var(--foreground); text-decoration: none; font-weight: 600; }
+.mobile-menu a.active { color: var(--primary-orange); }
+.mobile-menu .btn-declare { display: inline-flex; margin-top: 8px; color: #fff; }
+ 
+/* ===== FOOTER ===== */
+.site-footer { background: #163B30; color: #F9F7F2; position: relative; margin-top: 90px; }
+.waves { position: absolute; left: 0; width: 100%; top: -89px; height: 90px; line-height: 0; pointer-events: none; }
+.waves svg { width: 100%; height: 100%; display: block; }
+.waves use { animation: wave-move 25s cubic-bezier(.55,.5,.45,.5) infinite; }
+.waves use:nth-child(1) { animation-delay: -2s; animation-duration: 8s; }
+.waves use:nth-child(2) { animation-delay: -3s; animation-duration: 12s; }
+.waves use:nth-child(3) { animation-delay: -4s; animation-duration: 16s; }
+.waves use:nth-child(4) { animation-delay: -5s; animation-duration: 22s; }
+@keyframes wave-move { 0% { transform: translate3d(-90px,0,0); } 100% { transform: translate3d(85px,0,0); } }
+@media (prefers-reduced-motion: reduce) { .waves use { animation: none; } }
+.footer-grid {
+  max-width: 80rem; margin: 0 auto; padding: 64px 24px 48px;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px;
+}
+.footer-col h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 20px; color: #F9F7F2; }
+.footer-col ul { list-style: none; }
+.footer-col li + li { margin-top: 14px; }
+.footer-col a { color: rgba(249,247,242,.72); text-decoration: none; font-size: .95rem; transition: color .2s; }
+.footer-col a:hover { color: var(--primary-orange); }
+.footer-col p { color: rgba(249,247,242,.72); font-size: .95rem; line-height: 1.65; }
+.footer-col p + p { margin-top: 10px; }
+ 
+/* Love the idea */
+.socials { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+.socials a {
+  width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,.06); border: 1px solid rgba(249,247,242,.2); color: rgba(249,247,242,.8); transition: all .2s;
+}
+.socials a:hover { background: var(--primary-orange); border-color: var(--primary-orange); color: #fff; transform: translateY(-2px); }
+ 
+/* Une trouvaille ? */
+.footer-btn {
+  display: inline-block; margin-top: 20px; padding: 13px 22px; border-radius: 12px;
+  background: var(--primary-orange); color: #fff !important; font-weight: 700; font-size: .95rem;
+  transition: background .2s, transform .25s cubic-bezier(.34,1.56,.64,1);
+}
+.footer-btn:hover { background: #c44f1e; transform: translateY(-2px); }
+ 
+/* Petite barre du bas */
+.footer-bottom { padding: 0 16px 20px; }
+.footer-bottom p { max-width: 80rem; margin: 0 auto; padding: 18px 24px; font-size: .85rem; color: rgba(249,247,242,.7); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 12px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+ 
+@media (max-width: 960px) { .footer-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .footer-grid { grid-template-columns: 1fr; padding: 48px 20px 32px; } }
+ 
+main { flex: 1; min-height: 80vh; }
+ 
+/* Le logo ne s'inverse jamais en arabe (RTL) */
+.logo { direction: ltr; unicode-bidi: isolate; }
+ 
+/* ===== LOGO DANS LE FOOTER ===== */
+.footer-brand { max-width: 80rem; margin: 0 auto; padding: 56px 24px 0; }
+.footer-brand .logo { font-size: 36px; }
+html .site-footer .logo .it { color: #F9F7F2; }
+html .site-footer .logo .handle { stroke: #F9F7F2; }
+.site-footer .footer-grid { padding-top: 36px; }
+ 
+/* ===== ÉTATS CONNECTÉ / INVITÉ ===== */
+html[data-auth="out"] .auth-in { display: none !important; }
+html[data-auth="in"] .auth-out { display: none !important; }
+.notification-wrapper { position: relative; }
+.font-bold { font-weight: 700; } .text-red { color: #ef4444 !important; }
+.notif-popover { width: 320px; max-width: 88vw; overflow: hidden; }
+.notif-header { padding: 16px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+#mark-all-read { background: none; border: none; color: var(--primary-orange); font: 700 .72rem 'Plus Jakarta Sans', sans-serif; cursor: pointer; }
+.notif-item { padding: 14px 16px; font-size: .87rem; border-bottom: 1px solid var(--line); }
+.notif-item:last-child { border-bottom: none; }
+.notif-item.unread { background: rgba(217,93,38,.1); }
+.profile-pill { display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 12px 0 4px; border-radius: 999px; background: var(--btn-bg); color: var(--foreground); border: 1px solid var(--btn-border); cursor: pointer; font: 600 .9rem 'Plus Jakarta Sans', sans-serif; transition: border-color .2s; }
+.profile-pill:hover, .profile-pill.open { border-color: var(--primary-orange); }
+.avatar-circle { width: 32px; height: 32px; border-radius: 50%; overflow: hidden; background: #e8e4da; flex-shrink: 0; display: block; }
+.avatar-circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.profile-menu { width: 250px; padding: 8px; }
+.menu-header { display: flex; align-items: center; gap: 12px; padding: 12px; }
+.menu-email { font-size: .75rem; color: var(--text-soft); }
+.menu-divider { height: 1px; background: var(--line); margin: 4px 0; }
+@media (max-width: 899px) { .profile-pill .profile-name { display: none; } .profile-pill { padding: 0 10px 0 4px; } }
+</style>
 </head>
 <body>
+ 
+<div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+ 
+<div class="nav-shell">
+  <header class="nav-glass">
+ 
+    <a class="logo" id="logo-home" aria-label="Foundlt">F<svg class="lens" viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="20" cy="20" r="14.5" fill="none" stroke="#D95D26" stroke-width="5"/>
+      <path d="M12.5 17.5a8.5 8.5 0 0 1 6-5" fill="none" stroke="#D95D26" stroke-width="2.6" stroke-linecap="round" opacity=".55"/>
+      <line class="handle" x1="31" y1="31" x2="43" y2="43" stroke-width="6.5" stroke-linecap="round"/>
+    </svg>und<span class="it">lt</span></a>
+ 
+    <nav class="main-nav desktop-only">
+      <a href="acceuil.html" class="nav-link" data-view="home" data-i18n="nav-home">Accueil</a>
+      <a href="#" class="nav-link" data-view="lost" data-i18n="nav-lost">Objets perdus</a>
+      <a href="#" class="nav-link" data-view="found" data-i18n="nav-found">Objets trouvés</a>
+      
+    </nav>
+ 
+    <div class="header-actions">
+      <button class="icon-button" id="theme-toggle" title="Thème" aria-label="Thème">
+        <svg id="theme-icon" width="18" height="18" viewBox="0 0 20 20" fill="currentColor"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
+      </button>
+ 
+      <div class="lang-wrapper">
+        <button class="lang-btn" id="lang-btn" type="button">
+          <span id="current-lang-text">FR</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" opacity=".7"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="pop lang-menu hidden" id="lang-menu">
+          <button class="menu-item" data-lang="fr">Français</button>
+          <button class="menu-item" data-lang="ar">العربية</button>
+        </div>
+      </div>
+ 
+      <!-- CLOCHE : toujours visible (entre FR et profil), sans badge -->
+      <div class="notification-wrapper">
+        <button class="icon-button" id="notif-trigger" aria-label="Notifications">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+        </button>
+        <div class="pop notif-popover hidden" id="notif-popover">
+          <div class="notif-header"><span class="font-bold" data-i18n="notifs">Notifications</span><button id="mark-all-read" data-i18n="markall">Tout lire</button></div>
+          <div id="notif-list"></div>
+        </div>
+      </div>
+ 
+      <div class="profile-wrapper">
+        <button class="icon-button auth-out" id="profile-trigger" title="Mon compte" aria-label="Mon compte">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+        </button>
+        <div class="pop profile-panel auth-out hidden" id="profile-panel">
+          <div class="profile-avatar">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4.5 4.5 0 100-9 4.5 4.5 0 000 9zM4 21a8 8 0 0116 0H4z"/></svg>
+          </div>
+          <p class="profile-title" data-i18n="login">Se connecter</p>
+          <p class="profile-sub" data-i18n="signup">Créer un compte</p>
+          <a href="connexion.html" id="demo-login" class="panel-btn primary" data-i18n="login">Se connecter</a>
+          <a href="inscription.html" class="panel-btn outline" data-i18n="signup">Créer un compte</a>
+        </div>
+ 
+        <button class="profile-pill auth-in" id="profile-trigger-in" aria-label="Mon compte">
+          <span class="avatar-circle"><img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Lina" alt="Lina"></span>
+          <span class="profile-name">Lina</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="pop profile-menu auth-in hidden" id="profile-menu">
+          <div class="menu-header">
+            <span class="avatar-circle"><img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Lina" alt="Lina"></span>
+            <div><p class="font-bold">Lina</p><p class="menu-email">lina@example.com</p></div>
+          </div>
+          <div class="menu-divider"></div>
+          <button class="menu-item" id="goto-dashboard" data-i18n="myads">Mes annonces</button>
+          <button class="menu-item text-red" id="logout-btn" data-i18n="logout">Déconnexion</button>
+        </div>
+      </div>
+ 
+      <a href="#" class="btn-declare desktop-only"><span>+</span><span data-i18n="nav-publish">Déclarer</span></a>
+ 
+      <button class="mobile-burger" id="mobile-burger" aria-label="Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+      </button>
+    </div>
+  </header>
+ 
+  <div class="mobile-menu hidden" id="mobile-menu">
+    <a href="#" class="active" data-view="home" data-i18n="nav-home">Accueil</a>
+    <a href="#" data-view="lost" data-i18n="nav-lost">Objets perdus</a>
+    <a href="#" data-view="found" data-i18n="nav-found">Objets trouvés</a>
+    <a href="#" data-view="contact" data-i18n="nav-contact">Contact</a>
+    <a href="#" class="btn-declare"><span>+</span><span data-i18n="nav-publish">Déclarer</span></a>
+  </div>
+</div>
+ 
+<main class="about-main">
 
-<!-- Fond, navbar et footer : fournis par base.js -->
-
-<main class="about-page">
-
-    <!-- INTRO SECTION -->
+    <!-- HERO -->
     <section class="about-hero">
 
-        <div class="about-hero-content">
-            <span class="about-label">QUI SOMMES-NOUS ?</span>
+        <span class="about-badge">🌿 Découvrez notre univers</span>
 
-            <h1>
-                Derrière chaque objet perdu,
-                <span>il y a une histoire.</span>
-            </h1>
+        <h1>
+            Derrière chaque objet perdu,<br>
+            <span>il y a une histoire.</span>
+        </h1>
 
-            <p>
-                Nous sommes trois étudiantes qui avons décidé de transformer
-                un problème quotidien à l'université en une solution simple,
-                organisée et utile pour tous.
-            </p>
+        <p>
+            FoundIt est né d'une idée simple : transformer la solidarité
+            étudiante en une solution pratique, accessible et humaine.
+        </p>
 
-            <a href="#our-story" class="about-btn">
-                Découvrir notre histoire
-                <span>→</span>
-            </a>
-        </div>
-
-        <div class="about-hero-visual">
-            <div class="visual-circle circle-one"></div>
-            <div class="visual-circle circle-two"></div>
-
-            <div class="visual-card">
-                <span class="visual-icon">✦</span>
-                <h3>Lost?</h3>
-                <p>Don't worry, we're here to help!</p>
-                <div class="visual-line"></div>
-                <span class="visual-brand">FOUNDLETS</span>
-            </div>
-
-            <span class="floating-item item-one">⌕</span>
-            <span class="floating-item item-two">✧</span>
-            <span class="floating-item item-three">+</span>
-        </div>
+        <div class="hero-decoration">✦</div>
+        <div class="hero-decoration second">♡</div>
 
     </section>
 
 
-    <!-- OUR STORY -->
-    <section class="about-story" id="our-story">
+    <!-- NOTRE HISTOIRE -->
+    <section class="our-story">
 
         <div class="section-heading">
-            <span class="about-label">NOTRE HISTOIRE</span>
-            <h2>Comment <span>tout a commencé</span> ?</h2>
+            <span>COMMENT TOUT A COMMENCÉ ?</span>
+            <h2>Notre petite histoire 📖</h2>
         </div>
 
-        <div class="story-box">
+        <div class="story-card">
 
-            <div class="story-number">01</div>
+            <div class="story-icon">💡</div>
 
             <div class="story-content">
-                <h3>Une idée née d'un problème réel</h3>
+
+                <h3>Une idée née d'un problème quotidien</h3>
 
                 <p>
-                    Tout a commencé par une observation simple :
-                    à l'université, les annonces concernant les objets
-                    perdus et trouvés sont souvent dispersées dans
-                    différents groupes WhatsApp.
+                    Tout a commencé par une situation que beaucoup
+                    d'étudiants connaissent bien...
                 </p>
 
                 <p>
-                    Les informations se mélangent, les publications
-                    deviennent difficiles à retrouver et certains objets
-                    ne retrouvent jamais leurs propriétaires.
+                    Chaque jour, dans les groupes WhatsApp universitaires,
+                    des centaines de messages étaient publiés pour signaler
+                    des objets perdus ou retrouvés : téléphones, clés,
+                    cartes universitaires, sacs, documents et bien d'autres.
                 </p>
 
                 <p>
-                    Nous avons alors imaginé une plateforme centralisée
-                    qui rassemble toutes ces annonces dans un seul endroit,
-                    de manière claire, simple et organisée.
+                    Mais avec le nombre croissant de messages, les annonces
+                    se mélangeaient rapidement aux autres discussions.
+                    Certaines informations disparaissaient parmi des
+                    dizaines de nouveaux messages et les étudiants
+                    avaient parfois du mal à retrouver leurs affaires.
                 </p>
 
-                <div class="story-highlight">
-                    <span>✦</span>
-                    Une petite idée pour créer une grande différence.
+                <p>
+                    Nous nous sommes alors posé une question :
+                    <strong>Pourquoi ne pas réunir toutes ces annonces
+                    dans un seul espace organisé et dédié aux étudiants ?</strong>
+                </p>
+
+                <p>
+                    C'est ainsi qu'est née l'idée de <strong>FoundIt</strong> !
+                    Un projet imaginé par trois étudiantes de la Faculté
+                    des Sciences Semlalia, avec une ambition commune :
+                    faciliter la recherche des objets perdus et encourager
+                    l'entraide au sein de notre communauté universitaire.
+                </p>
+
+                <div class="story-quote">
+                    « Un petit geste de solidarité peut faire une grande différence. »
                 </div>
+
             </div>
 
         </div>
@@ -101,190 +360,350 @@
     </section>
 
 
-    <!-- OUR OBJECTIVES -->
-    <section class="about-objectives">
+    <!-- NOS OBJECTIFS -->
+    <section class="our-mission">
 
         <div class="section-heading">
-            <span class="about-label">NOTRE MISSION</span>
-            <h2>Ce que nous voulons <span>accomplir</span></h2>
-
-            <p>
-                Plus qu'une plateforme, nous voulons créer
-                un espace d'entraide au sein de notre université.
-            </p>
+            <span>CE QUI NOUS MOTIVE</span>
+            <h2>Nos objectifs 🎯</h2>
+            <p>Bien plus qu'un simple site, une initiative pour les étudiants.</p>
         </div>
 
-        <div class="objectives-grid">
+        <div class="mission-grid">
 
-            <article class="objective-card">
-                <div class="objective-icon">♡</div>
+            <div class="mission-card">
+                <div class="mission-icon">🤝</div>
                 <h3>Solidarité</h3>
                 <p>
-                    Encourager les étudiants à s'entraider
-                    et à retrouver ensemble les objets perdus.
+                    Encourager les étudiants à s'entraider et à rendre
+                    les objets retrouvés à leurs propriétaires.
                 </p>
-                <span class="objective-number">01</span>
-            </article>
+            </div>
 
-            <article class="objective-card">
-                <div class="objective-icon">⌕</div>
-                <h3>Organisation</h3>
+            <div class="mission-card">
+                <div class="mission-icon">🎓</div>
+                <h3>Communauté étudiante</h3>
                 <p>
-                    Regrouper les annonces dans un espace unique,
-                    clair et facile à consulter.
+                    Créer un espace commun où les étudiants peuvent
+                    partager leurs annonces et communiquer facilement.
                 </p>
-                <span class="objective-number">02</span>
-            </article>
+            </div>
 
-            <article class="objective-card">
-                <div class="objective-icon">✧</div>
-                <h3>Technologie utile</h3>
+            <div class="mission-card">
+                <div class="mission-icon">🔎</div>
+                <h3>Recherche facilitée</h3>
                 <p>
-                    Utiliser le numérique pour résoudre
-                    un problème concret de la vie universitaire.
+                    Regrouper les annonces dans un espace organisé
+                    pour retrouver plus facilement les objets perdus.
                 </p>
-                <span class="objective-number">03</span>
-            </article>
+            </div>
+
+            <div class="mission-card">
+                <div class="mission-icon">💚</div>
+                <h3>Entraide durable</h3>
+                <p>
+                    Développer une culture de responsabilité,
+                    de confiance et de partage dans notre faculté.
+                </p>
+            </div>
 
         </div>
 
     </section>
 
 
-    <!-- OUR TEAM -->
-    <section class="about-team">
+    <!-- NOTRE EQUIPE -->
+    <section class="our-team" id="team">
 
         <div class="section-heading">
-            <span class="about-label">RENCONTREZ L'ÉQUIPE</span>
-            <h2>Trois étudiantes, <span>une seule idée.</span></h2>
+
+            <span>LES VISAGES DERRIÈRE FOUNDIT</span>
+
+            <h2>Les trois créatrices de FoundIt 👩‍💻</h2>
 
             <p>
-                Derrière Foundlets, il y a une équipe motivée
-                par l'envie de créer quelque chose d'utile.
+                Trois étudiantes, trois contributions et une seule ambition :
+                rendre notre communauté universitaire plus solidaire.
             </p>
+
         </div>
 
 
         <div class="team-grid">
 
-            <!-- ASSIA -->
-            <article class="team-card team-card-one">
-
-                <div class="team-top">
-                    <span class="team-index">01 / TEAM</span>
-                    <span class="team-decoration">✧</span>
-                </div>
-
-                <div class="team-avatar">A</div>
-
-                <h3>Assia Essataa</h3>
-                <span class="team-role">Étudiante</span>
-
-                <div class="team-divider"></div>
-
-                <div class="team-info">
-                    <span>NIVEAU D'ÉTUDES</span>
-                    <p>À compléter</p>
-                </div>
-
-                <div class="team-info">
-                    <span>RESPONSABILITÉ</span>
-                    <p>À compléter</p>
-                </div>
-
-                <div class="team-actions">
-                    <a href="mailto:EMAIL_ASSIA_A_REMPLACER"
-                       class="team-link">
-                        ✉ Email académique
-                    </a>
-
-                    <a href="assia.html" class="team-page-link"
-                       aria-label="Page personnelle d'Assia">
-                        →
-                    </a>
-                </div>
-
-            </article>
-
 
             <!-- DOUNIA -->
-            <article class="team-card team-card-two">
+            <article class="team-card">
 
                 <div class="team-top">
-                    <span class="team-index">02 / TEAM</span>
-                    <span class="team-decoration">✧</span>
+                    <span class="team-number">01</span>
+                    <span class="team-heart">♡</span>
                 </div>
 
-                <div class="team-avatar">D</div>
+                <div class="team-avatar">
+                    👩🏻‍💻
+                </div>
 
                 <h3>Dounia ABOU EL KACEM</h3>
-                <span class="team-role">Étudiante</span>
+
+                <span class="team-role">Co-fondatrice</span>
+
+                <p class="team-description">
+                    Responsable de plusieurs espaces de communication
+                    et de gestion des objets retrouvés.
+                </p>
 
                 <div class="team-divider"></div>
 
-                <div class="team-info">
-                    <span>NIVEAU D'ÉTUDES</span>
-                    <p>À compléter</p>
-                </div>
+                <h4>Ses réalisations</h4>
 
-                <div class="team-info">
-                    <span>RESPONSABILITÉ</span>
-                    <p>À compléter</p>
-                </div>
+                <div class="team-pages">
 
-                <div class="team-actions">
-                    <a href="mailto:EMAIL_DOUNIA_A_REMPLACER"
-                       class="team-link">
-                        ✉ Email académique
+                    <a href="contact.html">
+                        <span>✉</span> Contact
                     </a>
 
-                    <a href="dounia.html" class="team-page-link"
-                       aria-label="Page personnelle de Dounia">
-                        →
+                    <a href="objettrouves.html">
+                        <span>🔎</span> Objets trouvés
                     </a>
+
+                    <a href="profil.html">
+                        <span>👤</span> Profil
+                    </a>
+
+                </div>
+
+                <div class="team-email">
+
+                    <span>📧</span>
+
+                    <span class="email-missing">
+                        Email académique à compléter
+                    </span>
+
                 </div>
 
             </article>
 
 
-            <!-- MARIAM -->
-            <article class="team-card team-card-three">
+            <!-- MERIEM -->
+            <article class="team-card featured">
 
                 <div class="team-top">
-                    <span class="team-index">03 / TEAM</span>
-                    <span class="team-decoration">✧</span>
+                    <span class="team-number">02</span>
+                    <span class="team-heart">♡</span>
                 </div>
 
-                <div class="team-avatar">M</div>
+                <div class="team-avatar">
+                    👩🏽‍💻
+                </div>
 
                 <h3>Meriem OUAATOU</h3>
-                <span class="team-role">Étudiante</span>
+
+                <span class="team-role">Co-fondatrice</span>
+
+                <p class="team-description">
+                    Responsable de l'accueil, de l'accompagnement
+                    et de la gestion des annonces d'objets perdus.
+                </p>
 
                 <div class="team-divider"></div>
 
-                <div class="team-info">
-                    <span>NIVEAU D'ÉTUDES</span>
-                    <p>À compléter</p>
-                </div>
+                <h4>Ses réalisations</h4>
 
-                <div class="team-info">
-                    <span>RESPONSABILITÉ</span>
-                    <p>À compléter</p>
-                </div>
+                <div class="team-pages">
 
-                <div class="team-actions">
-                    <a href="mailto:EMAIL_MARIAM_A_REMPLACER"
-                       class="team-link">
-                        ✉ Email académique
+                    <a href="acceuil.html">
+                        <span>🏠</span> Accueil
                     </a>
 
-                    <a href="mariam.html" class="team-page-link"
-                       aria-label="Page personnelle de Mariam">
-                        →
+                    <a href="comment.html">
+                        <span>💬</span> Comment ça marche
                     </a>
+
+                    <a href="objetperdues.html">
+                        <span>🔍</span> Objets perdus
+                    </a>
+
                 </div>
+
+                <a href="mailto:m.ouaatou1639@uca.ac.ma"
+                   class="team-email">
+
+                    <span>📧</span>
+                    m.ouaatou1639@uca.ac.ma
+
+                </a>
 
             </article>
+
+
+            <!-- ASSIA -->
+            <article class="team-card">
+
+                <div class="team-top">
+                    <span class="team-number">03</span>
+                    <span class="team-heart">♡</span>
+                </div>
+
+                <div class="team-avatar">
+                    👩🏼‍💻
+                </div>
+
+                <h3>Assia ESSATAA</h3>
+
+                <span class="team-role">Co-fondatrice</span>
+
+                <p class="team-description">
+                    Responsable de l'espace de connexion,
+                    de présentation et de déclaration des objets.
+                </p>
+
+                <div class="team-divider"></div>
+
+                <h4>Ses réalisations</h4>
+
+                <div class="team-pages">
+
+                    <a href="connexion.html">
+                        <span>🔐</span> Connexion
+                    </a>
+
+                    <a href="Apropos.html">
+                        <span>🌿</span> À propos
+                    </a>
+
+                    <a href="declarer.html">
+                        <span>📝</span> Déclaration
+                    </a>
+
+                </div>
+
+                <a href="mailto:a.essataa2701@uca.ac.ma"
+                   class="team-email">
+
+                    <span>📧</span>
+                    a.essataa2701@uca.ac.ma
+
+                </a>
+
+            </article>
+
+        </div>
+
+
+        <div class="team-note">
+            ♡ Trois étudiantes, une seule équipe et un projet commun !
+        </div>
+
+    </section>
+
+
+    <!-- FAQ -->
+    <section class="about-faq" id="faq">
+
+        <div class="section-heading">
+
+            <span>VOUS AVEZ DES QUESTIONS ?</span>
+
+            <h2>Questions fréquentes ❓</h2>
+
+            <p>
+                Voici quelques réponses pour mieux comprendre
+                le fonctionnement de FoundIt.
+            </p>
+
+        </div>
+
+
+        <div class="faq-container">
+
+            <details class="faq-item">
+                <summary>1. Qu'est-ce que FoundIt ?</summary>
+                <p>
+                    FoundIt est une plateforme universitaire qui permet
+                    aux étudiants de signaler des objets perdus ou retrouvés
+                    et de faciliter leur mise en relation avec leurs propriétaires.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>2. À qui s'adresse cette plateforme ?</summary>
+                <p>
+                    FoundIt s'adresse principalement aux étudiants
+                    de la Faculté des Sciences Semlalia de Marrakech.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>3. Comment signaler un objet perdu ?</summary>
+                <p>
+                    Rendez-vous dans la rubrique Déclarer un objet,
+                    choisissez l'option objet perdu et remplissez
+                    les informations demandées.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>4. Comment déclarer un objet trouvé ?</summary>
+                <p>
+                    Accédez au formulaire de déclaration, sélectionnez
+                    objet trouvé et ajoutez une description ainsi que
+                    le lieu où vous avez trouvé l'objet.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>5. Quels types d'objets peut-on déclarer ?</summary>
+                <p>
+                    Vous pouvez déclarer différents objets :
+                    téléphones, clés, sacs, cartes universitaires,
+                    livres, documents et fournitures scolaires.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>6. Est-il nécessaire d'avoir un compte ?</summary>
+                <p>
+                    La création d'un compte universitaire permet
+                    d'accéder aux fonctionnalités réservées aux utilisateurs
+                    et de faciliter les échanges.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>7. Puis-je ajouter une photo de l'objet ?</summary>
+                <p>
+                    Oui, ajouter une photo permet de mieux identifier
+                    l'objet et facilite sa reconnaissance.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>8. Comment contacter une personne qui a retrouvé mon objet ?</summary>
+                <p>
+                    Consultez les informations disponibles dans l'annonce
+                    et utilisez les moyens de contact proposés par
+                    la plateforme.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>9. FoundIt est-il gratuit ?</summary>
+                <p>
+                    Oui, l'objectif de FoundIt est de proposer un espace
+                    d'entraide accessible aux étudiants.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>10. Comment puis-je contribuer à FoundIt ?</summary>
+                <p>
+                    Vous pouvez contribuer en publiant vos annonces,
+                    en partageant la plateforme avec vos camarades
+                    et surtout en aidant les autres étudiants.
+                </p>
+            </details>
 
         </div>
 
@@ -294,92 +713,160 @@
     <!-- FINAL MESSAGE -->
     <section class="about-final">
 
-        <span class="final-star">✦</span>
+        <div class="final-decoration">✦ ♡ ✦</div>
 
-        <h2>
-            Ensemble, faisons de chaque objet perdu
-            une <span>histoire retrouvée.</span>
-        </h2>
+        <h2>Ensemble, retrouvons ce qui compte !</h2>
 
         <p>
-            Foundlets, une initiative étudiante pour une université
-            plus solidaire et organisée.
+            Un objet retrouvé, un sourire retrouvé.
+            Rejoignez notre communauté et participez à cette belle initiative.
         </p>
 
-        <a href="acceuil.html" class="about-btn final-btn">
-            Retour à l'accueil →
-        </a><br><br>
+        <a href="declarer.html" class="about-final-btn">
+            Déclarer un objet →
+        </a>
 
-    </section><br><br>
-<!-- FAQ Section -->
-<section class="faq-section" id="faq">
-    <div class="faq-container">
+    </section>
 
-        <div class="faq-header">
-            <span class="faq-subtitle">FAQ</span>
-            <h2>Questions fréquentes</h2>
-            <p>Vous avez des questions ? Nous avons les réponses !</p>
-        </div>
-
-        <div class="faq-list">
-
-            <details class="faq-item">
-                <summary>Comment publier un objet perdu ?</summary>
-                <p>
-                    Accédez à la page « Objets perdus », puis remplissez
-                    le formulaire avec les informations nécessaires.
-                </p>
-            </details>
-
-            <details class="faq-item">
-                <summary>Comment signaler un objet trouvé ?</summary>
-                <p>
-                    Rendez-vous dans la section « Objets trouvés »,
-                    ajoutez une description et indiquez le lieu où
-                    vous avez trouvé l'objet.
-                </p>
-            </details>
-
-            <details class="faq-item">
-                <summary>Comment récupérer mon objet perdu ?</summary>
-                <p>
-                    Si vous reconnaissez votre objet dans les annonces,
-                    vous pouvez contacter la personne qui l'a trouvé
-                    pour organiser sa récupération.
-                </p>
-            </details>
-
-            <details class="faq-item">
-                <summary>Est-ce que Foundlt est gratuit ?</summary>
-                <p>
-                    Oui, Foundlt est une plateforme gratuite destinée
-                    à faciliter les échanges entre les étudiants.
-                </p>
-            </details>
-
-            <details class="faq-item">
-                <summary>Dois-je utiliser mon adresse universitaire ?</summary>
-                <p>
-                    Oui, la connexion se fait avec votre adresse e-mail
-                    universitaire afin de réserver l'accès aux membres
-                    de la communauté universitaire.
-                </p>
-            </details>
-
-            <details class="faq-item">
-                <summary>Comment contacter l'équipe Foundlt ?</summary>
-                <p>
-                    Vous pouvez consulter la page « Contact » pour
-                    nous envoyer vos questions ou signaler un problème.
-                </p>
-            </details>
-
-        </div>
-    </div>
-</section>
 </main>
+ 
+<footer class="site-footer">
+  <div class="waves" aria-hidden="true">
+    <svg viewBox="0 24 150 28" preserveAspectRatio="none">
+      <defs><path id="wave" d="M-160 44c30 0 58-18 88-18s58 18 88 18 58-18 88-18 58 18 88 18v44h-352z"/></defs>
+      <g>
+        <use href="#wave" x="48" y="0" fill="rgba(29,78,62,.35)"/>
+        <use href="#wave" x="48" y="3" fill="rgba(29,78,62,.5)"/>
+        <use href="#wave" x="48" y="5" fill="rgba(22,59,48,.7)"/>
+        <use href="#wave" x="48" y="7" fill="#163B30"/>
+      </g>
+    </svg>
+  </div>
 
-<script src="base.js"></script>
+  <div class="footer-brand">
+    <a class="logo" href="acceuil.html" aria-label="Foundlt">F<svg class="lens" viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="20" cy="20" r="14.5" fill="none" stroke="#D95D26" stroke-width="5"/>
+      <path d="M12.5 17.5a8.5 8.5 0 0 1 6-5" fill="none" stroke="#D95D26" stroke-width="2.6" stroke-linecap="round" opacity=".55"/>
+      <line class="handle" x1="31" y1="31" x2="43" y2="43" stroke-width="6.5" stroke-linecap="round"/>
+    </svg>und<span class="it">lt</span></a>
+  </div>
 
+  <div class="footer-grid">
+
+    <div class="footer-col">
+      <h3 data-i18n="f-nav">Navigation</h3>
+      <ul>
+        <li><a href="acceuil.html" data-i18n="f-home">Accueil</a></li>
+        <li><a href="objetperdues.html" data-i18n="f-lost">Objets perdus</a></li>
+        <li><a href="objettrouves.html" data-i18n="f-found">Objets trouvés</a></li>
+        <li><a href="declarer.html" data-i18n="f-declare">Déclarer un objet</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3 data-i18n="f-res">Ressources</h3>
+      <ul>
+        <li><a href="Apropos.html" data-i18n="f-about">À propos</a></li>
+        <li><a href="contact.html" data-i18n="f-contact">Contact</a></li>
+        <li><a href="comment.html" data-i18n="f-how">Comment ça marche</a></li>
+        <li><a href="Apropos.html#faq" data-i18n="f-faq">FAQ</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3 data-i18n="f-love">Love the idea?</h3>
+      <p data-i18n="f-spread">Spread the word!</p>
+      <p data-i18n="f-like">Like, subscribe and share our social media</p>
+      <div class="socials">
+        <a href="#" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24 24 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49 49 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24 24 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49 49 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="#" aria-label="GitHub"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h3 data-i18n="f-find">Une trouvaille ?</h3>
+      <p data-i18n="f-findtxt">Vous avez mis la main sur un objet oublié dans un amphi ou la bibliothèque ?</p>
+      <a href="declarer.html" class="footer-btn" data-i18n="f-report">Signaler un objet</a>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p data-i18n="f-copy">© 2026 Foundlt - Faculté des Sciences Semlalia Marrakech. Tous droits réservés.</p>
+  </div>
+</footer>
+ <script src="Apropos.js"></script>
+
+<script>
+const $ = id => document.getElementById(id);
+const popups = ['lang-menu', 'profile-panel', 'profile-menu', 'notif-popover'];
+function closeAll(except) {
+  popups.forEach(p => p !== except && $(p).classList.add('hidden'));
+  ['profile-trigger', 'profile-trigger-in'].forEach(t => $(t).classList.remove('open'));
+}
+function toggle(id) {
+  const el = $(id), open = el.classList.contains('hidden');
+  closeAll(id); el.classList.toggle('hidden', !open);
+  const trig = { 'profile-panel': 'profile-trigger', 'profile-menu': 'profile-trigger-in' }[id];
+  if (trig) $(trig).classList.toggle('open', open);
+}
+ 
+document.querySelectorAll('[data-view]').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault();
+  document.querySelectorAll('[data-view]').forEach(x => x.classList.toggle('active', x.dataset.view === a.dataset.view));
+  $('mobile-menu').classList.add('hidden');
+}));
+$('logo-home').onclick = () => document.querySelector('.main-nav [data-view="home"]').click();
+$('mobile-burger').onclick = () => $('mobile-menu').classList.toggle('hidden');
+$('theme-toggle').onclick = () => document.documentElement.classList.toggle('dark');
+ 
+const T = {
+  fr: { 'nav-home': 'Accueil', 'nav-lost': 'Objets perdus', 'nav-found': 'Objets trouvés', 'nav-contact': 'Contact', 'nav-publish': 'Déclarer', login: 'Se connecter', signup: 'Créer un compte', 'f-nav': 'Navigation', 'f-home': 'Accueil', 'f-lost': 'Objets perdus', 'f-found': 'Objets trouvés', 'f-declare': 'Déclarer un objet', 'f-res': 'Ressources', 'f-about': 'À propos', 'f-contact': 'Contact', 'f-how': 'Comment ça marche', 'f-faq': 'FAQ', 'f-love': 'Vous aimez l’idée ?', 'f-spread': 'Faites passer le mot !', 'f-like': 'Aimez, abonnez-vous et partagez nos réseaux sociaux', 'f-find': 'Une trouvaille ?', 'f-findtxt': 'Vous avez mis la main sur un objet oublié dans un amphi ou la bibliothèque ?', 'f-report': 'Signaler un objet', 'f-copy': '© 2026 Foundlt - Faculté des Sciences Semlalia Marrakech. Tous droits réservés.', myads: 'Mes annonces', logout: 'Déconnexion', notifs: 'Notifications', markall: 'Tout lire' },
+  ar: { 'nav-home': 'الرئيسية', 'nav-lost': 'الأشياء المفقودة', 'nav-found': 'الأشياء الموجودة', 'nav-contact': 'اتصل بنا', 'nav-publish': 'أعلن', login: 'تسجيل الدخول', signup: 'إنشاء حساب', 'f-nav': 'التنقل', 'f-home': 'الرئيسية', 'f-lost': 'الأشياء المفقودة', 'f-found': 'الأشياء الموجودة', 'f-declare': 'التصريح بشيء', 'f-res': 'الموارد', 'f-about': 'حول', 'f-contact': 'اتصل بنا', 'f-how': 'كيف يعمل', 'f-faq': 'الأسئلة الشائعة', 'f-love': 'أعجبتك الفكرة؟', 'f-spread': 'انشر الخبر!', 'f-like': 'أعجب بصفحاتنا واشترك وشارك على مواقع التواصل', 'f-find': 'وجدت شيئاً؟', 'f-findtxt': 'هل عثرت على شيء منسي في مدرج أو في المكتبة؟', 'f-report': 'التصريح بشيء', 'f-copy': '© 2026 Foundlt - كلية العلوم السملالية مراكش. جميع الحقوق محفوظة.', myads: 'إعلاناتي', logout: 'تسجيل الخروج', notifs: 'الإشعارات', markall: 'قراءة الكل' }
+};
+function setLanguage(l) {
+  document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+  $('current-lang-text').textContent = l.toUpperCase();
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    el.textContent = T[l][el.dataset.i18n];
+  });
+  renderNotifs();
+  closeAll();
+}
+$('lang-btn').onclick = () => toggle('lang-menu');
+document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => setLanguage(b.dataset.lang));
+$('profile-trigger').onclick = () => toggle('profile-panel');
+$('profile-trigger-in').onclick = () => toggle('profile-menu');
+$('notif-trigger').onclick = () => toggle('notif-popover');
+ 
+document.addEventListener('click', e => {
+  if (!e.target.closest('.lang-wrapper, .profile-wrapper, .notification-wrapper')) closeAll();
+});
+// ---- État connecté / invité ----
+function setAuth(a) { document.documentElement.dataset.auth = a; renderNotifs(); closeAll(); }
+// TEST : ce clic simule la connexion. Retire preventDefault quand connexion.html existe.
+$('demo-login').addEventListener('click', e => { e.preventDefault(); setAuth('in'); });
+$('logout-btn').onclick = () => setAuth('out');
+$('goto-dashboard').onclick = () => { alert('Aller à Mes annonces'); closeAll(); };
+ 
+// ---- Notifications (sans badge) ----
+const notifs = [{ text: 'Quelqu’un a trouvé votre objet : clés', read: false }, { text: 'Votre annonce a été publiée', read: true }];
+function renderNotifs() {
+  const loggedIn = document.documentElement.dataset.auth === 'in';
+  $('mark-all-read').classList.toggle('hidden', !loggedIn);
+  if (!loggedIn) {
+    const msg = document.documentElement.lang === 'ar' ? 'سجّل الدخول لعرض إشعاراتك.' : 'Connectez-vous pour voir vos notifications.';
+    $('notif-list').innerHTML = `<div class="notif-item">${msg}</div>`;
+    return;
+  }
+  $('notif-list').innerHTML = notifs.map(n => `<div class="notif-item ${n.read ? '' : 'unread'}">${n.text}</div>`).join('');
+}
+$('mark-all-read').onclick = () => { notifs.forEach(n => n.read = true); renderNotifs(); };
+renderNotifs();
+setLanguage('fr');
+</script>
 </body>
 </html>
