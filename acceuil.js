@@ -128,7 +128,7 @@
           }
           if (lien) {
             var type = (a.type || a.statut || '').toString().toLowerCase();
-            var fallbackHref = (type.indexOf('trouv') !== -1 || type.indexOf('found') !== -1) ? '/trouve' : '/perdu';
+            var fallbackHref = (type.indexOf('trouv') !== -1 || type.indexOf('found') !== -1) ? 'objettrouves.html' : 'objetperdues.html';
             var href = a.lien || a.url || a.link || a.href || fallbackHref;
             try { lien.setAttribute('href', href); } catch (e) {}
           }
