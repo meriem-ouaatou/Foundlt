@@ -304,3 +304,71 @@ a{color:inherit}
 #toast{position:fixed;bottom:1.2rem;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:.8rem 1.2rem;border-radius:999px;z-index:99}
 .toast[hidden]{display:none !important}
 #toast[hidden]{display:none !important}
+/* ===== MODE SOMBRE (base.js met la classe .dark sur <html>) ===== */
+html.dark{
+  --bg:#0f1513;--bg-soft:#17221d;--card:#1a2622;
+  --primary-soft:#3a2a1b;--primary-border:#46382a;
+  --ink:#F4EFE6;--muted:#aab4ae;--muted-2:#7f8a84;
+  --green-soft:#17352a;--sage-soft:#1d2b20;--line:rgba(255,255,255,.12);
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 28px -12px rgba(0,0,0,.6);
+  --shadow-hover:0 2px 4px rgba(0,0,0,.5),0 18px 44px -14px rgba(0,0,0,.7);
+}
+html.dark .video-hero{background:linear-gradient(180deg,#1b1610 0%,var(--bg) 80%)}
+html.dark .hero{background:linear-gradient(180deg,var(--bg) 0%,#17120d 100%)}
+html.dark #partage{background:linear-gradient(180deg,var(--bg) 0%,#17120d 55%,var(--bg) 100%)}
+html.dark #security{background:#121b17}
+html.dark .blob{opacity:.18}
+html.dark .grid-pattern{background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1px);opacity:.25}
+html.dark .accent-underline{background:linear-gradient(transparent 62%,rgba(230,126,34,.4) 62%)}
+
+/* surfaces blanches -> sombres */
+html.dark :is(.btn-outline,.pill-light,.hero-stats,.office-card,.cap,.path-toggle,#path-toggle,.dog-speech,.share-card,.share-body,.sec-card:hover){background:var(--card)}
+html.dark .btn-outline{color:var(--ink);border-color:var(--line)}
+html.dark .dog-speech::before{background:var(--card)}
+html.dark .btn-white{background:#fff;color:#2D3436}
+
+/* éléments qui utilisaient --ink comme fond sombre */
+html.dark :is(.pill,.mock-pill,.toast,#toast,.sec-icon){background:#2a3a34;color:#F4EFE6}
+html.dark .mock-pill.accent{background:var(--primary);color:#fff}
+html.dark .cap.is-active{background:var(--primary);border-color:var(--primary);color:#fff}
+html.dark .toggle-bg,html.dark #toggle-bg{background:var(--primary)}
+html.dark .timeline.alt .step-num{background:#2f453d}
+html.dark .sec-banner{background:#1d2a25;border:1px solid var(--line)}
+html.dark .sec-banner .btn-dark{background:var(--primary);color:#fff;border-color:var(--primary)}
+
+/* maquettes */
+html.dark .mock{background:linear-gradient(180deg,#201a14,#2a2118);border-color:#5a4630}
+html.dark .mock.success{background:var(--green-soft);border-color:#2f6b50}
+
+/* textes orange trop sombres sur fond sombre */
+html.dark :is(.kicker,.step-tag,.sec-link){color:#F0A35E}
+
+/* ===== ARABE / RTL ===== */
+html[dir="rtl"] :is(body,h1,h2,h3,.video-caption,#video-caption,.dog-speech strong,.share-name,.stat strong){font-family:Tajawal,'Inter',system-ui,sans-serif}
+html[dir="rtl"] *{letter-spacing:0 !important}
+html[dir="rtl"] :is(.kicker,.step-tag){text-transform:none}
+html[dir="rtl"] .sec-link svg{transform:scaleX(-1)}
+html[dir="rtl"] .share-profile-link{direction:ltr}
+html[dir="rtl"] .office-card,
+html[dir="rtl"] :is(#tab-lost,#tab-found) span{text-align:right}
+
+/* bascule Perdu / Trouvé */
+html[dir="rtl"] #toggle-bg{left:auto;right:.4rem}
+html[dir="rtl"] #path-toggle[data-active="found"] #toggle-bg{transform:translateX(-100%)}
+
+/* timeline (miroir) */
+html[dir="rtl"] .timeline::before{left:auto;right:23px}
+html[dir="rtl"] .step-card{margin-left:0;margin-right:3.2rem}
+html[dir="rtl"] .step-num{left:auto;right:-3.2rem}
+@media(min-width:900px){
+  html[dir="rtl"] .timeline::before{right:auto;left:50%}
+  html[dir="rtl"] .step-card{margin-right:0}
+  html[dir="rtl"] .step-card:nth-child(odd) .step-num{right:auto;left:-4.35rem}
+  html[dir="rtl"] .step-card:nth-child(even) .step-num{left:auto;right:-4.35rem}
+}
+
+/* bulle du chien */
+@media(min-width:641px){
+  html[dir="rtl"] .dog-speech::before{left:auto;right:-8px;transform:translateY(-50%) rotate(225deg)}
+  html[dir="rtl"] .dog-hero-row{text-align:right}
+}
