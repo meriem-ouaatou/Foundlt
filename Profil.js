@@ -79,8 +79,19 @@ const fresh = () => ({
   ]
 });
 const fromSession = () => { const u = (window.Base && Base.user()) || {}; return { av: DEFAULT_AV, xp: 0, since: Date.now(), name: u.name || '', email: u.email || '', phone: '', fac: '', pw: '', pubs: [] }; };
-let S; try { S = JSON.parse(localStorage.getItem('fl-profil')) || fromSession(); } catch { S = fromSession(); }
-{ const u = window.Base && Base.user(); if (u && S.email && u.email && S.email !== u.email) S = fromSession(); }   // profil d'un autre compte : on repart du compte connecté
+/* Complète un profil incomplet (ex. créé par Connexion.js : fullName, studyLevel, sans xp ni pubs) */
+const normalize = s => {
+  s = (s && typeof s === 'object') ? s : {};
+  const u = (window.Base && Base.user()) || {};
+  const xp = Number(s.xp);
+  return { ...s, av: s.av || DEFAULT_AV, xp: Number.isFinite(xp) ? xp : 0, name: s.name || s.fullName || u.name || '', email: s.email || u.email || '',
+    phone: s.phone || '', fac: s.fac || s.studyLevel || '', pw: s.pw || '', since: s.since || Date.now(), pubs: Array.isArray(s.pubs) ? s.pubs : [] };
+};
+/* Comptes créés par Connexion.js : tableau dans localStorage('foundletsUsers') */
+const readUsers = () => { try { const u = JSON.parse(localStorage.getItem('foundletsUsers') || '[]'); return Array.isArray(u) ? u : []; } catch { return []; } };
+const storedPw = () => { const e = (S.email || '').toLowerCase(), u = readUsers().find(x => (x.email || '').toLowerCase() === e); return u ? u.password : S.pw; };
+let S; try { S = normalize(JSON.parse(localStorage.getItem('fl-profil')) || fromSession()); } catch { S = fromSession(); }
+{ const u = window.Base && Base.user(); if (u && S.email && u.email && S.email.toLowerCase() !== u.email.toLowerCase()) S = fromSession(); }   // profil d'un autre compte : on repart du compte connecté
 const save = () => { try { localStorage.setItem('fl-profil', JSON.stringify(S)); } catch { } };
 // garde la liste publique (fl-items) synchronisée avec les publications du profil
 const syncItem = (id, patch) => { try { let a = JSON.parse(localStorage.getItem('fl-items') || '[]'); a = patch ? a.map(x => x.id == id ? { ...x, ...patch } : x) : a.filter(x => x.id != id); localStorage.setItem('fl-items', JSON.stringify(a)); } catch { } };
@@ -125,7 +136,7 @@ function renderHead() {
   } else { $('#next').textContent = '🏆 ' + cur[ci]; $('#xp-txt').textContent = S.xp + ' XP'; $('#bar').style.width = '100%'; }
 }
 function pubCard(p) {
-  return `<article class="pub" data-id="${p.id}"><div class="ph" style="background:linear-gradient(135deg,${p.c1},${p.c2})">${p.e}<b class="bd ${p.st}">${t('st-' + p.st)}</b></div>
+  return `<article class="pub" data-id="${p.id}"><div class="ph" style="background:linear-gradient(135deg,${p.c1},${p.c2})">${Base.photo(p.id) ? `<img class="pimg" src="${Base.photo(p.id)}" alt="">` : p.e}<b class="bd ${p.st}">${t('st-' + p.st)}</b></div>
   <h3>${esc(p.t)}</h3><p class="loc">📍 ${esc(p.l)}</p><div class="row"><span>${fmt(p.d)}</span><a href="#">${t('details')} →</a></div>
   <div class="acts"><button data-a="edit">✎ ${t('edit')}</button><button data-a="res" ${p.st === 'returned' ? 'disabled' : ''}>✔ ${t('resolve')}</button><button class="red" data-a="del">🗑 ${t('del')}</button></div></article>`;
 }
@@ -164,7 +175,7 @@ $('#pubs').addEventListener('click', e => {
       <div class="mfoot"><button class="btn out" data-x>${t('cancel')}</button><button class="btn" id="ok-del" style="background:#c0392b;border-color:#c0392b">🗑 ${t('del')}</button></div>`);
     $('#ok-del').onclick = () => {
       closeM(); card.classList.add('gone');
-      setTimeout(() => { S.pubs = S.pubs.filter(x => x.id !== p.id); save(); syncItem(p.id, null); renderAll(); toast(t('ok-del')); }, 350);
+      setTimeout(() => { S.pubs = S.pubs.filter(x => x.id !== p.id); save(); syncItem(p.id, null); Base.removePhoto(p.id); renderAll(); toast(t('ok-del')); }, 350);
     };
   } else editPub(p);
 });
@@ -201,7 +212,7 @@ $('#p-new').oninput = e => {
 };
 $('#f-pw').onsubmit = e => {
   e.preventDefault();
-  const ok = [check('#p-cur', v => v === S.pw, 'e-cur'), check('#p-new', v => v.length >= 8, 'e-len'), check('#p-conf', v => v === $('#p-new').value, 'e-match')].every(Boolean);
+  const ok = [check('#p-cur', v => v === storedPw(), 'e-cur'), check('#p-new', v => v.length >= 8, 'e-len'), check('#p-conf', v => v === $('#p-new').value, 'e-match')].every(Boolean);
   if (!ok) return;
   S.pw = $('#p-new').value; save(); syncAccount(); e.target.reset(); $('#str').style.width = 0; toast(t('ok-pw'));
 };
@@ -235,14 +246,11 @@ function badgesModal(f) {
 function syncAccount() {
   try {
     const old = ((Base.user() || {}).email || S.email || '').toLowerCase();
-    let users = JSON.parse(localStorage.getItem('foundletsUsers') || '{}') || {};
-    const prev = users[old] || {};
-    if (old && old !== S.email.toLowerCase()) {
-      delete users[old];                                                   // email changé : on déplace le compte
-      const all = JSON.parse(localStorage.getItem('fl-profils') || '{}') || {};
-      delete all[old]; localStorage.setItem('fl-profils', JSON.stringify(all));
-    }
-    users[S.email.toLowerCase()] = { name: S.name, email: S.email, password: S.pw || prev.password || '' };
+    const users = readUsers();
+    const i = users.findIndex(x => (x.email || '').toLowerCase() === old);
+    const prev = i >= 0 ? users[i] : {};
+    const rec = { ...prev, fullName: S.name, email: S.email.toLowerCase(), password: S.pw || prev.password || '' };
+    if (i >= 0) users[i] = rec; else users.push(rec);
     localStorage.setItem('foundletsUsers', JSON.stringify(users));
   } catch { }
   Base.login({ name: S.name, email: S.email });

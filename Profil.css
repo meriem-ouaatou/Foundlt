@@ -90,3 +90,5 @@ input:focus{outline:2px solid var(--or);outline-offset:1px}
 .agrid button:hover{transform:scale(1.08)}.agrid button.sel{border-color:var(--or);box-shadow:0 0 0 3px rgba(217,93,38,.3)}
 .mfoot{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:3000;background:#1D1D1D;color:#fff;padding:12px 22px;border-radius:99px;font-weight:600;font-size:.85rem}
+.ph{overflow:hidden}
+.ph .pimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}

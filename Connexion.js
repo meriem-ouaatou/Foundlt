@@ -395,12 +395,35 @@ if (loginForm) {
 
         // Enregistrement du profil
 
-        const profile = {
+        // On garde le profil existant (XP, publications, avatar...) s'il appartient au même compte
+        let existing = {};
+
+        try {
+            existing = JSON.parse(localStorage.getItem("fl-profil")) || {};
+        } catch (error) {
+            existing = {};
+        }
+
+        const sameAccount = existing.email &&
+            existing.email.toLowerCase() === user.email.toLowerCase();
+
+        const base = sameAccount ? existing : {};
+
+        const profile = Object.assign({
+            av: "🔬",
+            xp: 0,
+            phone: "",
+            pubs: [],
+            since: Date.now()
+        }, base, {
+            name: base.name || user.fullName,
             fullName: user.fullName,
             age: user.age,
             studyLevel: user.studyLevel,
-            email: user.email
-        };
+            fac: base.fac || user.studyLevel,
+            email: user.email,
+            pw: user.password
+        });
 
         try {
 
@@ -595,3 +618,24 @@ if (backToWelcomeRegister) {
         showSection("welcome");
     });
 }
+
+// =====================================
+// 11. OUVERTURE DIRECTE VIA LE LIEN (#register / #login)
+// =====================================
+
+function openFromHash() {
+
+    const hash = window.location.hash.replace("#", "").toLowerCase();
+
+    if (hash === "register") {
+        showSection("register");
+    }
+
+    else if (hash === "login") {
+        showSection("login");
+    }
+}
+
+openFromHash();
+
+window.addEventListener("hashchange", openFromHash);

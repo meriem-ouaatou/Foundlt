@@ -101,7 +101,9 @@ const translations = {
 
         'map-selected': 'Emplacement sélectionné',
 
-        'map-error': 'Veuillez sélectionner un emplacement sur la carte.'
+        'map-error': 'Veuillez sélectionner un emplacement sur la carte.',
+
+        'photo-save-error': "La photo n'a pas pu être enregistrée (mémoire du navigateur pleine). L'annonce est publiée sans photo."
 
     },
 
@@ -200,7 +202,9 @@ const translations = {
 
         'map-selected': 'تم تحديد المكان',
 
-        'map-error': 'يرجى تحديد المكان على الخريطة.'
+        'map-error': 'يرجى تحديد المكان على الخريطة.',
+
+        'photo-save-error': 'تعذر حفظ الصورة (ذاكرة المتصفح ممتلئة). تم نشر الإعلان بدون صورة.'
 
     }
 
@@ -326,10 +330,33 @@ L.tileLayer(
 let mapMarker = null;
 
 
-campusMap.on('click', function(event) {
+/* =====================================================
+   LIEUX DU CAMPUS (points bleus)
+   Pour ajouter un lieu : copier une ligne et changer les valeurs.
+   Pour corriger la position : cliquer sur la carte à l'endroit exact,
+   lire "latitude , longitude" sous la carte et les coller ici.
+===================================================== */
 
-    const latitude = event.latlng.lat;
-    const longitude = event.latlng.lng;
+const CAMPUS_PLACES = [
+
+    {
+        fr: 'Département Informatique',
+        ar: 'قسم المعلوماتيك',
+        lat: 31.64931,   // <-- À CORRIGER avec les vraies coordonnées du point bleu
+        lng: -8.01571    // <-- À CORRIGER
+    }
+
+];
+
+
+function placeName(place) {
+    return currentLanguage === 'ar' ? place.ar : place.fr;
+}
+
+
+/* Place le marqueur de sélection + remplit les champs cachés */
+
+function setMapPoint(latitude, longitude, place) {
 
     if (mapMarker) {
         campusMap.removeLayer(mapMarker);
@@ -344,8 +371,60 @@ campusMap.on('click', function(event) {
 
     $('map-coordinates').textContent =
         t['map-selected'] + ': ' +
+        (place ? placeName(place) + ' — ' : '') +
         latitude.toFixed(6) + ' , ' +
         longitude.toFixed(6);
+
+    /* Un lieu connu remplit automatiquement le champ "Lieu" */
+
+    if (place) {
+
+        const placeInput = $('place');
+
+        placeInput.value = placeName(place);
+
+        const field = placeInput.closest('.field');
+
+        if (field) {
+            field.classList.remove('invalid');
+            const error = field.querySelector('.error-message');
+            if (error) error.textContent = '';
+        }
+
+    }
+
+}
+
+
+/* Points bleus : lieux connus du campus */
+
+CAMPUS_PLACES.forEach(function(place) {
+
+    const dot = L.circleMarker([place.lat, place.lng], {
+        radius: 9,
+        color: '#ffffff',
+        weight: 2,
+        fillColor: '#2563eb',
+        fillOpacity: 1,
+        bubblingMouseEvents: false   // le clic ne doit pas aussi déclencher le clic de la carte
+    }).addTo(campusMap);
+
+    dot.bindTooltip(placeName(place), { direction: 'top', offset: [0, -8] });
+
+    dot.on('click', function() {
+        setMapPoint(place.lat, place.lng, place);
+    });
+
+    place.dot = dot;
+
+});
+
+
+/* Clic libre sur la carte */
+
+campusMap.on('click', function(event) {
+
+    setMapPoint(event.latlng.lat, event.latlng.lng, null);
 
 });
 
@@ -672,6 +751,8 @@ function publishDeclaration() {
 
     }
 
+    return id;
+
 }
 
 
@@ -679,7 +760,7 @@ function publishDeclaration() {
    FORM SUBMISSION
 ===================================================== */
 
-form.addEventListener('submit', function(event) {
+form.addEventListener('submit', async function(event) {
 
     event.preventDefault();
 
@@ -784,7 +865,20 @@ form.addEventListener('submit', function(event) {
 
     /* PUBLISH */
 
-    publishDeclaration();
+    const newId = publishDeclaration();
+
+
+    /* PHOTO : compressée et stockée par base.js (localStorage « fl-photos ») */
+
+    if (photo && window.Base && typeof Base.savePhoto === 'function') {
+
+        const saved = await Base.savePhoto(newId, photo);
+
+        if (!saved) {
+            alert(t['photo-save-error']);
+        }
+
+    }
 
 
     /* SUCCESS MESSAGE */
@@ -871,6 +965,10 @@ document.addEventListener('base:lang', function(event) {
     currentLanguage = event.detail;
 
     translatePage();
+
+    CAMPUS_PLACES.forEach(function(place) {
+        place.dot.setTooltipContent(placeName(place));
+    });
 
 });
 
