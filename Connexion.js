@@ -2,99 +2,69 @@
    Interface : onglets, âge, niveau d'études (version d'Assia).
    Session et profil : partagés avec toutes les pages via base.js (Base.login). */
 
-
-// =====================================
 // 1. ELEMENTS HTML
-// =====================================
-
 const welcomeSection = document.getElementById("welcomeSection");
 const loginSection = document.getElementById("loginSection");
 const registerSection = document.getElementById("registerSection");
-
 const messageBox = document.getElementById("messageBox");
 
 
 // =====================================
-// 2. NAVIGATION
+// 2. NAVIGATION BETWEEN SECTIONS
 // =====================================
 
 function showSection(section) {
 
-    welcomeSection.hidden = true;
-    loginSection.hidden = true;
-    registerSection.hidden = true;
+    if (welcomeSection) welcomeSection.hidden = true;
+    if (loginSection) loginSection.hidden = true;
+    if (registerSection) registerSection.hidden = true;
 
-    messageBox.hidden = true;
+    if (messageBox) messageBox.hidden = true;
 
-    section.hidden = false;
+    if (section === "welcome" && welcomeSection) {
+        welcomeSection.hidden = false;
+    }
 
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
+    else if (section === "login" && loginSection) {
+        loginSection.hidden = false;
+    }
+
+    else if (section === "register" && registerSection) {
+        registerSection.hidden = false;
+    }
 }
 
 
-// Welcome -> Login
-
-document.getElementById("goToLogin").addEventListener("click", function () {
-    showSection(loginSection);
-});
-
-
-// Welcome -> Register
-
-document.getElementById("goToRegister").addEventListener("click", function () {
-    showSection(registerSection);
-});
-
-
-// Login -> Register
-
-document.getElementById("showRegister").addEventListener("click", function (event) {
-    event.preventDefault();
-    showSection(registerSection);
-});
-
-
-// Register -> Login
-
-document.getElementById("showLogin").addEventListener("click", function (event) {
-    event.preventDefault();
-    showSection(loginSection);
-});
-
-
-// Return to Welcome
-
-document.getElementById("backToWelcome").addEventListener("click", function () {
-    showSection(welcomeSection);
-});
-
-document.getElementById("backToWelcomeRegister").addEventListener("click", function () {
-    showSection(welcomeSection);
-});
-
-
 // =====================================
-// 3. MESSAGE
+// 3. DISPLAY MESSAGES
 // =====================================
 
-function showMessage(message, type) {
+function showMessage(message, type = "success") {
+
+    if (!messageBox) {
+        alert(message);
+        return;
+    }
 
     messageBox.textContent = message;
     messageBox.hidden = false;
 
+    messageBox.style.padding = "12px";
+    messageBox.style.margin = "15px 0";
+    messageBox.style.borderRadius = "8px";
+    messageBox.style.textAlign = "center";
+
     if (type === "success") {
 
-        messageBox.style.backgroundColor = "#D4EDDA";
+        messageBox.style.backgroundColor = "#d4edda";
         messageBox.style.color = "#155724";
+        messageBox.style.border = "1px solid #c3e6cb";
 
     } else {
 
-        messageBox.style.backgroundColor = "#F8D7DA";
-        messageBox.style.color = "#721C24";
-
+        messageBox.style.backgroundColor = "#f8d7da";
+        messageBox.style.color = "#721c24";
+        messageBox.style.border = "1px solid #f5c6cb";
     }
 }
 
@@ -103,165 +73,226 @@ function showMessage(message, type) {
 // 4. EMAIL VALIDATION
 // =====================================
 
-function isValidUniversityEmail(email) {
+function validEmail(email) {
 
-    const emailPattern = /^[a-zA-Z0-9._%+-]+@uca\.ac\.ma$/;
+    const emailPattern = /^[a-zA-Z0-9._%+-]+@uca\.ac\.ma$/i;
 
     return emailPattern.test(email);
-
 }
 
 
 // =====================================
-// 5. SHOW / HIDE PASSWORD
+// 5. PASSWORD VISIBILITY
 // =====================================
 
-document.querySelectorAll(".toggle-password").forEach(function (button) {
+document.querySelectorAll(".toggle-password").forEach(button => {
 
     button.addEventListener("click", function () {
 
-        const input = document.getElementById(button.dataset.target);
-        const icon = button.querySelector("i");
+        const targetId = this.dataset.target;
+        const passwordInput = document.getElementById(targetId);
 
-        if (input.type === "password") {
+        if (!passwordInput) return;
 
-            input.type = "text";
-            icon.classList.remove("fa-eye");
-            icon.classList.add("fa-eye-slash");
+        if (passwordInput.type === "password") {
+
+            passwordInput.type = "text";
+
+            this.classList.remove("fa-eye");
+            this.classList.add("fa-eye-slash");
 
         } else {
 
-            input.type = "password";
-            icon.classList.remove("fa-eye-slash");
-            icon.classList.add("fa-eye");
+            passwordInput.type = "password";
 
+            this.classList.remove("fa-eye-slash");
+            this.classList.add("fa-eye");
         }
-
     });
-
 });
 
 
 // =====================================
-// 6. REGISTER
+// 6. REGISTER ACCOUNT
 // =====================================
 
 const registerForm = document.getElementById("registerForm");
 
-registerForm.addEventListener("submit", function (event) {
+if (registerForm) {
 
-    event.preventDefault();
+    registerForm.addEventListener("submit", function (event) {
 
-    const fullName = document.getElementById("fullName").value.trim();
+        event.preventDefault();
 
-    const age = Number(document.getElementById("age").value);
+        const fullName = document.getElementById("fullName").value.trim();
+        const age = document.getElementById("age").value;
+        const studyLevel = document.getElementById("studyLevel").value;
 
-    const studyLevel = document.getElementById("studyLevel").value;
+        const email = document.getElementById("registerEmail").value.trim().toLowerCase();
 
-    const email = document.getElementById("registerEmail").value.trim().toLowerCase();
-
-    const password = document.getElementById("registerPassword").value;
-
-    const confirmPassword = document.getElementById("confirmPassword").value;
-
-
-    // Email validation
-
-    if (!isValidUniversityEmail(email)) {
-
-        showMessage("Veuillez utiliser votre email universitaire (@uca.ac.ma).", "error");
-        return;
-
-    }
+        const password = document.getElementById("registerPassword").value;
+        const confirmPassword = document.getElementById("confirmPassword").value;
 
 
-    // Age validation
+        // Vérification des champs
 
-    if (!Number.isInteger(age) || age < 16) {
+        if (!fullName || !age || !studyLevel || !email || !password || !confirmPassword) {
 
-        showMessage("Veuillez saisir un âge valide.", "error");
-        return;
-
-    }
-
-
-    // Password validation
-
-    if (password.length < 6) {
-
-        showMessage("Le mot de passe doit contenir au moins 6 caractères.", "error");
-        return;
-
-    }
+            showMessage("Veuillez remplir tous les champs.", "error");
+            return;
+        }
 
 
-    // Confirm password
+        // Vérification de l'adresse universitaire
 
-    if (password !== confirmPassword) {
+        if (!validEmail(email)) {
 
-        showMessage("Les deux mots de passe ne correspondent pas.", "error");
-        return;
+            showMessage(
+                "Veuillez utiliser votre adresse e-mail universitaire (@uca.ac.ma).",
+                "error"
+            );
 
-    }
-
-
-    // Get existing users
-
-    let users = JSON.parse(localStorage.getItem("foundletsUsers")) || [];
+            return;
+        }
 
 
-    // Check existing email
+        // Vérification de l'âge
 
-    const existingUser = users.find(function (user) {
-        return user.email === email;
+        if (Number(age) <= 0 || !Number.isFinite(Number(age))) {
+
+            showMessage("Veuillez saisir un âge valide.", "error");
+            return;
+        }
+
+
+        // Vérification du mot de passe
+
+        if (password.length < 6) {
+
+            showMessage(
+                "Le mot de passe doit contenir au moins 6 caractères.",
+                "error"
+            );
+
+            return;
+        }
+
+
+        // Confirmation du mot de passe
+
+        if (password !== confirmPassword) {
+
+            showMessage(
+                "Les deux mots de passe ne correspondent pas.",
+                "error"
+            );
+
+            return;
+        }
+
+
+        // Récupération des utilisateurs
+
+        let users = [];
+
+        try {
+
+            users = JSON.parse(localStorage.getItem("foundletsUsers")) || [];
+
+            if (!Array.isArray(users)) {
+                users = [];
+            }
+
+        } catch (error) {
+
+            showMessage("Une erreur est survenue. Veuillez réessayer.", "error");
+            return;
+        }
+
+
+        // Vérification si le compte existe déjà
+
+        const existingUser = users.find(function (user) {
+
+            return user.email.toLowerCase() === email;
+
+        });
+
+        if (existingUser) {
+
+            showMessage(
+                "Cette adresse e-mail possède déjà un compte.",
+                "error"
+            );
+
+            return;
+        }
+
+
+        // Création du compte
+
+        const newUser = {
+            fullName: fullName,
+            age: age,
+            studyLevel: studyLevel,
+            email: email,
+            password: password
+        };
+
+
+        // Enregistrement du compte
+
+        try {
+
+            users.push(newUser);
+
+            localStorage.setItem("foundletsUsers", JSON.stringify(users));
+
+        } catch (error) {
+
+            showMessage(
+                "Impossible de créer le compte. Veuillez réessayer.",
+                "error"
+            );
+
+            return;
+        }
+
+
+        // Message de succès
+
+        showMessage(
+            "تم إنشاء حسابك بنجاح! يمكنك الآن تسجيل الدخول.",
+            "success"
+        );
+
+
+        // Vider le formulaire
+
+        registerForm.reset();
+
+
+        // Passage à la connexion après 2,5 secondes
+
+        setTimeout(function () {
+
+            showSection("login");
+
+            const loginEmail = document.getElementById("loginEmail");
+
+            if (loginEmail) {
+                loginEmail.value = email;
+            }
+
+            showMessage(
+                "Votre compte a été créé avec succès. Connectez-vous maintenant.",
+                "success"
+            );
+
+        }, 2500);
+
     });
-
-    if (existingUser) {
-
-        showMessage("Cette adresse email est déjà utilisée.", "error");
-        return;
-
-    }
-
-
-    // New user
-
-    const newUser = {
-
-        fullName: fullName,
-        age: age,
-        studyLevel: studyLevel,
-        email: email,
-        password: password
-
-    };
-
-
-    // Save user
-
-    users.push(newUser);
-
-    localStorage.setItem("foundletsUsers", JSON.stringify(users));
-
-
-    showMessage("Votre compte a été créé avec succès !", "success");
-
-    registerForm.reset();
-
-
-    // Go to login
-
-    setTimeout(function () {
-
-        showSection(loginSection);
-
-        document.getElementById("loginEmail").value = email;
-
-        showMessage("Connectez-vous avec votre nouveau compte.", "success");
-
-    }, 1300);
-
-});
+}
 
 
 // =====================================
@@ -270,107 +301,297 @@ registerForm.addEventListener("submit", function (event) {
 
 const loginForm = document.getElementById("loginForm");
 
-loginForm.addEventListener("submit", function (event) {
+if (loginForm) {
 
-    event.preventDefault();
+    loginForm.addEventListener("submit", function (event) {
 
-    const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+        event.preventDefault();
 
-    const password = document.getElementById("loginPassword").value;
+        const email = document.getElementById("loginEmail").value.trim().toLowerCase();
 
-
-    // Email validation
-
-    if (!isValidUniversityEmail(email)) {
-
-        showMessage("Veuillez utiliser votre email universitaire.", "error");
-        return;
-
-    }
+        const password = document.getElementById("loginPassword").value;
 
 
-    // Get users
+        // Vérification des champs
 
-    const users = JSON.parse(localStorage.getItem("foundletsUsers")) || [];
+        if (!email || !password) {
+
+            showMessage(
+                "Veuillez saisir votre adresse e-mail et votre mot de passe.",
+                "error"
+            );
+
+            return;
+        }
 
 
-    // Find user
+        // Vérification de l'adresse universitaire
 
-    const user = users.find(function (u) {
+        if (!validEmail(email)) {
 
-        return u.email === email && u.password === password;
+            showMessage(
+                "Veuillez utiliser votre adresse e-mail universitaire (@uca.ac.ma).",
+                "error"
+            );
+
+            return;
+        }
+
+
+        // Récupération des utilisateurs
+
+        let users = [];
+
+        try {
+
+            users = JSON.parse(localStorage.getItem("foundletsUsers")) || [];
+
+            if (!Array.isArray(users)) {
+                users = [];
+            }
+
+        } catch (error) {
+
+            showMessage("Une erreur est survenue. Veuillez réessayer.", "error");
+            return;
+        }
+
+
+        // Recherche du compte
+
+        const user = users.find(function (u) {
+
+            return u.email.toLowerCase() === email &&
+                   u.password === password;
+
+        });
+
+
+        // Vérification du compte
+
+        if (!user) {
+
+            showMessage(
+                "Adresse e-mail ou mot de passe incorrect.",
+                "error"
+            );
+
+            return;
+        }
+
+
+        // Vérification de Base.js
+
+        if (!window.Base || typeof window.Base.login !== "function") {
+
+            showMessage(
+                "Erreur : le système de connexion est indisponible. Vérifiez le chargement de base.js.",
+                "error"
+            );
+
+            return;
+        }
+
+
+        // Enregistrement du profil
+
+        const profile = {
+            fullName: user.fullName,
+            age: user.age,
+            studyLevel: user.studyLevel,
+            email: user.email
+        };
+
+        try {
+
+            localStorage.setItem("fl-profil", JSON.stringify(profile));
+
+        } catch (error) {
+
+            showMessage(
+                "Impossible d'enregistrer votre profil.",
+                "error"
+            );
+
+            return;
+        }
+
+
+        // Création de la session avec Base.js
+
+        try {
+
+            window.Base.login({
+                name: user.fullName,
+                email: user.email
+            });
+
+        } catch (error) {
+
+            showMessage(
+                "Une erreur est survenue pendant la connexion.",
+                "error"
+            );
+
+            return;
+        }
+
+
+        // Message de succès
+
+        showMessage(
+            "تم تسجيل الدخول بنجاح! مرحباً بك في Foundlets.",
+            "success"
+        );
+
+
+        // Redirection vers la page demandée
+
+        setTimeout(function () {
+
+            const params = new URLSearchParams(window.location.search);
+            const next = params.get("next");
+
+            const allowedPages = [
+                "declarer.html",
+                "objetperdues.html",
+                "objettrouves.html"
+            ];
+
+            if (allowedPages.includes(next)) {
+
+                window.location.replace(next);
+
+            } else {
+
+                window.location.replace("acceuil.html");
+            }
+
+        }, 1500);
 
     });
-
-
-    if (!user) {
-
-        showMessage("Email ou mot de passe incorrect.", "error");
-        return;
-
-    }
-
-
-    // Save connected profile
-
-    const profile = {
-
-        fullName: user.fullName,
-        age: user.age,
-        studyLevel: user.studyLevel,
-        email: user.email
-
-    };
-
-    localStorage.setItem("fl-profil", JSON.stringify(profile));
-
-
-    // Remember me
-
-    if (document.getElementById("rememberMe").checked) {
-
-        localStorage.setItem("fl-remember", "true");
-
-    } else {
-
-        localStorage.removeItem("fl-remember");
-
-    }
-
-
-    showMessage("Connexion réussie ! Bienvenue " + user.fullName, "success");
-
-
-    // Redirect
-
-    setTimeout(function () {
-
-        window.location.href = "acceuil.html";
-
-    }, 1300);
-
-});
+}
 
 
 // =====================================
 // 8. FORGOT PASSWORD
 // =====================================
 
-document.getElementById("forgotPassword").addEventListener("click", function (event) {
+const forgotPassword = document.getElementById("forgotPassword");
 
-    event.preventDefault();
+if (forgotPassword) {
 
-    alert("Veuillez contacter l'administration pour récupérer votre mot de passe.");
+    forgotPassword.addEventListener("click", function (event) {
 
-});
+        event.preventDefault();
+
+        showMessage(
+            "Pour récupérer votre mot de passe, veuillez contacter l'administration.",
+            "error"
+        );
+
+    });
+}
 
 
 // =====================================
 // 9. GOOGLE LOGIN
 // =====================================
 
-document.getElementById("googleLogin").addEventListener("click", function () {
+const googleLogin = document.getElementById("googleLogin");
 
-    alert("La connexion Google sera intégrée ultérieurement.");
+if (googleLogin) {
 
-});
+    googleLogin.addEventListener("click", function (event) {
+
+        event.preventDefault();
+
+        showMessage(
+            "La connexion avec Google sera disponible prochainement. Merci pour votre patience !",
+            "success"
+        );
+
+    });
+}
+
+
+// =====================================
+// 10. NAVIGATION BUTTONS
+// =====================================
+
+// Welcome -> Login
+
+const goToLogin = document.getElementById("goToLogin");
+
+if (goToLogin) {
+
+    goToLogin.addEventListener("click", function () {
+        showSection("login");
+    });
+}
+
+
+// Welcome -> Register
+
+const goToRegister = document.getElementById("goToRegister");
+
+if (goToRegister) {
+
+    goToRegister.addEventListener("click", function () {
+        showSection("register");
+    });
+}
+
+
+// Login -> Register
+
+const showRegister = document.getElementById("showRegister");
+
+if (showRegister) {
+
+    showRegister.addEventListener("click", function (event) {
+
+        event.preventDefault();
+        showSection("register");
+
+    });
+}
+
+
+// Register -> Login
+
+const showLogin = document.getElementById("showLogin");
+
+if (showLogin) {
+
+    showLogin.addEventListener("click", function (event) {
+
+        event.preventDefault();
+        showSection("login");
+
+    });
+}
+
+
+// Login -> Welcome
+
+const backToWelcome = document.getElementById("backToWelcome");
+
+if (backToWelcome) {
+
+    backToWelcome.addEventListener("click", function () {
+        showSection("welcome");
+    });
+}
+
+
+// Register -> Welcome
+
+const backToWelcomeRegister = document.getElementById("backToWelcomeRegister");
+
+if (backToWelcomeRegister) {
+
+    backToWelcomeRegister.addEventListener("click", function () {
+        showSection("welcome");
+    });
+}
