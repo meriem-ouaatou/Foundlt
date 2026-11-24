@@ -1,110 +1,77 @@
 (function () {
   'use strict';
-  function ensureSocialFallback() {
+  var reduceMotion = false;
+  try { reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+  function onReady(fn) {
     try {
-      var pastilles = document.querySelectorAll('.soc-pastille');
-      if (!pastilles || !pastilles.length) return;
-      pastilles.forEach(function (p) {
-        try {
-          if (!p) return;
-          var hasSvg = !!p.querySelector('svg');
-          if (!hasSvg) p.classList.add('show-fallback');
-          else p.classList.remove('show-fallback');
-        } catch (e) {}
-      });
-    } catch (e) {}
+      if (document.readyState !== 'loading') { fn(); }
+      else { document.addEventListener('DOMContentLoaded', fn); }
+    } catch (e) { try { fn(); } catch (err) {} }
   }
   function initIcons() {
+    try { if (window.lucide && typeof window.lucide.createIcons === 'function') { window.lucide.createIcons(); } }
+    catch (e) { try { console.warn('icons failed', e); } catch (err) {} }
+  }
+  onReady(initIcons);
+  setTimeout(function () { try { initIcons(); } catch (e) {} }, 600);
+  function initReveal() {
     try {
-      if (window.lucide && typeof window.lucide.createIcons === 'function') {
-        window.lucide.createIcons();
-        if (document.body) document.body.classList.remove('no-lucide');
-      } else {
-        if (document.body) document.body.classList.add('no-lucide');
-        console.warn('lucide CDN indisponible, fallback texte affiche');
+      var targets = document.querySelectorAll('.reveal');
+      if (!targets || !targets.length) return;
+      if (reduceMotion || !('IntersectionObserver' in window)) {
+        Array.prototype.forEach.call(targets, function (el) { try { el.classList.add('active'); } catch (e) {} });
+        return;
       }
-    } catch (e) {
-      try { if (document.body) document.body.classList.add('no-lucide'); } catch (e2) {}
-      console.warn('icons failed', e);
-    }
-    try { ensureSocialFallback(); } catch (e) {}
-  }
-  initIcons();
-  if (document.readyState !== 'loading') {
-    initIcons();
-  } else {
-    document.addEventListener('DOMContentLoaded', initIcons);
-  }
-  var reduceMotion = false;
-  try {
-    reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  } catch (e) { console.warn('matchMedia failed', e); }
-  var targets = document.querySelectorAll('.reveal');
-  function addStagger(root) {
-    try {
-      if (!root || !root.querySelectorAll) return;
-      var kids = root.querySelectorAll('.parc-lost, .parc-found, .obj-card, .tip-card, .cp-card, .disc-card, .annonce-card, .engage-grid article, .depot-vignette, .browser-mock, .shield-illus, .hero-illus, .teaser-visual, .soc-card, .contact-pill, .suivez-art, .contact-info-card, .contact-form-card');
-      kids.forEach(function (el, i) {
-        el.classList.add('stagger');
-        if (!reduceMotion) el.style.transitionDelay = Math.min(i * 70, 420) + 'ms';
-      });
-    } catch (e) { console.warn('stagger failed', e); }
-  }
-  try { targets.forEach(addStagger); } catch (e) { console.warn('stagger init failed', e); }
-  function activateAll() {
-    targets.forEach(function (el) { if (el) el.classList.add('active'); });
-  }
-  if (reduceMotion || !('IntersectionObserver' in window)) {
-    activateAll();
-  } else {
-    try {
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {
-          if (en && en.isIntersecting && en.target) {
-            en.target.classList.add('active');
-            io.unobserve(en.target);
-          }
+          try {
+            if (en && en.isIntersecting && en.target) {
+              var t = en.target; var delay = 0;
+              try { var sibs = t.parentElement ? Array.prototype.indexOf.call(t.parentElement.children, t) : 0; delay = Math.min(Math.max(sibs, 0), 4) * 70; } catch (e) { delay = 0; }
+              if (!reduceMotion && delay > 0) { t.style.transitionDelay = delay + 'ms'; }
+              t.classList.add('active'); io.unobserve(t);
+            }
+          } catch (e) {}
         });
-      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-      targets.forEach(function (el) { if (el) io.observe(el); });
-    } catch (e) {
-      console.warn('observer failed', e);
-      activateAll();
-    }
+      }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+      Array.prototype.forEach.call(targets, function (el) { try { io.observe(el); } catch (e) {} });
+    } catch (e) { try { console.warn('reveal failed', e); } catch (err) {} }
   }
+  onReady(initReveal);
   async function renderAnnonces() {
-    var mount = document.getElementById('dernieres-annonces');
+    var mount = null;
+    try { mount = document.getElementById('dernieres-annonces'); } catch (e) { mount = null; }
     if (!mount) { initIcons(); return; }
-    var source = mount.getAttribute('data-source') || '/api/annonces';
+    var source = '/api/annonces';
+    try { var attr = mount.getAttribute('data-source'); if (attr && typeof attr === 'string' && attr.length > 0) source = attr; } catch (e) {}
     if (!source) { initIcons(); return; }
     try {
       var res = await fetch(source, { headers: { Accept: 'application/json' } });
       if (!res || !res.ok) { initIcons(); return; }
       var ct = '';
       try { ct = (res.headers && res.headers.get('content-type')) || ''; } catch (e) { ct = ''; }
-      if (ct && ct.indexOf('application/json') === -1 && ct.indexOf('+json') === -1) {
-        initIcons();
-        return;
+      if (!ct || (ct.indexOf('application/json') === -1 && ct.indexOf('+json') === -1)) {
+        try { console.warn('annonces: non-JSON response, keep empty state'); } catch (e) {}
+        initIcons(); return;
       }
-      var data;
+      var data = null;
+      try { data = await res.json(); } catch (e) { try { console.warn('annonces: JSON invalide', e); } catch (err) {} initIcons(); return; }
+      var list = null;
       try {
-        data = await res.json();
-      } catch (e) {
-        console.warn('annonces: invalid JSON, keeping empty state', e);
-        initIcons();
-        return;
-      }
-      var list = Array.isArray(data) ? data : (data && Array.isArray(data.annonces) ? data.annonces : null);
-      if (!list || list.length === 0) { initIcons(); return; }
-      var tpl = document.getElementById('annonce-card-template');
+        if (Array.isArray(data)) list = data;
+        else if (data && Array.isArray(data.annonces)) list = data.annonces;
+        else list = null;
+      } catch (e) { list = null; }
+      if (!list || !list.length) { initIcons(); return; }
+      var tpl = null;
+      try { tpl = document.getElementById('annonce-card-template'); } catch (e) { tpl = null; }
       if (!tpl || !tpl.content || typeof tpl.content.cloneNode !== 'function') { initIcons(); return; }
-      mount.innerHTML = '';
-      mount.classList.add('has-data');
+      try { mount.innerHTML = ''; } catch (e) {}
+      try { mount.classList.add('has-data'); } catch (e) {}
       list.slice(0, 6).forEach(function (a) {
         try {
           if (!a || typeof a !== 'object') return;
           var node = tpl.content.cloneNode(true);
-          if (!node) return;
           var cat = node.querySelector('[data-field="categorie"]');
           var lieu = node.querySelector('[data-field="lieu"]');
           var date = node.querySelector('[data-field="date"]');
@@ -115,243 +82,65 @@
           if (cat) cat.textContent = a.categorie || a.category || 'Autres';
           if (lieu) lieu.textContent = a.lieu || a.place || 'Faculté';
           if (date) date.textContent = a.date || '—';
-          var descText = a.description || a.titre || a.title || 'Description de l’objet…';
-          if (desc) desc.textContent = descText;
+          if (desc) desc.textContent = a.description || a.titre || a.title || "Description de l’objet…";
           if (depot) depot.textContent = a.pointDepot || a.point_depot || a.depot || 'Point de dépôt';
           var src = a.photo || a.image;
           if (img && typeof src === 'string' && src.length > 0) {
-            img.src = src;
-            img.alt = (a.titre || a.title || a.description || 'Photo objet');
-            img.hidden = false;
-            var fb = node.querySelector('.annonce-photo-fallback');
-            if (fb) fb.style.display = 'none';
+            try {
+              img.src = src; img.alt = (a.titre || a.title || a.description || 'Photo objet'); img.hidden = false;
+              var fb = node.querySelector('.annonce-photo-fallback'); if (fb) fb.style.display = 'none';
+            } catch (e) {}
           }
           if (lien) {
-            var type = (a.type || a.statut || '').toString().toLowerCase();
-            var fallbackHref = (type.indexOf('trouv') !== -1 || type.indexOf('found') !== -1) ? '/trouve' : '/perdu';
-            var href = a.lien || a.url || a.link || a.href || fallbackHref;
+            var type = '';
+            try { type = String(a.type || a.statut || '').toLowerCase(); } catch (e) { type = ''; }
+            var fallback = (type.indexOf('trouv') !== -1 || type.indexOf('found') !== -1) ? '/trouve' : '/perdu';
+            var href = fallback;
+            try { href = a.lien || a.url || a.link || a.href || fallback; } catch (e) {}
             try { lien.setAttribute('href', href); } catch (e) {}
           }
           mount.appendChild(node);
-        } catch (e) { console.warn('annonce clone failed', e); }
+        } catch (e) { try { console.warn('annonce clone failed', e); } catch (err) {} }
       });
       initIcons();
-    } catch (e) {
-      console.warn('annonces indisponibles, etat vide conserve', e);
-      initIcons();
-    }
+    } catch (e) { try { console.warn('annonces indisponibles', e); } catch (err) {} initIcons(); }
   }
-  if (document.readyState !== 'loading') {
-    renderAnnonces();
-  } else {
-    document.addEventListener('DOMContentLoaded', renderAnnonces);
-  }
-  try {
-    var pins = Array.prototype.slice.call(document.querySelectorAll('.pin'));
-    var cards = {
-      p1: document.getElementById('card-p1'),
-      p2: document.getElementById('card-p2'),
-      p3: document.getElementById('card-p3')
-    };
-    function activate(id) {
-      if (!id) return;
-      pins.forEach(function (p) {
-        if (!p) return;
-        p.classList.toggle('is-active', p.getAttribute('data-point') === id);
-      });
-      Object.keys(cards).forEach(function (k) {
-        if (cards[k]) cards[k].classList.toggle('is-active', k === id);
-      });
-    }
-    pins.forEach(function (p) {
-      if (!p) return;
-      var id = p.getAttribute('data-point');
-      if (!id) return;
-      p.addEventListener('mouseenter', function () { activate(id); });
-      p.addEventListener('focus', function () { activate(id); });
-      p.addEventListener('click', function () {
-        activate(id);
-        var c = cards[id];
-        if (c) {
-          try { c.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' }); } catch (e) {}
-          try { c.focus({ preventScroll: true }); } catch (e) { try { c.focus(); } catch (e2) {} }
-        }
-      });
-    });
-    Object.keys(cards).forEach(function (k) {
-      var c = cards[k];
-      if (!c) return;
-      c.addEventListener('mouseenter', function () { activate(k); });
-      c.addEventListener('focus', function () { activate(k); });
-      c.addEventListener('click', function () { activate(k); });
-    });
-  } catch (e) { console.warn('pins failed', e); }
-  function bindCopy() {
+  onReady(renderAnnonces);
+  function initTop() {
     try {
-      var btns = document.querySelectorAll('[data-copy]');
-      btns.forEach(function (btn) {
-        if (!btn || btn.dataset.bound) return;
-        btn.dataset.bound = '1';
-        btn.addEventListener('click', function () {
-          var text = btn.getAttribute('data-copy') || '';
-          if (!text) return;
-          function done(ok) {
-            try {
-              var label = btn.querySelector('span');
-              if (ok && label) {
-                var prev = label.textContent;
-                label.textContent = 'Copié !';
-                btn.classList.add('is-copied');
-                initIcons();
-                setTimeout(function () {
-                  try {
-                    label.textContent = prev || 'Copier';
-                    btn.classList.remove('is-copied');
-                    initIcons();
-                  } catch (e) {}
-                }, 2000);
-              }
-            } catch (e) {}
-          }
-          try {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallbackCopy(text, done); });
-            } else {
-              fallbackCopy(text, done);
-            }
-          } catch (e) { fallbackCopy(text, done); }
-        });
-      });
-    } catch (e) { console.warn('copy bind failed', e); }
-  }
-  function fallbackCopy(text, done) {
-    try {
-      var ta = document.createElement('textarea');
-      ta.value = text;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      var ok = false;
-      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
-      try { document.body.removeChild(ta); } catch (e) {}
-      done(!!ok);
-    } catch (e) { try { done(false); } catch (e2) {} }
-  }
-  if (document.readyState !== 'loading') { bindCopy(); }
-  else { document.addEventListener('DOMContentLoaded', bindCopy); }
-  function bindContactForm() {
-    try {
-      var form = document.getElementById('contact-form');
-      if (!form) return;
-      if (form.dataset.bound) return;
-      form.dataset.bound = '1';
-      form.addEventListener('submit', function (ev) {
-        try {
-          ev.preventDefault();
-          var nomEl = document.getElementById('contact-nom');
-          var emailEl = document.getElementById('contact-email');
-          var sujetEl = document.getElementById('contact-sujet');
-          var msgEl = document.getElementById('contact-message');
-          var confirm = document.getElementById('contact-confirm');
-          var nom = nomEl && nomEl.value ? nomEl.value.trim() : '';
-          var email = emailEl && emailEl.value ? emailEl.value.trim() : '';
-          var sujet = sujetEl && sujetEl.value ? sujetEl.value : '';
-          var message = msgEl && msgEl.value ? msgEl.value.trim() : '';
-          if (!nom || !email || !sujet || !message) {
-            if (confirm) {
-              confirm.hidden = false;
-              confirm.textContent = 'Merci de remplir tous les champs avant d\u2019envoyer votre message.';
-            }
-            if (typeof form.reportValidity === 'function') { try { form.reportValidity(); } catch (e) {} }
-            return;
-          }
-          var sujetLabel = sujet === 'perdu' ? 'Objet perdu' : (sujet === 'trouve' ? 'Objet trouvé' : 'Autre question');
-          var subject = '[FoundIt - ' + sujetLabel + '] Message de ' + nom;
-          var body = 'Nom : ' + nom + '\nEmail : ' + email + '\nSujet : ' + sujetLabel + '\n\nMessage :\n' + message + '\n\n— Envoyé depuis FoundIt FSSM (page Accueil, section Contactez-nous).';
-          var href = 'mailto:foundit@uca.ac.ma?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-          try { window.location.href = href; } catch (e) { console.warn('mailto failed', e); }
-          if (confirm) {
-            confirm.hidden = false;
-            confirm.textContent = 'Merci ' + nom + ' ! Votre messagerie vient de s\u2019ouvrir avec un email pré-rempli à foundit@uca.ac.ma. Il ne reste qu\u2019à cliquer sur Envoyer.';
-          }
-          try { if (msgEl) { msgEl.value = ''; } } catch (e) {}
-          try { initIcons(); } catch (e) {}
-        } catch (e) { console.warn('contact submit failed', e); }
-      });
-    } catch (e) { console.warn('contact bind failed', e); }
-  }
-  if (document.readyState !== 'loading') { bindContactForm(); }
-  else { document.addEventListener('DOMContentLoaded', bindContactForm); }
-  var ticking = false;
-  function parallax() {
-    ticking = false;
-    if (reduceMotion) return;
-    var y = 0;
-    try { y = window.scrollY || 0; } catch (e) { return; }
-    if (y > 900) return;
-    try {
-      var frame = document.querySelector('.campus-frame');
-      var heroIllus = document.querySelector('.hero-illus');
-      var b1 = document.querySelector('.hero-blob.b1');
-      var b2 = document.querySelector('.hero-blob.b2');
-      if (frame) frame.style.transform = 'translateY(' + (y * 0.04) + 'px)';
-      if (heroIllus) heroIllus.style.transform = 'translateY(' + (y * -0.05) + 'px)';
-      if (b1) b1.style.transform = 'translateY(' + (y * 0.08) + 'px)';
-      if (b2) b2.style.transform = 'translateY(' + (y * -0.06) + 'px)';
-    } catch (e) { console.warn('parallax failed', e); }
-  }
-  function onScrollTop() {
-    try {
-      var toTop = document.getElementById('toTop');
-      if (!toTop) return;
-      var y = window.scrollY || 0;
-      if (y > 600) toTop.classList.add('show');
-      else toTop.classList.remove('show');
-    } catch (e) { console.warn('toTop toggle failed', e); }
-  }
-  window.addEventListener('scroll', function () {
-    if (!ticking) { ticking = true; requestAnimationFrame(parallax); }
-    onScrollTop();
-  }, { passive: true });
-  try {
-    var fine = false;
-    try { fine = !!(window.matchMedia && window.matchMedia('(pointer: fine)').matches); } catch (e) { fine = false; }
-    if (fine && !reduceMotion) {
-      var tiltEls = document.querySelectorAll('.tilt, .obj-card, .tip-card');
-      tiltEls.forEach(function (el) {
-        if (!el) return;
-        el.addEventListener('mousemove', function (ev) {
-          try {
-            var r = el.getBoundingClientRect();
-            if (!r || !r.width || !r.height) return;
-            var px = (ev.clientX - r.left) / r.width - 0.5;
-            var py = (ev.clientY - r.top) / r.height - 0.5;
-            el.style.transform = 'perspective(700px) rotateX(' + (-py * 4).toFixed(2) + 'deg) rotateY(' + (px * 4).toFixed(2) + 'deg) translateY(-4px)';
-          } catch (e) {}
-        });
-        el.addEventListener('mouseleave', function () { try { el.style.transform = ''; } catch (e) {} });
-      });
-    }
-  } catch (e) { console.warn('tilt failed', e); }
-  try {
-    if (reduceMotion) {
-      var tracks = document.querySelectorAll('.marquee-track');
-      tracks.forEach(function (t) { if (t) t.style.animation = 'none'; });
-      var pulses = document.querySelectorAll('.pulse-cta');
-      pulses.forEach(function (p) { if (p) p.style.animation = 'none'; });
-    }
-  } catch (e) { console.warn('marquee failed', e); }
-  onScrollTop();
-  try {
-    var toTopBtn = document.getElementById('toTop');
-    if (toTopBtn) {
-      toTopBtn.addEventListener('click', function () {
+      var btn = document.getElementById('toTop');
+      if (!btn) return;
+      function toggle() {
+        try { var y = window.scrollY || window.pageYOffset || 0; if (y > 600) btn.classList.add('show'); else btn.classList.remove('show'); } catch (e) {}
+      }
+      window.addEventListener('scroll', toggle, { passive: true }); toggle();
+      btn.addEventListener('click', function () {
         try { window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }); }
-        catch (e) { window.scrollTo(0, 0); }
+        catch (e) { try { window.scrollTo(0, 0); } catch (err) {} }
       });
-    }
-  } catch (e) { console.warn('toTop click failed', e); }
-  setTimeout(function () { try { initIcons(); } catch (e) {} try { ensureSocialFallback(); } catch (e) {} }, 500);
+    } catch (e) { try { console.warn('toTop failed', e); } catch (err) {} }
+  }
+  onReady(initTop);
+  function initAnchors() {
+    try {
+      var hints = document.querySelectorAll('a.scroll-hint[href^="#"]');
+      if (!hints || !hints.length) return;
+      Array.prototype.forEach.call(hints, function (a) {
+        try {
+          a.addEventListener('click', function (ev) {
+            try {
+              var id = a.getAttribute('href');
+              if (!id || id.length < 2) return;
+              var target = document.querySelector(id);
+              if (!target) return;
+              ev.preventDefault();
+              try { target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); }
+              catch (e) { try { window.location.hash = id; } catch (err) {} }
+            } catch (e) {}
+          });
+        } catch (e) {}
+      });
+    } catch (e) { try { console.warn('anchors failed', e); } catch (err) {} }
+  }
+  onReady(initAnchors);
 })();
