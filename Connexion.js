@@ -2,399 +2,139 @@
    Interface : onglets, âge, niveau d'études (version d'Assia).
    Session et profil : partagés avec toutes les pages via base.js (Base.login). */
 
-```javascript
-// =====================================
-// 1. PAGE DEMANDÉE AVANT LA CONNEXION
-// =====================================
-
-const params = new URLSearchParams(window.location.search);
-const requestedPage = params.get("next");
-
-const allowedPages = [
-    "acceuil.html",
-    "objetperdues.html",
-    "objettrouves.html",
-    "declarer.html",
-    "profil.html",
-    "Profil.html"
-];
-
-const nextPage = allowedPages.find(
-    page => page.toLowerCase() === (requestedPage || "").toLowerCase()
-) || null;
-
 
 // =====================================
-// 2. ÉLÉMENTS HTML
+// 1. ELEMENTS HTML
 // =====================================
 
-const loginForm = document.getElementById("loginForm");
-const registerForm = document.getElementById("registerForm");
-
-const loginTab = document.getElementById("loginTab");
-const registerTab = document.getElementById("registerTab");
+const welcomeSection = document.getElementById("welcomeSection");
+const loginSection = document.getElementById("loginSection");
+const registerSection = document.getElementById("registerSection");
 
 const messageBox = document.getElementById("messageBox");
 
 
 // =====================================
-// 3. MESSAGES
+// 2. NAVIGATION
+// =====================================
+
+function showSection(section) {
+
+    welcomeSection.hidden = true;
+    loginSection.hidden = true;
+    registerSection.hidden = true;
+
+    messageBox.hidden = true;
+
+    section.hidden = false;
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+
+// Welcome -> Login
+
+document.getElementById("goToLogin").addEventListener("click", function () {
+    showSection(loginSection);
+});
+
+
+// Welcome -> Register
+
+document.getElementById("goToRegister").addEventListener("click", function () {
+    showSection(registerSection);
+});
+
+
+// Login -> Register
+
+document.getElementById("showRegister").addEventListener("click", function (event) {
+    event.preventDefault();
+    showSection(registerSection);
+});
+
+
+// Register -> Login
+
+document.getElementById("showLogin").addEventListener("click", function (event) {
+    event.preventDefault();
+    showSection(loginSection);
+});
+
+
+// Return to Welcome
+
+document.getElementById("backToWelcome").addEventListener("click", function () {
+    showSection(welcomeSection);
+});
+
+document.getElementById("backToWelcomeRegister").addEventListener("click", function () {
+    showSection(welcomeSection);
+});
+
+
+// =====================================
+// 3. MESSAGE
 // =====================================
 
 function showMessage(message, type) {
-    if (!messageBox) return;
 
     messageBox.textContent = message;
-    messageBox.className = "message-box show " + type;
-}
+    messageBox.hidden = false;
 
-function hideMessage() {
-    if (!messageBox) return;
+    if (type === "success") {
 
-    messageBox.className = "message-box";
-}
+        messageBox.style.backgroundColor = "#D4EDDA";
+        messageBox.style.color = "#155724";
 
+    } else {
 
-// =====================================
-// 4. CHANGER DE FORMULAIRE
-// =====================================
+        messageBox.style.backgroundColor = "#F8D7DA";
+        messageBox.style.color = "#721C24";
 
-function showLogin() {
-    loginForm.classList.remove("hidden");
-    registerForm.classList.add("hidden");
-
-    loginTab.classList.add("active");
-    registerTab.classList.remove("active");
-
-    hideMessage();
-}
-
-function showRegister() {
-    registerForm.classList.remove("hidden");
-    loginForm.classList.add("hidden");
-
-    registerTab.classList.add("active");
-    loginTab.classList.remove("active");
-
-    hideMessage();
-}
-
-if (loginTab) {
-    loginTab.addEventListener("click", showLogin);
-}
-
-if (registerTab) {
-    registerTab.addEventListener("click", showRegister);
-}
-
-const goRegister = document.getElementById("goRegister");
-const goLogin = document.getElementById("goLogin");
-
-if (goRegister) {
-    goRegister.addEventListener("click", function(e) {
-        e.preventDefault();
-        showRegister();
-    });
-}
-
-if (goLogin) {
-    goLogin.addEventListener("click", function(e) {
-        e.preventDefault();
-        showLogin();
-    });
-}
-
-
-// =====================================
-// 5. GESTION DES UTILISATEURS
-// =====================================
-
-function getUsers() {
-    let users = {};
-
-    try {
-        users = JSON.parse(
-            localStorage.getItem("foundletsUsers") || "{}"
-        ) || {};
-    } catch (e) {
-        users = {};
     }
-
-    // Récupération de l'ancien format
-    try {
-        const oldUser = JSON.parse(
-            localStorage.getItem("foundletsUser") || "null"
-        );
-
-        if (oldUser && oldUser.email) {
-            const key = oldUser.email.toLowerCase();
-
-            if (!users[key]) {
-                users[key] = oldUser;
-            }
-
-            localStorage.setItem(
-                "foundletsUsers",
-                JSON.stringify(users)
-            );
-
-            localStorage.removeItem("foundletsUser");
-        }
-    } catch (e) {}
-
-    return users;
-}
-
-function saveUsers(users) {
-    localStorage.setItem(
-        "foundletsUsers",
-        JSON.stringify(users)
-    );
 }
 
 
 // =====================================
-// 6. VALIDATION DE L'EMAIL
+// 4. EMAIL VALIDATION
 // =====================================
 
-function validEmail(email) {
-    const regex = /^[a-zA-Z0-9._%+-]+@uca\.ac\.ma$/i;
-    return regex.test(email);
+function isValidUniversityEmail(email) {
+
+    const emailPattern = /^[a-zA-Z0-9._%+-]+@uca\.ac\.ma$/;
+
+    return emailPattern.test(email);
+
 }
 
 
 // =====================================
-// 7. CRÉATION DU PROFIL
+// 5. SHOW / HIDE PASSWORD
 // =====================================
 
-function ensureProfile(name, email, level) {
-    let profile = null;
+document.querySelectorAll(".toggle-password").forEach(function (button) {
 
-    try {
-        profile = JSON.parse(
-            localStorage.getItem("fl-profil")
-        );
-    } catch (e) {}
+    button.addEventListener("click", function () {
 
-    if (
-        profile &&
-        profile.email &&
-        profile.email.toLowerCase() === email.toLowerCase()
-    ) {
-        return;
-    }
-
-    localStorage.setItem(
-        "fl-profil",
-        JSON.stringify({
-            av: "🔬",
-            xp: 0,
-            since: Date.now(),
-            name: name,
-            email: email,
-            phone: "",
-            fac: level || "",
-            pubs: []
-        })
-    );
-}
-
-
-// =====================================
-// 8. CONNEXION
-// =====================================
-
-if (loginForm) {
-
-    loginForm.addEventListener("submit", function(e) {
-
-        e.preventDefault();
-
-        const email = document.getElementById("loginEmail").value.trim();
-        const password = document.getElementById("loginPassword").value;
-
-        if (!validEmail(email)) {
-            showMessage(
-                "Veuillez utiliser votre adresse email académique (@uca.ac.ma).",
-                "error"
-            );
-            return;
-        }
-
-        if (password.length < 8) {
-            showMessage(
-                "Le mot de passe doit contenir au moins 8 caractères.",
-                "error"
-            );
-            return;
-        }
-
-        const users = getUsers();
-        const savedUser = users[email.toLowerCase()];
-
-        if (!savedUser || savedUser.password !== password) {
-            showMessage(
-                "Compte introuvable ou informations incorrectes.",
-                "error"
-            );
-            return;
-        }
-
-        if (!window.Base || typeof Base.login !== "function") {
-            showMessage(
-                "Erreur : le système de connexion est indisponible.",
-                "error"
-            );
-            return;
-        }
-
-        Base.login({
-            name: savedUser.name,
-            email: savedUser.email
-        });
-
-        ensureProfile(
-            savedUser.name,
-            savedUser.email,
-            savedUser.level
-        );
-
-        showMessage(
-            "Connexion réussie ! Bienvenue sur FoundIt.",
-            "success"
-        );
-
-        setTimeout(function() {
-            window.location.href = nextPage || "acceuil.html";
-        }, 1200);
-
-    });
-}
-
-
-// =====================================
-// 9. INSCRIPTION
-// =====================================
-
-if (registerForm) {
-
-    registerForm.addEventListener("submit", function(e) {
-
-        e.preventDefault();
-
-        const username = document.getElementById("username").value.trim();
-        const age = document.getElementById("age").value;
-        const level = document.getElementById("level").value;
-        const email = document.getElementById("registerEmail").value.trim();
-        const password = document.getElementById("registerPassword").value;
-
-        // Vérification des champs
-        if (!username || !age || !level || !email || !password) {
-            showMessage(
-                "Veuillez remplir tous les champs.",
-                "error"
-            );
-            return;
-        }
-
-        // Vérification de l'email
-        if (!validEmail(email)) {
-            showMessage(
-                "Veuillez saisir une adresse universitaire valide (@uca.ac.ma).",
-                "error"
-            );
-            return;
-        }
-
-        // Vérification du mot de passe
-        if (password.length < 8) {
-            showMessage(
-                "Le mot de passe doit contenir au moins 8 caractères.",
-                "error"
-            );
-            return;
-        }
-
-        // Vérification de l'âge
-        if (Number(age) <= 0) {
-            showMessage(
-                "Veuillez saisir un âge valide.",
-                "error"
-            );
-            return;
-        }
-
-        // Vérification de l'existence du compte
-        const users = getUsers();
-
-        if (users[email.toLowerCase()]) {
-            showMessage(
-                "Un compte existe déjà avec cet email. Connectez-vous.",
-                "error"
-            );
-            return;
-        }
-
-        // Enregistrement du compte
-        users[email.toLowerCase()] = {
-            name: username,
-            email: email,
-            password: password,
-            age: age,
-            level: level
-        };
-
-        saveUsers(users);
-
-        // Vérification du système Base
-        if (!window.Base || typeof Base.login !== "function") {
-            showMessage(
-                "Erreur : le système de connexion est indisponible.",
-                "error"
-            );
-            return;
-        }
-
-        // Connexion automatique
-        Base.login({
-            name: username,
-            email: email
-        });
-
-        // Création du profil
-        ensureProfile(username, email, level);
-
-        showMessage(
-            "Votre compte a été créé avec succès !",
-            "success"
-        );
-
-        setTimeout(function() {
-            window.location.href = "profil.html";
-        }, 1200);
-
-    });
-}
-
-
-// =====================================
-// 10. AFFICHER / MASQUER LE MOT DE PASSE
-// =====================================
-
-document.querySelectorAll(".toggle-password").forEach(function(button) {
-
-    button.addEventListener("click", function() {
-
-        const input = document.getElementById(this.dataset.target);
-
-        if (!input) return;
+        const input = document.getElementById(button.dataset.target);
+        const icon = button.querySelector("i");
 
         if (input.type === "password") {
+
             input.type = "text";
-            this.textContent = "Masquer";
+            icon.classList.remove("fa-eye");
+            icon.classList.add("fa-eye-slash");
+
         } else {
+
             input.type = "password";
-            this.textContent = "Afficher";
+            icon.classList.remove("fa-eye-slash");
+            icon.classList.add("fa-eye");
+
         }
 
     });
@@ -403,57 +143,234 @@ document.querySelectorAll(".toggle-password").forEach(function(button) {
 
 
 // =====================================
-// 11. CONNEXION SOCIALE
+// 6. REGISTER
 // =====================================
 
-document.querySelectorAll(".social-btn").forEach(function(button) {
+const registerForm = document.getElementById("registerForm");
 
-    button.addEventListener("click", function() {
+registerForm.addEventListener("submit", function (event) {
 
-        showMessage(
-            "Cette fonctionnalité sera disponible très prochainement !",
-            "success"
-        );
+    event.preventDefault();
 
+    const fullName = document.getElementById("fullName").value.trim();
+
+    const age = Number(document.getElementById("age").value);
+
+    const studyLevel = document.getElementById("studyLevel").value;
+
+    const email = document.getElementById("registerEmail").value.trim().toLowerCase();
+
+    const password = document.getElementById("registerPassword").value;
+
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+
+    // Email validation
+
+    if (!isValidUniversityEmail(email)) {
+
+        showMessage("Veuillez utiliser votre email universitaire (@uca.ac.ma).", "error");
+        return;
+
+    }
+
+
+    // Age validation
+
+    if (!Number.isInteger(age) || age < 16) {
+
+        showMessage("Veuillez saisir un âge valide.", "error");
+        return;
+
+    }
+
+
+    // Password validation
+
+    if (password.length < 6) {
+
+        showMessage("Le mot de passe doit contenir au moins 6 caractères.", "error");
+        return;
+
+    }
+
+
+    // Confirm password
+
+    if (password !== confirmPassword) {
+
+        showMessage("Les deux mots de passe ne correspondent pas.", "error");
+        return;
+
+    }
+
+
+    // Get existing users
+
+    let users = JSON.parse(localStorage.getItem("foundletsUsers")) || [];
+
+
+    // Check existing email
+
+    const existingUser = users.find(function (user) {
+        return user.email === email;
     });
+
+    if (existingUser) {
+
+        showMessage("Cette adresse email est déjà utilisée.", "error");
+        return;
+
+    }
+
+
+    // New user
+
+    const newUser = {
+
+        fullName: fullName,
+        age: age,
+        studyLevel: studyLevel,
+        email: email,
+        password: password
+
+    };
+
+
+    // Save user
+
+    users.push(newUser);
+
+    localStorage.setItem("foundletsUsers", JSON.stringify(users));
+
+
+    showMessage("Votre compte a été créé avec succès !", "success");
+
+    registerForm.reset();
+
+
+    // Go to login
+
+    setTimeout(function () {
+
+        showSection(loginSection);
+
+        document.getElementById("loginEmail").value = email;
+
+        showMessage("Connectez-vous avec votre nouveau compte.", "success");
+
+    }, 1300);
 
 });
 
 
 // =====================================
-// 12. UTILISATEUR DÉJÀ CONNECTÉ
+// 7. LOGIN
 // =====================================
 
-if (window.Base && typeof Base.user === "function") {
+const loginForm = document.getElementById("loginForm");
 
-    if (Base.user()) {
-        window.location.replace(nextPage || "profil.html");
+loginForm.addEventListener("submit", function (event) {
+
+    event.preventDefault();
+
+    const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+
+    const password = document.getElementById("loginPassword").value;
+
+
+    // Email validation
+
+    if (!isValidUniversityEmail(email)) {
+
+        showMessage("Veuillez utiliser votre email universitaire.", "error");
+        return;
+
     }
 
-}
+
+    // Get users
+
+    const users = JSON.parse(localStorage.getItem("foundletsUsers")) || [];
 
 
-// =====================================
-// 13. OUVRIR DIRECTEMENT L'INSCRIPTION
-// =====================================
+    // Find user
 
-if (window.location.hash === "#register") {
-    showRegister();
-}
+    const user = users.find(function (u) {
+
+        return u.email === email && u.password === password;
+
+    });
 
 
-// =====================================
-// 14. MESSAGE POUR LES PAGES PROTÉGÉES
-// =====================================
+    if (!user) {
 
-if (nextPage && (!window.Base || !Base.user())) {
+        showMessage("Email ou mot de passe incorrect.", "error");
+        return;
 
-    const subtitle = document.querySelector(".auth-header p");
-
-    if (subtitle) {
-        subtitle.textContent =
-            "Connectez-vous pour consulter les objets ou faire une déclaration.";
     }
 
-}
-```
+
+    // Save connected profile
+
+    const profile = {
+
+        fullName: user.fullName,
+        age: user.age,
+        studyLevel: user.studyLevel,
+        email: user.email
+
+    };
+
+    localStorage.setItem("fl-profil", JSON.stringify(profile));
+
+
+    // Remember me
+
+    if (document.getElementById("rememberMe").checked) {
+
+        localStorage.setItem("fl-remember", "true");
+
+    } else {
+
+        localStorage.removeItem("fl-remember");
+
+    }
+
+
+    showMessage("Connexion réussie ! Bienvenue " + user.fullName, "success");
+
+
+    // Redirect
+
+    setTimeout(function () {
+
+        window.location.href = "acceuil.html";
+
+    }, 1300);
+
+});
+
+
+// =====================================
+// 8. FORGOT PASSWORD
+// =====================================
+
+document.getElementById("forgotPassword").addEventListener("click", function (event) {
+
+    event.preventDefault();
+
+    alert("Veuillez contacter l'administration pour récupérer votre mot de passe.");
+
+});
+
+
+// =====================================
+// 9. GOOGLE LOGIN
+// =====================================
+
+document.getElementById("googleLogin").addEventListener("click", function () {
+
+    alert("La connexion Google sera intégrée ultérieurement.");
+
+});
