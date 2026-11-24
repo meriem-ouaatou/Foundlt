@@ -100,7 +100,7 @@ a{color:inherit}
 .annonce-row svg{width:15px;height:15px;flex-shrink:0;margin-top:.25rem;color:var(--orange-deep)}
 .annonce-row strong{color:var(--forest);white-space:nowrap}
 .annonce-row em{font-style:normal;font-weight:600}
-.annonce-desc{margin:0;font-size:.92rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:4.1em}
+.annonce-desc{margin:0;font-size:.92rem;display:-webkit-box;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:4.1em}
 .annonce-depot{font-size:.85rem;background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:.55rem .7rem;display:flex;gap:.4rem;align-items:center;margin:0}
 .annonce-depot svg{width:15px;height:15px;color:var(--orange-deep);flex-shrink:0}
 .annonce-depot em{font-style:normal;font-weight:700}
