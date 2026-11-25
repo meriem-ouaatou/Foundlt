@@ -34,7 +34,7 @@ a{color:inherit}
 #snap-container{scroll-snap-type:y mandatory}
 .snap-section{min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;padding:6.5rem 0 4rem}
 #accueil,#annonces,#depots{scroll-margin-top:90px}
-#accueil{padding-top:6.5rem;position:relative;isolation:isolate;background-color:#fdfcf0;background-image:url("/campus-fssm.jpg"),url("https://images.unsplash.com/photo-1562774053-701939374585?w=1600&q=80&auto=format&fit=crop");background-size:cover,cover;background-position:center center,center center;background-repeat:no-repeat,no-repeat;min-height:100vh;min-height:100svh}
+#accueil{padding-top:6.5rem;position:relative;isolation:isolate;background-color:#fdfcf0;background-image:url("/campus-fssm.jpg"),url("acceuil1.png");background-size:cover,cover;background-position:center center,center center;background-repeat:no-repeat,no-repeat;min-height:100vh;min-height:100svh}
 #accueil::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(253,252,240,.25) 0%,rgba(253,252,240,.15) 55%,rgba(253,252,240,.38) 100%);pointer-events:none}
 .hero-section{position:relative;overflow:hidden;color:var(--ink)}
 .annonces-section{background:rgba(255,255,255,.96);color:var(--ink)}
