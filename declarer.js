@@ -306,40 +306,93 @@ $('found-choice').addEventListener('click', () => {
    MAP - LEAFLET
 ===================================================== */
 
+// Centre de la Faculté des Sciences Semlalia
 const campusLatitude = 31.64931;
 const campusLongitude = -8.01571;
 
-const campusMap = L.map('campus-map').setView(
+// Initialisation de la carte
+const campusMap = L.map('campus-map', {
+    zoomControl: true,
+    scrollWheelZoom: true
+}).setView(
     [campusLatitude, campusLongitude],
-    17
+    16
 );
 
 
+// Fond de carte OpenStreetMap
 L.tileLayer(
     'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
     {
-        attribution: '&copy; OpenStreetMap contributors'
+        attribution: '&copy; OpenStreetMap contributors',
+        maxZoom: 20
     }
 ).addTo(campusMap);
+/* =====================================================
+   CAMPUS DEPARTMENTS
+===================================================== */
+
+// Département de Chimie
+const chimieMarker = L.marker([
+    31.647984,
+    -8.015350
+]).addTo(campusMap);
+
+chimieMarker.bindPopup(
+    '<strong>Département de Chimie</strong>'
+);
+
+chimieMarker.bindTooltip(
+    'Département de Chimie',
+    {
+        permanent: true,
+        direction: 'top'
+    }
+);
 
 
+// Département d'Informatique
+const informatiqueMarker = L.marker([
+    31.650495,
+    -8.016123
+]).addTo(campusMap);
+
+informatiqueMarker.bindPopup(
+    '<strong>Département d’Informatique</strong>'
+);
+
+informatiqueMarker.bindTooltip(
+    'Département d’Informatique',
+    {
+        permanent: true,
+        direction: 'top'
+    }
+);
+
+// Marqueur de localisation sélectionnée
 let mapMarker = null;
 
 
+// Sélection d'un emplacement par clic
 campusMap.on('click', function(event) {
 
     const latitude = event.latlng.lat;
     const longitude = event.latlng.lng;
 
+    // Supprimer l'ancien marqueur
     if (mapMarker) {
         campusMap.removeLayer(mapMarker);
     }
 
-    mapMarker = L.marker([latitude, longitude]).addTo(campusMap);
+    // Ajouter le nouveau marqueur
+    mapMarker = L.marker([latitude, longitude])
+        .addTo(campusMap);
 
+    // Enregistrer les coordonnées
     $('latitude').value = latitude;
     $('longitude').value = longitude;
 
+    // Afficher les coordonnées
     const t = translations[currentLanguage] || translations.fr;
 
     $('map-coordinates').textContent =
@@ -348,6 +401,12 @@ campusMap.on('click', function(event) {
         longitude.toFixed(6);
 
 });
+
+
+// Actualiser l'affichage de la carte
+setTimeout(function() {
+    campusMap.invalidateSize();
+}, 500);
 
 
 /* =====================================================
