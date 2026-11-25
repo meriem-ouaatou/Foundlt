@@ -4,14 +4,14 @@
    SOMMAIRE
    0. Configuration (liens sociaux, état)
    1. Utilitaires (icônes, toast, animations réduites)
-   2. Hero : captions + compteurs des statistiques
+   2. Hero : compteurs des statistiques
    3. Parcours : bascule « Perdu / Trouvé »
    4. Animation d'apparition (reveal)
    5. Vidéo de présentation
    6. Partage : compteur, QR codes, boutons, chiens mascotte
    7. Traduction FR ⇄ AR (liée au bouton FR/AR de base.js)
    8. Initialisation (DOMContentLoaded)
-   Note : le thème clair/sombre est géré par base.js + comment.css
+   Note : navbar, footer, fond et thème clair/sombre = base.js
    ═══════════════════════════════════════════════════════════════ */
 
 
@@ -20,13 +20,12 @@
    ═══════════════════════════════════════════════════ */
 
 // Pour changer un lien : modifiez l'URL ici + data-qr / data-copy / href dans le HTML.
-// Les QR codes sont générés automatiquement depuis ces URLs.
 const SOCIAL_LINKS = {
-  facebook:  { profile: 'https://www.facebook.com/foundit.univ',        followers: '12,4 k abonnés',             button: 'Partager' },
-  instagram: { profile: 'https://www.instagram.com/foundit.univ',       followers: '8,9 k abonnés',              button: 'Copier le lien' },
-  youtube:   { profile: 'https://www.youtube.com/@foundit-univ',        followers: '3,2 k abonnés',              button: 'Copier le lien' },
-  linkedin:  { profile: 'https://www.linkedin.com/company/foundit-univ', followers: '6,7 k abonnés',             button: 'Partager' },
-  github:    { profile: 'https://github.com/foundit-univ',              followers: 'Open-source · Soutenez-nous', button: 'Voir le projet' }
+  facebook:  { profile: 'https://www.facebook.com/foundit.univ' },
+  instagram: { profile: 'https://www.instagram.com/foundit.univ' },
+  youtube:   { profile: 'https://www.youtube.com/@foundit-univ' },
+  linkedin:  { profile: 'https://www.linkedin.com/company/foundit-univ' },
+  github:    { profile: 'https://github.com/foundit-univ' }
 };
 
 // État global de la page
@@ -61,45 +60,9 @@ function showToast(msg) {
 
 
 /* ═══════════════════════════════════════════════════
-   2. HERO : CAPTIONS + COMPTEURS
+   2. HERO : COMPTEURS DES STATISTIQUES
    ═══════════════════════════════════════════════════ */
 
-// ── 2.1 Captions qui tournent (indépendantes de la vidéo) ──
-const HERO_CAPTIONS = [
-  'Un objet perdu ?',
-  'Une communauté prête à aider.',
-  'Une récupération sécurisée.',
-  'Avec FoundIt, chaque objet mérite de retrouver son propriétaire.'
-];
-let heroCapIdx = 0;
-let heroCapTimer = null;
-
-function renderHeroCaption() {
-  try {
-    const captionEl = document.getElementById('video-caption');
-    if (captionEl) captionEl.textContent = HERO_CAPTIONS[heroCapIdx];
-    document.querySelectorAll('.caption-row .cap').forEach((c, i) => c.classList.toggle('is-active', i === heroCapIdx));
-  } catch (e) { console.warn('Rendu caption hero impossible', e); }
-}
-
-function initCaptionLoop() {
-  const caps = document.querySelectorAll('.caption-row .cap');
-  if (!caps || caps.length === 0) return;
-  renderHeroCaption();
-  if (prefersReducedMotion()) return;
-  if (heroCapTimer !== null) return;
-  heroCapTimer = setInterval(() => {
-    try {
-      heroCapIdx = (heroCapIdx + 1) % HERO_CAPTIONS.length;
-      renderHeroCaption();
-    } catch (e) { console.warn('Rotation captions hero impossible', e); }
-  }, 2500);
-  window.addEventListener('pagehide', () => {
-    if (heroCapTimer !== null) { clearInterval(heroCapTimer); heroCapTimer = null; }
-  });
-}
-
-// ── 2.2 Compteurs des 3 statistiques (animés une seule fois) ──
 function formatHeroStat(value, suffix) {
   return String(value) + ' ' + (suffix || '').trim();
 }
@@ -125,17 +88,15 @@ function animateHeroStat(el, target, suffix) {
 
 function initHeroStats() {
   const stats = document.querySelectorAll('.hero-stats .stat strong[data-count-target]');
-  if (!stats || stats.length === 0) return;
+  if (!stats.length) return;
   const reduce = prefersReducedMotion();
 
   // Valeur de départ (0) ou valeur finale si animations réduites
   stats.forEach((el) => {
-    try {
-      const target = parseInt(el.getAttribute('data-count-target'), 10);
-      const suffix = el.getAttribute('data-count-suffix') || '';
-      if (Number.isNaN(target)) return;
-      el.textContent = formatHeroStat(reduce ? target : 0, suffix);
-    } catch (e) { console.warn('Initialisation stat hero impossible', e); }
+    const target = parseInt(el.getAttribute('data-count-target'), 10);
+    const suffix = el.getAttribute('data-count-suffix') || '';
+    if (Number.isNaN(target)) return;
+    el.textContent = formatHeroStat(reduce ? target : 0, suffix);
   });
   if (reduce) return;
 
@@ -147,20 +108,13 @@ function initHeroStats() {
   };
 
   const container = document.querySelector('.hero-stats');
-  if (!container) { runAll(); return; }
+  if (!container || !('IntersectionObserver' in window)) { runAll(); return; }
 
   // Lancement une seule fois, quand le bloc devient visible
-  let done = false;
-  const runOnce = () => { if (done) return; done = true; runAll(); };
-  try {
-    if (!('IntersectionObserver' in window)) { runOnce(); return; }
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) { runOnce(); try { io.disconnect(); } catch (e) { console.warn(e); } }
-      });
-    }, { threshold: 0.4 });
-    io.observe(container);
-  } catch (e) { console.warn('Observer stats hero impossible', e); runOnce(); }
+  const io = new IntersectionObserver((entries) => {
+    if (entries.some((e) => e.isIntersecting)) { runAll(); io.disconnect(); }
+  }, { threshold: 0.4 });
+  io.observe(container);
 }
 
 
@@ -195,7 +149,7 @@ function setPath(next, opts = {}) {
   hideEl.hidden = true;
   hideEl.classList.remove('is-visible');
   showEl.hidden = false;
-  void showEl.offsetWidth; // force le reflow pour relancer l'animation
+  void showEl.offsetWidth; // force le reflow
   showEl.classList.add('is-visible');
 
   // Réapparition échelonnée des cartes
@@ -330,7 +284,7 @@ function bumpShares() {
   animateCounter(from, state.shares);
 }
 
-// ── 6.2 QR codes ──
+// ── 6.2 QR codes (générés depuis api.qrserver.com) ──
 function buildQrUrl(profileUrl) {
   return 'https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=8&color=2D3436&bgcolor=FFFFFF&data=' + encodeURIComponent(profileUrl);
 }
@@ -343,11 +297,10 @@ function initQrCodes() {
       const fallbackProfile = (SOCIAL_LINKS[key] && SOCIAL_LINKS[key].profile) || window.location.href;
       const target = img.getAttribute('data-qr') || fallbackProfile;
       img.src = buildQrUrl(target);
-      img.loading = 'lazy';
       img.decoding = 'async';
       img.onerror = () => {
         img.onerror = null;
-        console.warn('QR indisponible pour ' + target + ' — vérifiez la connexion à api.qrserver.com');
+        console.warn('QR indisponible pour ' + target);
         img.style.display = 'none';
       };
     } catch (e) { console.warn('Génération QR impossible', e); }
@@ -367,9 +320,40 @@ function initShareHero() {
 }
 
 // ── 6.4 Petits chiens qui sortent des cartes ──
+// Le dessin SVG est écrit une seule fois ici et copié dans chaque .dog-peek
+// (les variantes dog-v1…v5 sont gérées par comment.css).
+const PEEK_DOG_SVG =
+  '<svg class="peek-svg" viewBox="0 0 120 78" focusable="false">' +
+    '<g class="peek-tail"><path d="M96 52 Q110 46 108 28 Q107 22 102 22 Q97 22 98 30 Q100 40 91 44 Z" fill="#E67E22"/><circle cx="103" cy="23" r="4.5" fill="#FFF8EE" stroke="#EEDDCB" stroke-width="1.5"/></g>' +
+    '<g class="peek-head">' +
+      '<ellipse cx="34" cy="30" rx="8" ry="16" fill="#C96A12" transform="rotate(14 34 30)"/>' +
+      '<ellipse cx="86" cy="30" rx="8" ry="16" fill="#C96A12" transform="rotate(-14 86 30)"/>' +
+      '<ellipse cx="60" cy="32" rx="27" ry="24" fill="#E67E22"/>' +
+      '<ellipse cx="60" cy="43" rx="15.5" ry="11.5" fill="#FFF3DF"/>' +
+      '<ellipse class="peek-eye" cx="50" cy="29" rx="3.4" ry="4.4" fill="#2D3436"/>' +
+      '<ellipse class="peek-eye" cx="70" cy="29" rx="3.4" ry="4.4" fill="#2D3436"/>' +
+      '<circle class="peek-glint" cx="51" cy="27.5" r="1.1" fill="#fff"/>' +
+      '<circle class="peek-glint" cx="71" cy="27.5" r="1.1" fill="#fff"/>' +
+      '<path class="peek-wink" d="M64 28 Q70 31 76 28" stroke="#2D3436" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+      '<ellipse cx="60" cy="40" rx="4" ry="3" fill="#2D3436"/>' +
+      '<path d="M60 43 Q60 46 56.5 46 M60 43 Q60 46 63.5 46" stroke="#2D3436" stroke-width="1.3" fill="none" stroke-linecap="round"/>' +
+      '<path d="M46 54 L74 54 L71 62 L49 62 Z" fill="#7A9A6B"/>' +
+      '<circle cx="60" cy="58" r="3.2" fill="#fff"/>' +
+      '<ellipse cx="43" cy="37" rx="4" ry="2.6" fill="#F5B04C" opacity=".7"/>' +
+      '<ellipse cx="77" cy="37" rx="4" ry="2.6" fill="#F5B04C" opacity=".7"/>' +
+      '<path class="peek-tongue" d="M57 47 Q60 56 63 47 Q60 49 57 47" fill="#E86A7A"/>' +
+    '</g>' +
+    '<g class="peek-paws">' +
+      '<g class="paw-l"><ellipse cx="42" cy="66" rx="11" ry="9" fill="#FFF8EE" stroke="#EEDDCB" stroke-width="2"/><path d="M38 63 L38 69 M43 62 L43 70" stroke="#EEDDCB" stroke-width="1.6" stroke-linecap="round"/></g>' +
+      '<g class="paw-r"><ellipse cx="78" cy="66" rx="11" ry="9" fill="#FFF8EE" stroke="#EEDDCB" stroke-width="2"/><path d="M74 63 L74 69 M79 62 L79 70" stroke="#EEDDCB" stroke-width="1.6" stroke-linecap="round"/></g>' +
+    '</g>' +
+  '</svg>';
+
 function initPeekDogs() {
   const dogs = document.querySelectorAll('.dog-peek');
   if (!dogs.length) return;
+  dogs.forEach((d) => { d.innerHTML = PEEK_DOG_SVG; });
+
   if (!('IntersectionObserver' in window) || prefersReducedMotion()) {
     dogs.forEach((d) => d.classList.add('is-in'));
     return;
@@ -385,7 +369,6 @@ function initPeekDogs() {
       }
       setTimeout(() => el.classList.add('is-in'), idx * 120); // apparition échelonnée
       io.unobserve(el);
-      if (document.querySelectorAll('.dog-peek:not(.is-in)').length === 0) io.disconnect();
     });
   }, { threshold: 0.3, rootMargin: '0px 0px -20px 0px' });
   dogs.forEach((d) => io.observe(d));
@@ -457,11 +440,11 @@ function initShare() {
    7. TRADUCTION FR ⇄ AR
    Se déclenche quand base.js change la langue (événement
    « base:lang » ou attribut lang/dir de <html>).
+   Navbar et footer sont traduits par base.js lui-même.
    ═══════════════════════════════════════════════════ */
 
 // ── 7.1 Dictionnaire : texte français EXACT (clé) → arabe (valeur) ──
 // Si vous modifiez un texte dans le HTML, modifiez aussi la clé ici.
-// ("Foundlt" avec un « l » minuscule est corrigé automatiquement en "FoundIt".)
 const AR = {
   // ── Accessibilité / <head> ──
   "FoundIt — Comment ça marche ? | Objets trouvés de l'université": "FoundIt — كيف يعمل؟ | المفقودات والمعثورات في الجامعة",
@@ -480,12 +463,6 @@ const AR = {
     "تابع قصة طالبة من كلية العلوم (FSSM): فقدت دفترها في الحرم الجامعي وصرّحت به في دقيقتين على FoundIt. وجدته زميلة لها فنشرته على المنصة وسلّمته إلى مكتب المفقودات، ثم تحقق المسؤول من هويتها فاستعادته وهي مبتسمة. أجواء من التضامن والأمان.",
   "J'ai perdu un objet": "ضاع لي غرض",
   "J'ai trouvé un objet": "وجدت غرضا",
-
-  // ── Captions du hero (JS) ──
-  "Un objet perdu ?": "ضاع منك غرض؟",
-  "Une communauté prête à aider.": "مجتمع مستعد للمساعدة.",
-  "Une récupération sécurisée.": "استرجاع آمن.",
-  "Avec FoundIt, chaque objet mérite de retrouver son propriétaire.": "مع FoundIt، كل غرض يستحق أن يعود إلى صاحبه.",
 
   // ── Hero texte ──
   "Bureau officiel des objets trouvés": "المكتب الرسمي للمفقودات",
@@ -548,10 +525,10 @@ const AR = {
 
   "Étape 4 · Retrait": "المرحلة 4 · الاستلام",
   "Récupérez au Bureau": "استرجع من المكتب",
-  "Rendez-vous au bureau indiqué dans l'annonce avec votre carte étudiante pour vérifier votre scolarité. Répondez aux questions de vérification, renseignez votre nom, prénom,CNE et signature comme preuve de retrait, puis récupérez votre objet.":
+  "Rendez-vous au bureau indiqué dans l'annonce avec votre carte étudiante pour vérifier votre scolarité. Répondez aux questions de vérification, renseignez votre nom, prénom, CNE et signature comme preuve de retrait, puis récupérez votre objet.":
     "توجه إلى المكتب المحدد في الإعلان ببطاقة الطالب للتحقق من تسجيلك. أجب عن أسئلة التحقق، وأدخل اسمك العائلي والشخصي ورقم CNE وتوقيعك كإثبات للاستلام، ثم استلم غرضك.",
   "Vérification & preuve": "التحقق والإثبات",
-  "Carte étudiante, questions, nom, prénom,CNE et signature enregistrés.": "تُسجَّل بطاقة الطالب والأجوبة والاسم و CNE والتوقيع.",
+  "Carte étudiante, questions, nom, prénom, CNE et signature enregistrés.": "تُسجَّل بطاقة الطالب والأجوبة والاسم و CNE والتوقيع.",
   "Lun–Ven 9h–17h": "الاثنين–الجمعة 9:00–17:00",
 
   "Étape 5 · Terminé": "المرحلة 5 · انتهى",
@@ -660,7 +637,7 @@ const AR = {
   "Vidéo bientôt disponible — découvrez les étapes ci-dessous.": "الفيديو سيتوفر قريبا — اكتشف المراحل أدناه.",
   "Affichage : J'ai perdu un objet — 5 étapes": "العرض: ضاع لي غرض — 5 مراحل",
   "Affichage : J'ai trouvé un objet — 5 étapes": "العرض: وجدت غرضا — 5 مراحل",
-  "Merci ! Vous aidez FoundIt à grandir 🐾": "شكرا! أنت تساعد FoundIt على النمو 🐾",
+  "Merci ! Vous aidez FoundIt à grandir 🐾": "شكرا! أنت تساعد Foundlt على النمو 🐾",
   "Lien copié ! Partagez FoundIt autour de vous 🐾": "تم نسخ الرابط! شارك FoundIt مع من حولك 🐾",
   "Merci ! Découvrez notre projet open-source sur GitHub 🐶": "شكرا! اكتشف مشروعنا مفتوح المصدر على GitHub 🐶"
 };
@@ -673,10 +650,10 @@ const AR_RX = [
 ];
 
 // ── 7.3 Outils de recherche dans le dictionnaire ──
-const TITLE_FR   = document.title;
-const META_DESC  = document.querySelector('meta[name="description"]');
-const META_FR    = META_DESC ? META_DESC.getAttribute('content') : '';
-const ATTRS      = ['aria-label', 'alt', 'title'];
+const TITLE_FR  = document.title;
+const META_DESC = document.querySelector('meta[name="description"]');
+const META_FR   = META_DESC ? META_DESC.getAttribute('content') : '';
+const ATTRS     = ['aria-label', 'alt', 'title'];
 
 // Langue active : arabe si <html lang="ar"> ou dir="rtl"
 const isAr = () => {
@@ -684,8 +661,8 @@ const isAr = () => {
   return (h.lang || '').toLowerCase().startsWith('ar') || h.dir === 'rtl';
 };
 
-// Normalise un texte (espaces multiples / insécables + faute « Foundlt »)
-const norm = (s) => s.replace(/\s+/g, ' ').trim().replace(/Foundlt/g, 'FoundIt');
+// Normalise un texte (espaces multiples / insécables)
+const norm = (s) => s.replace(/\s+/g, ' ').trim();
 
 // Cherche la traduction d'un texte déjà normalisé (ou null)
 function arOf(k) {
@@ -759,7 +736,7 @@ function initTranslation() {
     attributes: true, attributeFilter: ['lang', 'dir']
   });
 
-  // c) textes ajoutés par le JS (hint, captions, compteurs, toasts...)
+  // c) textes ajoutés par le JS (hint, compteurs, toasts...)
   const obs = new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach(walk)));
   ['main', 'toast'].forEach((id) => {
     const el = document.getElementById(id);
@@ -773,14 +750,13 @@ function initTranslation() {
    ═══════════════════════════════════════════════════ */
 
 document.addEventListener('DOMContentLoaded', () => {
-  initIcons();
   initToggle();
   initReveal();
   initVideo();
-  initCaptionLoop();
   initHeroStats();
   initShare();
   setPath('lost', { silent: true });
+  initIcons();
   initTranslation();                 // en dernier : traduit tout ce qui vient d'être créé
   setTimeout(initIcons, 600);
 });
