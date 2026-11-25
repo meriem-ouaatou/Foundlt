@@ -1,105 +1,55 @@
-// ═══════════════════════════════════════════════════
-// ⚙️ CONFIGURATION DES LIENS SOCIAUX — MODIFIEZ ICI
-// ═══════════════════════════════════════════════════
-// 👉 Pour changer un lien, modifiez l'URL ci-dessous + l'attribut data-qr / data-copy / href dans le HTML.
+/* ═══════════════════════════════════════════════════════════════
+   comment.js — Page « Comment ça marche ? » FoundIt
+   ───────────────────────────────────────────────────────────────
+   SOMMAIRE
+   0. Configuration (liens sociaux, état)
+   1. Utilitaires (icônes, toast, animations réduites)
+   2. Hero : captions + compteurs des statistiques
+   3. Parcours : bascule « Perdu / Trouvé »
+   4. Animation d'apparition (reveal)
+   5. Vidéo de présentation
+   6. Partage : compteur, QR codes, boutons, chiens mascotte
+   7. Traduction FR ⇄ AR (liée au bouton FR/AR de base.js)
+   8. Initialisation (DOMContentLoaded)
+   Note : le thème clair/sombre est géré par base.js + comment.css
+   ═══════════════════════════════════════════════════════════════ */
+
+
+/* ═══════════════════════════════════════════════════
+   0. CONFIGURATION
+   ═══════════════════════════════════════════════════ */
+
+// Pour changer un lien : modifiez l'URL ici + data-qr / data-copy / href dans le HTML.
 // Les QR codes sont générés automatiquement depuis ces URLs.
 const SOCIAL_LINKS = {
-  facebook: { profile: 'https://www.facebook.com/foundit.univ', followers: '12,4 k abonnés', button: 'Partager' },
-  instagram: { profile: 'https://www.instagram.com/foundit.univ', followers: '8,9 k abonnés', button: 'Copier le lien' },
-  youtube: { profile: 'https://www.youtube.com/@foundit-univ', followers: '3,2 k abonnés', button: 'Copier le lien' },
-  linkedin: { profile: 'https://www.linkedin.com/company/foundit-univ', followers: '6,7 k abonnés', button: 'Partager' },
-  github: { profile: 'https://github.com/foundit-univ', followers: 'Open-source · Soutenez-nous', button: 'Voir le projet' }
+  facebook:  { profile: 'https://www.facebook.com/foundit.univ',        followers: '12,4 k abonnés',             button: 'Partager' },
+  instagram: { profile: 'https://www.instagram.com/foundit.univ',       followers: '8,9 k abonnés',              button: 'Copier le lien' },
+  youtube:   { profile: 'https://www.youtube.com/@foundit-univ',        followers: '3,2 k abonnés',              button: 'Copier le lien' },
+  linkedin:  { profile: 'https://www.linkedin.com/company/foundit-univ', followers: '6,7 k abonnés',             button: 'Partager' },
+  github:    { profile: 'https://github.com/foundit-univ',              followers: 'Open-source · Soutenez-nous', button: 'Voir le projet' }
 };
+
+// État global de la page
 const state = { path: 'lost', shares: 2348 };
 
-// ── HERO : captions partagées (rotation indépendante vidéo) ──
-const HERO_CAPTIONS = ['Un objet perdu ?', 'Une communauté prête à aider.', 'Une récupération sécurisée.', 'Avec FoundIt, chaque objet mérite de retrouver son propriétaire.'];
-let heroCapIdx = 0;
-let heroCapTimer = null;
-function renderHeroCaption() {
-  try {
-    const captionEl = document.getElementById('video-caption');
-    if (captionEl) captionEl.textContent = HERO_CAPTIONS[heroCapIdx];
-    document.querySelectorAll('.caption-row .cap').forEach((c, i) => c.classList.toggle('is-active', i === heroCapIdx));
-  } catch (e) { console.warn('Rendu caption hero impossible', e); }
-}
-function initCaptionLoop() {
-  const caps = document.querySelectorAll('.caption-row .cap');
-  if (!caps || caps.length === 0) return;
-  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  renderHeroCaption();
-  if (reduce) return;
-  if (heroCapTimer !== null) return;
-  heroCapTimer = setInterval(() => {
-    try {
-      heroCapIdx = (heroCapIdx + 1) % HERO_CAPTIONS.length;
-      renderHeroCaption();
-    } catch (e) { console.warn('Rotation captions hero impossible', e); }
-  }, 2500);
-  window.addEventListener('pagehide', () => { if (heroCapTimer !== null) { clearInterval(heroCapTimer); heroCapTimer = null; } });
+
+/* ═══════════════════════════════════════════════════
+   1. UTILITAIRES
+   ═══════════════════════════════════════════════════ */
+
+// L'utilisateur préfère-t-il moins d'animations ?
+function prefersReducedMotion() {
+  return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 }
 
-// ── HERO : count-up des 3 stats (une seule fois) ──
-function formatHeroStat(value, suffix) {
-  const s = (suffix || '').trim();
-  return String(value) + ' ' + s;
-}
-function animateHeroStat(el, target, suffix) {
-  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) { el.textContent = formatHeroStat(target, suffix); return; }
-  const duration = 1350;
-  const start = performance.now();
-  function frame(now) {
-    try {
-      const p = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - p, 3);
-      const val = Math.round(target * eased);
-      el.textContent = formatHeroStat(val, suffix);
-      if (p < 1) requestAnimationFrame(frame);
-      else el.textContent = formatHeroStat(target, suffix);
-    } catch (e) { console.warn('Animation stat hero impossible', e); el.textContent = formatHeroStat(target, suffix); }
-  }
-  requestAnimationFrame(frame);
-}
-function initHeroStats() {
-  const stats = document.querySelectorAll('.hero-stats .stat strong[data-count-target]');
-  if (!stats || stats.length === 0) return;
-  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  stats.forEach((el) => {
-    try {
-      const target = parseInt(el.getAttribute('data-count-target'), 10);
-      const suffix = el.getAttribute('data-count-suffix') || '';
-      if (Number.isNaN(target)) return;
-      if (reduce) { el.textContent = formatHeroStat(target, suffix); return; }
-      el.textContent = formatHeroStat(0, suffix);
-    } catch (e) { console.warn('Initialisation stat hero impossible', e); }
-  });
-  if (reduce) return;
-  const container = document.querySelector('.hero-stats');
-  if (!container) { stats.forEach((el) => { const t = parseInt(el.getAttribute('data-count-target'), 10); if (!Number.isNaN(t)) animateHeroStat(el, t, el.getAttribute('data-count-suffix') || ''); }); return; }
-  let done = false;
-  function runOnce() {
-    if (done) return;
-    done = true;
-    stats.forEach((el) => {
-      const t = parseInt(el.getAttribute('data-count-target'), 10);
-      if (Number.isNaN(t)) return;
-      animateHeroStat(el, t, el.getAttribute('data-count-suffix') || '');
-    });
-  }
-  try {
-    if (!('IntersectionObserver' in window)) { runOnce(); return; }
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => { if (entry.isIntersecting) { runOnce(); try { io.disconnect(); } catch (e) { console.warn(e); } } });
-    }, { threshold: 0.4 });
-    io.observe(container);
-  } catch (e) { console.warn('Observer stats hero impossible', e); runOnce(); }
-}
-
+// (Ré)génère les icônes Lucide
 function initIcons() {
-  try { if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons(); }
-  catch (e) { console.warn('Icônes Lucide non initialisées', e); }
+  try {
+    if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+  } catch (e) { console.warn('Icônes Lucide non initialisées', e); }
 }
+
+// Affiche un message temporaire (toast) pendant 2,8 s
 function showToast(msg) {
   const toast = document.getElementById('toast');
   if (!toast) return;
@@ -109,40 +59,164 @@ function showToast(msg) {
   showToast._t = setTimeout(() => { toast.hidden = true; }, 2800);
 }
 
+
+/* ═══════════════════════════════════════════════════
+   2. HERO : CAPTIONS + COMPTEURS
+   ═══════════════════════════════════════════════════ */
+
+// ── 2.1 Captions qui tournent (indépendantes de la vidéo) ──
+const HERO_CAPTIONS = [
+  'Un objet perdu ?',
+  'Une communauté prête à aider.',
+  'Une récupération sécurisée.',
+  'Avec FoundIt, chaque objet mérite de retrouver son propriétaire.'
+];
+let heroCapIdx = 0;
+let heroCapTimer = null;
+
+function renderHeroCaption() {
+  try {
+    const captionEl = document.getElementById('video-caption');
+    if (captionEl) captionEl.textContent = HERO_CAPTIONS[heroCapIdx];
+    document.querySelectorAll('.caption-row .cap').forEach((c, i) => c.classList.toggle('is-active', i === heroCapIdx));
+  } catch (e) { console.warn('Rendu caption hero impossible', e); }
+}
+
+function initCaptionLoop() {
+  const caps = document.querySelectorAll('.caption-row .cap');
+  if (!caps || caps.length === 0) return;
+  renderHeroCaption();
+  if (prefersReducedMotion()) return;
+  if (heroCapTimer !== null) return;
+  heroCapTimer = setInterval(() => {
+    try {
+      heroCapIdx = (heroCapIdx + 1) % HERO_CAPTIONS.length;
+      renderHeroCaption();
+    } catch (e) { console.warn('Rotation captions hero impossible', e); }
+  }, 2500);
+  window.addEventListener('pagehide', () => {
+    if (heroCapTimer !== null) { clearInterval(heroCapTimer); heroCapTimer = null; }
+  });
+}
+
+// ── 2.2 Compteurs des 3 statistiques (animés une seule fois) ──
+function formatHeroStat(value, suffix) {
+  return String(value) + ' ' + (suffix || '').trim();
+}
+
+function animateHeroStat(el, target, suffix) {
+  if (prefersReducedMotion()) { el.textContent = formatHeroStat(target, suffix); return; }
+  const duration = 1350;
+  const start = performance.now();
+  function frame(now) {
+    try {
+      const p = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = formatHeroStat(Math.round(target * eased), suffix);
+      if (p < 1) requestAnimationFrame(frame);
+      else el.textContent = formatHeroStat(target, suffix);
+    } catch (e) {
+      console.warn('Animation stat hero impossible', e);
+      el.textContent = formatHeroStat(target, suffix);
+    }
+  }
+  requestAnimationFrame(frame);
+}
+
+function initHeroStats() {
+  const stats = document.querySelectorAll('.hero-stats .stat strong[data-count-target]');
+  if (!stats || stats.length === 0) return;
+  const reduce = prefersReducedMotion();
+
+  // Valeur de départ (0) ou valeur finale si animations réduites
+  stats.forEach((el) => {
+    try {
+      const target = parseInt(el.getAttribute('data-count-target'), 10);
+      const suffix = el.getAttribute('data-count-suffix') || '';
+      if (Number.isNaN(target)) return;
+      el.textContent = formatHeroStat(reduce ? target : 0, suffix);
+    } catch (e) { console.warn('Initialisation stat hero impossible', e); }
+  });
+  if (reduce) return;
+
+  const runAll = () => {
+    stats.forEach((el) => {
+      const t = parseInt(el.getAttribute('data-count-target'), 10);
+      if (!Number.isNaN(t)) animateHeroStat(el, t, el.getAttribute('data-count-suffix') || '');
+    });
+  };
+
+  const container = document.querySelector('.hero-stats');
+  if (!container) { runAll(); return; }
+
+  // Lancement une seule fois, quand le bloc devient visible
+  let done = false;
+  const runOnce = () => { if (done) return; done = true; runAll(); };
+  try {
+    if (!('IntersectionObserver' in window)) { runOnce(); return; }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) { runOnce(); try { io.disconnect(); } catch (e) { console.warn(e); } }
+      });
+    }, { threshold: 0.4 });
+    io.observe(container);
+  } catch (e) { console.warn('Observer stats hero impossible', e); runOnce(); }
+}
+
+
+/* ═══════════════════════════════════════════════════
+   3. PARCOURS : BASCULE « PERDU / TROUVÉ »
+   ═══════════════════════════════════════════════════ */
+
 function setPath(next, opts = {}) {
   if (next !== 'lost' && next !== 'found') return;
   state.path = next;
-  const toggle = document.getElementById('path-toggle');
-  const tabLost = document.getElementById('tab-lost');
-  const tabFound = document.getElementById('tab-found');
-  const panelLost = document.getElementById('steps-lost');
+
+  const toggle     = document.getElementById('path-toggle');
+  const tabLost    = document.getElementById('tab-lost');
+  const tabFound   = document.getElementById('tab-found');
+  const panelLost  = document.getElementById('steps-lost');
   const panelFound = document.getElementById('steps-found');
-  const hint = document.getElementById('toggle-hint');
+  const hint       = document.getElementById('toggle-hint');
   if (!toggle || !tabLost || !tabFound || !panelLost || !panelFound) return;
-  toggle.dataset.active = next;
+
   const isLost = next === 'lost';
+
+  // Onglets
+  toggle.dataset.active = next;
   tabLost.classList.toggle('is-active', isLost);
   tabFound.classList.toggle('is-active', !isLost);
   tabLost.setAttribute('aria-selected', String(isLost));
   tabFound.setAttribute('aria-selected', String(!isLost));
+
+  // Panneaux
   const showEl = isLost ? panelLost : panelFound;
   const hideEl = isLost ? panelFound : panelLost;
   hideEl.hidden = true;
   hideEl.classList.remove('is-visible');
   showEl.hidden = false;
-  void showEl.offsetWidth;
+  void showEl.offsetWidth; // force le reflow pour relancer l'animation
   showEl.classList.add('is-visible');
+
+  // Réapparition échelonnée des cartes
   showEl.querySelectorAll('.reveal').forEach((c, i) => {
     c.classList.remove('is-in');
     setTimeout(() => requestAnimationFrame(() => c.classList.add('is-in')), 60 * i + 40);
   });
+
+  // Texte d'aide sous les onglets
   if (hint) hint.innerHTML = isLost
     ? 'Affichage : <strong>Parcours Perdu</strong> — 5 étapes vers la récupération'
     : 'Affichage : <strong>Parcours Trouvé</strong> — 5 étapes vers une bonne action';
-  try { initIcons(); } catch (e) { console.warn(e); }
-  if (!opts.silent) showToast(isLost ? "Affichage : J'ai perdu un objet — 5 étapes" : "Affichage : J'ai trouvé un objet — 5 étapes");
+
+  initIcons();
+  if (!opts.silent) {
+    showToast(isLost ? "Affichage : J'ai perdu un objet — 5 étapes" : "Affichage : J'ai trouvé un objet — 5 étapes");
+  }
 }
+
 function initToggle() {
+  // Clic + flèches clavier sur les onglets
   document.querySelectorAll('#path-toggle [data-path]').forEach((btn) => {
     btn.addEventListener('click', () => setPath(btn.dataset.path));
     btn.addEventListener('keydown', (e) => {
@@ -155,74 +229,112 @@ function initToggle() {
       }
     });
   });
+  // Boutons du hero qui ouvrent directement un parcours
   document.querySelectorAll('[data-goto-path]').forEach((a) => {
     a.addEventListener('click', () => setPath(a.getAttribute('data-goto-path'), { silent: true }));
   });
 }
+
+
+/* ═══════════════════════════════════════════════════
+   4. ANIMATION D'APPARITION (.reveal)
+   ═══════════════════════════════════════════════════ */
+
 function initReveal() {
   const els = document.querySelectorAll('.reveal');
   if (!('IntersectionObserver' in window)) { els.forEach((el) => el.classList.add('is-in')); return; }
   const io = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('is-in'); io.unobserve(entry.target); } });
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) { entry.target.classList.add('is-in'); io.unobserve(entry.target); }
+    });
   }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
   els.forEach((el) => io.observe(el));
 }
 
-const captions = HERO_CAPTIONS;
+
+/* ═══════════════════════════════════════════════════
+   5. VIDÉO DE PRÉSENTATION
+   ═══════════════════════════════════════════════════ */
+
 function initVideo() {
-  const video = document.getElementById('foundit-video');
+  const video   = document.getElementById('foundit-video');
   const overlay = document.getElementById('video-overlay');
   const playBtn = document.getElementById('play-btn');
   if (!video || !overlay || !playBtn) return;
+
   let sourceMissing = false;
+  const MSG_SOON = 'Vidéo bientôt disponible — découvrez les étapes ci-dessous.';
+
+  // Si la vidéo est introuvable : on garde l'overlay visible
   function keepPosterFallback(reason) {
     sourceMissing = true;
     try { video.removeAttribute('src'); video.load(); } catch (e) { console.warn('Repli poster vidéo :', e); }
     overlay.classList.remove('is-hidden');
-    if (reason) console.warn('Source vidéo /video/foundit-presentation.mp4 introuvable', reason);
-    else console.warn('Source vidéo /video/foundit-presentation.mp4 introuvable');
+    console.warn('Source vidéo introuvable', reason || '');
   }
+
   const sourceEl = video.querySelector('source');
   if (sourceEl) sourceEl.addEventListener('error', () => keepPosterFallback(), { once: true });
-  video.addEventListener('error', () => { if (video.networkState === 3 || (video.readyState === 0 && !video.currentSrc)) keepPosterFallback(); }, true);
+  video.addEventListener('error', () => {
+    if (video.networkState === 3 || (video.readyState === 0 && !video.currentSrc)) keepPosterFallback();
+  }, true);
+
   async function togglePlay() {
-    if (sourceMissing) { overlay.classList.remove('is-hidden'); showToast('Vidéo bientôt disponible — découvrez les étapes ci-dessous.'); return; }
-    try { if (video.paused) await video.play(); else video.pause(); }
-    catch (e) { console.warn('Lecture vidéo impossible, fichier /video/foundit-presentation.mp4 peut être absent', e); keepPosterFallback(e); showToast('Vidéo bientôt disponible — découvrez les étapes ci-dessous.'); }
+    if (sourceMissing) { overlay.classList.remove('is-hidden'); showToast(MSG_SOON); return; }
+    try {
+      if (video.paused) await video.play(); else video.pause();
+    } catch (e) {
+      console.warn('Lecture vidéo impossible', e);
+      keepPosterFallback(e);
+      showToast(MSG_SOON);
+    }
   }
+
+  // Bouton lecture + clic sur l'overlay + clavier
   playBtn.addEventListener('click', (e) => { e.stopPropagation(); togglePlay(); });
   overlay.addEventListener('click', togglePlay);
-  video.addEventListener('play', () => { overlay.classList.add('is-hidden'); });
-  const showOverlay = () => { overlay.classList.remove('is-hidden'); };
-  video.addEventListener('pause', showOverlay);
-  video.addEventListener('ended', showOverlay);
-  playBtn.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); togglePlay(); } });
+  playBtn.addEventListener('keydown', (e) => {
+    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); togglePlay(); }
+  });
+
+  // Affiche / masque l'overlay selon l'état de lecture
+  video.addEventListener('play',  () => overlay.classList.add('is-hidden'));
+  video.addEventListener('pause', () => overlay.classList.remove('is-hidden'));
+  video.addEventListener('ended', () => overlay.classList.remove('is-hidden'));
 }
 
+
+/* ═══════════════════════════════════════════════════
+   6. PARTAGE
+   ═══════════════════════════════════════════════════ */
+
+// ── 6.1 Compteur de partages ──
 function animateCounter(from, to) {
   const el = document.getElementById('share-total');
   if (!el) return;
-  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) { el.textContent = to.toLocaleString('fr-FR') + ' partages'; return; }
+  if (prefersReducedMotion()) { el.textContent = to.toLocaleString('fr-FR') + ' partages'; return; }
   const start = performance.now();
   const dur = 600;
   function frame(now) {
     const p = Math.min(1, (now - start) / dur);
     const eased = 1 - Math.pow(1 - p, 3);
-    const val = Math.round(from + (to - from) * eased);
-    el.textContent = val.toLocaleString('fr-FR') + ' partages';
+    el.textContent = Math.round(from + (to - from) * eased).toLocaleString('fr-FR') + ' partages';
     if (p < 1) requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
 }
+
 function bumpShares() {
   const from = state.shares;
   state.shares += 1;
   animateCounter(from, state.shares);
 }
+
+// ── 6.2 QR codes ──
 function buildQrUrl(profileUrl) {
   return 'https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=8&color=2D3436&bgcolor=FFFFFF&data=' + encodeURIComponent(profileUrl);
 }
+
 function initQrCodes() {
   document.querySelectorAll('img.share-qr').forEach((img) => {
     try {
@@ -241,16 +353,58 @@ function initQrCodes() {
     } catch (e) { console.warn('Génération QR impossible', e); }
   });
 }
+
+// ── 6.3 Mascotte principale (apparition) ──
+function initShareHero() {
+  const hero = document.getElementById('share-hero');
+  if (!hero || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) { hero.classList.add('is-in'); io.disconnect(); }
+    });
+  }, { threshold: 0.4 });
+  io.observe(hero);
+}
+
+// ── 6.4 Petits chiens qui sortent des cartes ──
+function initPeekDogs() {
+  const dogs = document.querySelectorAll('.dog-peek');
+  if (!dogs.length) return;
+  if (!('IntersectionObserver' in window) || prefersReducedMotion()) {
+    dogs.forEach((d) => d.classList.add('is-in'));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const card = el.closest('.share-card');
+      let idx = 0;
+      if (card && card.parentElement) {
+        idx = Math.max(0, Array.from(card.parentElement.querySelectorAll('.share-card')).indexOf(card));
+      }
+      setTimeout(() => el.classList.add('is-in'), idx * 120); // apparition échelonnée
+      io.unobserve(el);
+      if (document.querySelectorAll('.dog-peek:not(.is-in)').length === 0) io.disconnect();
+    });
+  }, { threshold: 0.3, rootMargin: '0px 0px -20px 0px' });
+  dogs.forEach((d) => io.observe(d));
+}
+
+// ── 6.5 Boutons des cartes (partager / copier / visiter) ──
 function initShare() {
   initQrCodes();
   initShareHero();
   initPeekDogs();
+
   document.querySelectorAll('.share-card').forEach((card) => {
     const kind = card.getAttribute('data-share') || 'unknown';
     const cfg = SOCIAL_LINKS[kind];
     const shareBtn = card.querySelector('[data-action="share"]');
-    const copyBtn = card.querySelector('[data-action="copy"]');
+    const copyBtn  = card.querySelector('[data-action="copy"]');
     const visitBtn = card.querySelector('[data-action="visit"]');
+
+    // Partager (popup)
     if (shareBtn) {
       shareBtn.addEventListener('click', (e) => {
         e.preventDefault();
@@ -263,6 +417,8 @@ function initShare() {
         bumpShares();
       });
     }
+
+    // Copier le lien
     if (copyBtn) {
       copyBtn.addEventListener('click', (e) => {
         e.preventDefault();
@@ -271,8 +427,9 @@ function initShare() {
         const done = () => { showToast('Lien copié ! Partagez FoundIt autour de vous 🐾'); bumpShares(); };
         try {
           if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(link).then(done).catch(() => { done(); });
+            navigator.clipboard.writeText(link).then(done).catch(done);
           } else {
+            // Plan B pour les anciens navigateurs
             const ta = document.createElement('textarea');
             ta.value = link;
             document.body.appendChild(ta);
@@ -284,6 +441,8 @@ function initShare() {
         } catch (err) { console.warn('Copie impossible', err); done(); }
       });
     }
+
+    // Voir le projet (GitHub)
     if (visitBtn) {
       visitBtn.addEventListener('click', () => {
         showToast('Merci ! Découvrez notre projet open-source sur GitHub 🐶');
@@ -292,42 +451,326 @@ function initShare() {
     }
   });
 }
-function initShareHero() {
-  const hero = document.getElementById('share-hero');
-  if (!hero || !('IntersectionObserver' in window)) return;
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) { hero.classList.add('is-in'); io.disconnect(); }
-    });
-  }, { threshold: 0.4 });
-  io.observe(hero);
+
+
+/* ═══════════════════════════════════════════════════
+   7. TRADUCTION FR ⇄ AR
+   Se déclenche quand base.js change la langue (événement
+   « base:lang » ou attribut lang/dir de <html>).
+   ═══════════════════════════════════════════════════ */
+
+// ── 7.1 Dictionnaire : texte français EXACT (clé) → arabe (valeur) ──
+// Si vous modifiez un texte dans le HTML, modifiez aussi la clé ici.
+// ("Foundlt" avec un « l » minuscule est corrigé automatiquement en "FoundIt".)
+const AR = {
+  // ── Accessibilité / <head> ──
+  "FoundIt — Comment ça marche ? | Objets trouvés de l'université": "FoundIt — كيف يعمل؟ | المفقودات والمعثورات في الجامعة",
+  "Découvrez comment FoundIt centralise les objets perdus et trouvés via le Bureau officiel des objets trouvés. Perdu ou trouvé ? On vous guide étape par étape.": "اكتشف كيف تجمع FoundIt الأغراض المفقودة والمعثور عليها عبر المكتب الرسمي للمفقودات. ضائع أم موجود؟ نرشدك خطوة بخطوة.",
+  "Aller au contenu": "انتقل إلى المحتوى",
+  "Présentation vidéo FoundIt": "فيديو تعريفي بـ FoundIt",
+  "Lire la vidéo de présentation": "تشغيل الفيديو التعريفي",
+  "Choisissez votre parcours": "اختر مسارك",
+  "Statistiques de la plateforme": "إحصائيات المنصة",
+  "Mascotte chien FoundIt avec foulard vert": "كلب FoundIt التميمة بوشاح أخضر",
+
+  // ── Hero vidéo ──
+  "Chaque objet perdu mérite de": "كل غرض ضائع يستحق أن",
+  "retrouver son propriétaire.": "يعود إلى صاحبه.",
+  "Suivez l'histoire d'une étudiante de la FSSM : elle perd son cahier sur le campus et le déclare en 2 minutes sur FoundIt. Une camarade le trouve et le dépose au Bureau des objets trouvés après l'avoir publié sur FoundIt, le responsable vérifie son identité, et elle le récupère avec le sourire. Une ambiance solidaire et sécurisée.":
+    "تابع قصة طالبة من كلية العلوم (FSSM): فقدت دفترها في الحرم الجامعي وصرّحت به في دقيقتين على FoundIt. وجدته زميلة لها فنشرته على المنصة وسلّمته إلى مكتب المفقودات، ثم تحقق المسؤول من هويتها فاستعادته وهي مبتسمة. أجواء من التضامن والأمان.",
+  "J'ai perdu un objet": "ضاع لي غرض",
+  "J'ai trouvé un objet": "وجدت غرضا",
+
+  // ── Captions du hero (JS) ──
+  "Un objet perdu ?": "ضاع منك غرض؟",
+  "Une communauté prête à aider.": "مجتمع مستعد للمساعدة.",
+  "Une récupération sécurisée.": "استرجاع آمن.",
+  "Avec FoundIt, chaque objet mérite de retrouver son propriétaire.": "مع FoundIt، كل غرض يستحق أن يعود إلى صاحبه.",
+
+  // ── Hero texte ──
+  "Bureau officiel des objets trouvés": "المكتب الرسمي للمفقودات",
+  "Plébiscité par 24 000+ étudiants": "يثق به أكثر من 24 000 طالب",
+  "Perdu quelque chose ?": "ضاع لك شيء؟",
+  "On vous aide à le retrouver.": "نساعدك على إيجاده.",
+  "FoundIt n'est pas une marketplace entre particuliers. Chaque récupération physique est centralisée, vérifiée et remise par le Bureau officiel des objets trouvés de votre université — en toute sécurité, avec suivi et confidentialité.":
+    "FoundIt ليست سوقا بين الأفراد. كل عملية استرجاع مادية تتم مركزيا، ويتم التحقق منها وتسليمها من طرف المكتب الرسمي للمفقودات في جامعتك — بأمان وتتبع وسرية.",
+  "taux de récupération": "نسبة الاسترجاع",
+  "correspondance moyenne": "متوسط مدة التطابق",
+  "remises vérifiées": "عمليات تسليم موثّقة",
+  "Pourquoi centraliser ? Jamais de rendez-vous entre inconnus.": "لماذا التمركز؟ لا مواعيد أبدا بين غرباء.",
+  "Les personnes qui trouvent déposent au Bureau. Les propriétaires récupèrent au Bureau avec pièce d'identité + preuve. Votre adresse et votre téléphone restent privés.":
+    "من يعثر على غرض يودعه في المكتب، والمالك يسترجعه من المكتب بوثيقة هوية + إثبات. عنوانك ورقم هاتفك يبقيان سريين.",
+  "Centre étudiant, Bur. 104": "مركز الطالب، المكتب 104",
+  "Lun–Ven · 9h–17h": "الاثنين–الجمعة · 9:00–17:00",
+
+  // ── Choix du parcours ──
+  "Fonctionnement": "طريقة العمل",
+  "Choisissez votre situation": "اختر وضعيتك",
+  "Deux parcours simples, une seule destination sûre — le Bureau des objets trouvés. Sélectionnez votre parcours pour voir étape par étape ce qui se passe.":
+    "مساران بسيطان ووجهة واحدة آمنة — مكتب المفقودات. اختر مسارك لترى ما يحدث خطوة بخطوة.",
+  "Déclarer et récupérer": "صرّح واسترجع",
+  "Déposer et aider": "أودِع وساعد",
+  "Affichage :": "العرض:",
+  "Parcours Perdu": "مسار المفقود",
+  "Parcours Trouvé": "مسار الموجود",
+  "— 5 étapes vers la récupération": "— 5 مراحل نحو الاسترجاع",
+  "— 5 étapes vers une bonne action": "— 5 مراحل نحو عمل خير",
+
+  // ── Parcours PERDU ──
+  "Étape 1 · 10 secondes": "المرحلة 1 · 10 ثوان",
+  "Déclarez votre perte en 10 secondes": "صرّح بفقدانك في 10 ثوان",
+  "Indiquez quoi, où et quand. Ajoutez photos, couleur, marque et dernier lieu aperçu. Plus c'est détaillé, plus l'identification par les autres étudiants va vite.":
+    "حدد ما فُقد وأين ومتى. أضف صورا واللون والعلامة التجارية وآخر مكان شوهد فيه. كلما كانت التفاصيل أكثر كان التعرف عليه من طرف الطلبة أسرع.",
+  "Formulaire guidé par catégories": "نموذج موجّه حسب الفئات",
+  "Photos de référence": "صور مرجعية",
+  "Perdu : AirPods Pro": "مفقود: AirPods Pro",
+  "Bibliothèque · 2e étage · Mar. 15h": "الخزانة · الطابق الثاني · الثلاثاء 15:00",
+  "Recherche en cours…": "البحث جارٍ…",
+
+  "Étape 2 · Recherche": "المرحلة 2 · البحث",
+  "Consultez les annonces publiées": "اطّلع على الإعلانات المنشورة",
+  "Parcourez la page « Objets trouvés » pour vérifier si un étudiant ou un membre du campus a déjà retrouvé et signalé votre objet.":
+    "تصفح صفحة «المعثورات» للتأكد مما إذا كان طالب أو أحد أفراد الحرم الجامعي قد عثر على غرضك وأبلغ عنه.",
+  "Filtrez par catégorie, date ou lieu sur le campus": "رشّح حسب الفئة أو التاريخ أو المكان في الحرم",
+  "Objet retrouvé ?": "هل عُثر على الغرض؟",
+  "Consultez les détails et le Bureau pour le récupérer.": "اطّلع على التفاصيل وتوجه إلى المكتب لاسترجاعه.",
+  "Voir les annonces": "عرض الإعلانات",
+
+  "Étape 3 · Clôture": "المرحلة 3 · الإغلاق",
+  "Marquez votre objet comme retrouvé": "علّم غرضك على أنه استُرجع",
+  "Une fois votre objet récupéré, accédez à la section « Mes annonces » dans votre profil et cliquez sur « Objet retrouvé » pour mettre à jour votre publication.":
+    "بعد استرجاع غرضك، افتح قسم «إعلاناتي» في ملفك الشخصي وانقر على «تم العثور على الغرض» لتحديث منشورك.",
+  "Mise à jour instantanée": "تحديث فوري",
+  "Annonce clôturée": "إغلاق الإعلان",
+  "Statut mis à jour": "تم تحديث الحالة",
+  "Votre annonce passe en mode « Retrouvé » automatiquement": "يتحول إعلانك تلقائيا إلى حالة «تم العثور عليه»",
+  "Objet retrouvé": "تم العثور على الغرض",
+
+  "Étape 4 · Retrait": "المرحلة 4 · الاستلام",
+  "Récupérez au Bureau": "استرجع من المكتب",
+  "Rendez-vous au bureau indiqué dans l'annonce avec votre carte étudiante pour vérifier votre scolarité. Répondez aux questions de vérification, renseignez votre nom, prénom,CNE et signature comme preuve de retrait, puis récupérez votre objet.":
+    "توجه إلى المكتب المحدد في الإعلان ببطاقة الطالب للتحقق من تسجيلك. أجب عن أسئلة التحقق، وأدخل اسمك العائلي والشخصي ورقم CNE وتوقيعك كإثبات للاستلام، ثم استلم غرضك.",
+  "Vérification & preuve": "التحقق والإثبات",
+  "Carte étudiante, questions, nom, prénom,CNE et signature enregistrés.": "تُسجَّل بطاقة الطالب والأجوبة والاسم و CNE والتوقيع.",
+  "Lun–Ven 9h–17h": "الاثنين–الجمعة 9:00–17:00",
+
+  "Étape 5 · Terminé": "المرحلة 5 · انتهى",
+  "remerciement": "الشكر",
+  "Votre objet vous est remis en main propre et vous remerciez l'équipe de sécurité. C'est tout, l'opération est terminée !":
+    "يُسلَّم لك غرضك يدا بيد وتشكر فريق الأمن. هذا كل شيء، انتهت العملية!",
+  "Retrouvé !": "تم الاسترجاع!",
+  "Objet remis et sécurité remerciée": "تم تسليم الغرض وشكر فريق الأمن",
+
+  // ── Parcours TROUVÉ ──
+  "Étape 1 · 1 minute": "المرحلة 1 · دقيقة واحدة",
+  "Signalez ce que vous avez trouvé": "بلّغ عما وجدت",
+  "Prenez une photo sur place, épinglez le lieu, l'heure et la catégorie — sans publier vos informations personnelles.":
+    "التقط صورة في عين المكان، وحدد المكان والوقت والفئة — دون نشر معلوماتك الشخصية.",
+  "Photo + lieu": "صورة + مكان",
+  "Description": "وصف",
+  "Trouvé : Clés + USB": "موجود: مفاتيح + USB",
+  "Amphi 1 · buvette · bibliothèque": "المدرج 1 · المقصف · الخزانة",
+  "Annonce enregistrée": "تم حفظ الإعلان",
+
+  "Étape 2 · dépôt sécurisé": "المرحلة 2 · إيداع آمن",
+  "Déposez au Bureau": "أودِع في المكتب",
+  "Apportez simplement l'objet trouvé au point de dépôt le plus proche de vous afin qu'il reste conservé en toute sécurité.":
+    "ما عليك سوى إحضار الغرض إلى أقرب نقطة إيداع ليبقى محفوظا بأمان.",
+  "Dépôt terminé — suivi et sécurisé": "تم الإيداع — متابَع ومؤمَّن",
+  "Reçu de dépôt": "وصل الإيداع",
+  "En sécurité": "في أمان",
+  "Fait en 2 min": "تم في دقيقتين",
+
+  "Étape 3 · Suivi actif": "المرحلة 3 · متابعة نشطة",
+  "Votre annonce reste active en toute sécurité": "يبقى إعلانك نشطا بأمان",
+  "L'annonce reste en ligne tant que l'objet perdu n'a pas été retrouvé en toute sécurité, et n'est supprimée qu'au bout d'un an.":
+    "يبقى الإعلان منشورا ما دام الغرض لم يُسترجع بأمان، ولا يُحذف إلا بعد سنة.",
+  "Publication maintenue": "المنشور مستمر",
+  "Aucune action requise": "لا إجراء مطلوب",
+
+  "Étape 4 · Vérifié": "المرحلة 4 · التحقق",
+  "Le propriétaire vérifie et récupère": "المالك يتحقق ويسترجع",
+  "Le demandeur prouve la propriété à l'équipe et récupère avec sa pièce d'identité. On ne vous demandera jamais de rencontrer quelqu'un ni de partager vos coordonnées.":
+    "يثبت صاحب الطلب ملكيته للفريق ويسترجع الغرض بوثيقة هويته. لن يُطلب منك أبدا لقاء أحد أو مشاركة بياناتك.",
+  "Confidentialité protégée": "السرية محمية",
+  "Votre nom reste masqué sauf accord": "يبقى اسمك مخفيا إلا بموافقتك",
+
+  "Étape 5 · Bravo": "المرحلة 5 · أحسنت",
+  "Gagnez des points Bon Citoyen": "اكسب نقاط المواطن الصالح",
+  "Recevez un badge de remerciement sur votre profil et participez aux tirages mensuels. La gentillesse, reconnue.":
+    "احصل على شارة شكر في ملفك الشخصي وشارك في السحوبات الشهرية. اللطف يُكافَأ.",
+  "+50 points gagnés": "+50 نقطة مكتسبة",
+  "Badge Bon Citoyen débloqué": "تم فتح شارة المواطن الصالح",
+
+  // ── Sécurité ──
+  "Sécurité et confidentialité": "الأمان والسرية",
+  "Pensé pour la confiance, pas pour les transactions": "مصمَّمة للثقة لا للمعاملات",
+  "Contrairement aux marketplaces, FoundIt n'encourage jamais les rencontres entre inconnus. Le Bureau est le seul point de remise, supervisé.":
+    "بخلاف الأسواق الإلكترونية، لا تشجع FoundIt أبدا اللقاءات بين الغرباء. المكتب هو نقطة التسليم الوحيدة وهو تحت الإشراف.",
+  "Remises vérifiées par le Bureau": "تسليم موثّق من المكتب",
+  "Chaque objet est enregistré, scellé et remis uniquement avec carte étudiante. Traçabilité complète, de bout en bout.":
+    "يُسجَّل كل غرض ويُختم ولا يُسلَّم إلا ببطاقة الطالب. تتبع كامل من البداية إلى النهاية.",
+  "Confidentiel par conception": "سري بحكم التصميم",
+  "Numéros et adresses jamais affichés. Contacte le team finders si besoin. Signalement anonyme possible.":
+    "لا تُعرض الأرقام والعناوين أبدا. تواصل مع فريق Finders عند الحاجة. التبليغ المجهول ممكن.",
+  "Preuve de propriété": "إثبات الملكية",
+  "Les demandeurs répondent à des questions réservées au propriétaire. L'équipe refuse les réclamations vagues.":
+    "يجيب أصحاب الطلبات عن أسئلة لا يعرف جوابها إلا المالك. ويرفض الفريق الطلبات الغامضة.",
+  "Vos données restent sur FoundIt": "بياناتك تبقى على FoundIt",
+  "Vos annonces restent visibles pendant 365 jours : vous avez toute une année pour retrouver votre objet, ou la supprimer dès que vous le récupérez.":
+    "تبقى إعلاناتك ظاهرة 365 يوما: لديك سنة كاملة لاسترجاع غرضك، أو يمكنك حذفها بمجرد استرجاعه.",
+  "Objets de valeur ? Soin renforcé.": "أغراض ثمينة؟ عناية مضاعفة.",
+  "Ordinateurs, pièces d'identité et portefeuilles vont directement au coffre.":
+    "الحواسيب ووثائق الهوية والمحافظ تذهب مباشرة إلى الخزنة.",
+  "Tout est sous contrôle": "كل شيء تحت السيطرة",
+
+  // ── Partage ──
+  "Faites passer le mot": "انشر الخبر",
+  "Aidez FoundIt à grandir": "ساعد FoundIt على النمو",
+  "Vous admirez l'idée et souhaitez aider à faire connaître FoundIt ? Parlez-en autour de vous. Likez et partagez notre page sur Facebook, Instagram, YouTube, LinkedIn et GitHub.":
+    "أعجبتك الفكرة وتريد المساعدة في التعريف بـ FoundIt؟ حدّث من حولك عنها. أعجب بصفحاتنا وشاركها على Facebook وInstagram وYouTube وLinkedIn وGitHub.",
+  "Ouaf ! Un partage = un objet retrouvé 🐾": "هاو هاو! مشاركة واحدة = غرض يعود لصاحبه 🐾",
+  "Scannez un QR ou partagez — merci pour votre aide !": "امسح رمز QR أو شارك — شكرا على مساعدتك!",
+  "Plus la communauté partage, plus les objets retrouvent vite leurs propriétaires. Un simple partage peut réunir un étudiant avec son ordinateur, ses clés ou ses souvenirs. Merci pour votre soutien !":
+    "كلما شاركت المجموعة أكثر، عادت الأغراض إلى أصحابها أسرع. مشاركة بسيطة قد تعيد للطالب حاسوبه أو مفاتيحه أو ذكرياته. شكرا على دعمكم!",
+  "Open-source · Soutenez-nous": "مفتوح المصدر · ادعمنا",
+  "Partager": "شارك",
+  "Copier le lien": "نسخ الرابط",
+  "Voir le projet": "عرض المشروع",
+  "QR code vers la page Facebook FoundIt": "رمز QR لصفحة FoundIt على Facebook",
+  "QR code vers la page Instagram FoundIt": "رمز QR لصفحة FoundIt على Instagram",
+  "QR code vers la chaîne YouTube FoundIt": "رمز QR لقناة FoundIt على YouTube",
+  "QR code vers la page LinkedIn FoundIt": "رمز QR لصفحة FoundIt على LinkedIn",
+  "QR code vers le projet GitHub FoundIt": "رمز QR لمشروع FoundIt على GitHub",
+  "Déjà": "بالفعل",
+  "par la communauté étudiante": "من طرف مجتمع الطلبة",
+
+  // ── Appel à l'action ──
+  "Moins de 2 minutes": "أقل من دقيقتين",
+  "Prêt à retrouver": "مستعد لاسترجاع",
+  "vos affaires ?": "أغراضك؟",
+  "Après avoir compris le fonctionnement, passez à l'action : rejoignez 24 000+ étudiants qui ont récupéré portefeuilles, clés, ordinateurs et cette fameuse gourde adorée.":
+    "بعدما فهمت طريقة العمل، حان وقت التنفيذ: انضم إلى أكثر من 24 000 طالب استرجعوا محافظهم ومفاتيحهم وحواسيبهم وحتى قنينة الماء المحبوبة.",
+  "Déclarer un objet": "التصريح بغرض",
+  "Aller à l'accueil": "الذهاب إلى الرئيسية",
+  "Relire les étapes": "إعادة قراءة المراحل",
+  "Connexion universitaire · Zéro spam · Gratuit pour toujours": "دخول بحساب الجامعة · بدون إزعاج · مجاني دائما",
+
+  // ── Messages (toasts) générés par le JS ──
+  "Vidéo bientôt disponible — découvrez les étapes ci-dessous.": "الفيديو سيتوفر قريبا — اكتشف المراحل أدناه.",
+  "Affichage : J'ai perdu un objet — 5 étapes": "العرض: ضاع لي غرض — 5 مراحل",
+  "Affichage : J'ai trouvé un objet — 5 étapes": "العرض: وجدت غرضا — 5 مراحل",
+  "Merci ! Vous aidez FoundIt à grandir 🐾": "شكرا! أنت تساعد FoundIt على النمو 🐾",
+  "Lien copié ! Partagez FoundIt autour de vous 🐾": "تم نسخ الرابط! شارك FoundIt مع من حولك 🐾",
+  "Merci ! Découvrez notre projet open-source sur GitHub 🐶": "شكرا! اكتشف مشروعنا مفتوح المصدر على GitHub 🐶"
+};
+
+// ── 7.2 Règles pour les textes à nombres variables ──
+const AR_RX = [
+  [/^([\d\s.,]+) partages?$/, '$1 مشاركة'],   // « 2 349 partages »
+  [/^([\d.,]+) k abonnés$/,   '$1 ألف متابع'], // « 12,4 k abonnés »
+  [/^(\d+) h$/,               '$1 ساعة']       // « 48 h »
+];
+
+// ── 7.3 Outils de recherche dans le dictionnaire ──
+const TITLE_FR   = document.title;
+const META_DESC  = document.querySelector('meta[name="description"]');
+const META_FR    = META_DESC ? META_DESC.getAttribute('content') : '';
+const ATTRS      = ['aria-label', 'alt', 'title'];
+
+// Langue active : arabe si <html lang="ar"> ou dir="rtl"
+const isAr = () => {
+  const h = document.documentElement;
+  return (h.lang || '').toLowerCase().startsWith('ar') || h.dir === 'rtl';
+};
+
+// Normalise un texte (espaces multiples / insécables + faute « Foundlt »)
+const norm = (s) => s.replace(/\s+/g, ' ').trim().replace(/Foundlt/g, 'FoundIt');
+
+// Cherche la traduction d'un texte déjà normalisé (ou null)
+function arOf(k) {
+  if (!k) return null;
+  if (AR[k]) return AR[k];
+  for (const [re, to] of AR_RX) if (re.test(k)) return k.replace(re, to);
+  return null;
 }
-function initPeekDogs() {
-  const dogs = document.querySelectorAll('.dog-peek');
-  if (!dogs.length) return;
-  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!('IntersectionObserver' in window) || reduce) {
-    dogs.forEach((d) => d.classList.add('is-in'));
-    return;
+
+// ── 7.4 Moteur : textes ──
+const origText = new WeakMap(); // nœud texte → texte français d'origine
+
+function translateTextNode(n) {
+  let raw = origText.get(n);
+  if (raw === undefined) {
+    if (!arOf(norm(n.nodeValue))) return;   // rien à traduire
+    raw = n.nodeValue;
+    origText.set(n, raw);                    // on mémorise le français
   }
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      const el = entry.target;
-      const card = el.closest('.share-card');
-      let idx = 0;
-      if (card && card.parentElement) {
-        const cards = Array.from(card.parentElement.querySelectorAll('.share-card'));
-        idx = Math.max(0, cards.indexOf(card));
-      }
-      setTimeout(() => { el.classList.add('is-in'); }, idx * 120);
-      io.unobserve(el);
-      const remaining = document.querySelectorAll('.dog-peek:not(.is-in)');
-      if (remaining.length === 0) io.disconnect();
-    });
-  }, { threshold: 0.3, rootMargin: '0px 0px -20px 0px' });
-  dogs.forEach((d) => io.observe(d));
+  const m = raw.match(/^(\s*)([\s\S]*?)(\s*)$/); // garde les espaces autour
+  const next = isAr() ? m[1] + arOf(norm(raw)) + m[3] : raw;
+  if (n.nodeValue !== next) n.nodeValue = next;
 }
+
+// ── 7.5 Moteur : attributs (aria-label, alt, title) ──
+const origAttrs = new WeakMap(); // élément → { attribut: texte français }
+
+function translateAttrs(el) {
+  ATTRS.forEach((a) => {
+    if (!el.hasAttribute(a)) return;
+    const store = origAttrs.get(el) || {};
+    let fr = store[a];
+    if (fr === undefined) {
+      const cur = el.getAttribute(a);
+      if (!arOf(norm(cur))) return;
+      fr = cur;
+      store[a] = fr;
+      origAttrs.set(el, store);
+    }
+    el.setAttribute(a, isAr() ? arOf(norm(fr)) : fr);
+  });
+}
+
+// ── 7.6 Parcours d'une zone du DOM ──
+function walk(root) {
+  if (!root) return;
+  if (root.nodeType === 3) { translateTextNode(root); return; }
+  if (root.nodeType !== 1) return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  for (let n; (n = w.nextNode());) translateTextNode(n);
+  translateAttrs(root);
+  root.querySelectorAll('[aria-label],[alt],[title]').forEach(translateAttrs);
+}
+
+// ── 7.7 Applique la langue courante à toute la page ──
+function applyLang() {
+  ['.skip-link', '#main', '#toast'].forEach((sel) => walk(document.querySelector(sel)));
+  document.title = isAr() ? (arOf(norm(TITLE_FR)) || TITLE_FR) : TITLE_FR;
+  if (META_DESC) META_DESC.setAttribute('content', isAr() ? (arOf(norm(META_FR)) || META_FR) : META_FR);
+}
+
+// ── 7.8 Branchements (changement de langue + contenu dynamique) ──
+function initTranslation() {
+  applyLang();
+
+  // a) bouton FR/AR de base.js
+  document.addEventListener('base:lang', applyLang);
+
+  // b) sécurité : si lang / dir de <html> changent
+  new MutationObserver(applyLang).observe(document.documentElement, {
+    attributes: true, attributeFilter: ['lang', 'dir']
+  });
+
+  // c) textes ajoutés par le JS (hint, captions, compteurs, toasts...)
+  const obs = new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach(walk)));
+  ['main', 'toast'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) obs.observe(el, { childList: true, subtree: true });
+  });
+}
+
+
+/* ═══════════════════════════════════════════════════
+   8. INITIALISATION
+   ═══════════════════════════════════════════════════ */
 
 document.addEventListener('DOMContentLoaded', () => {
   initIcons();
@@ -338,210 +781,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initHeroStats();
   initShare();
   setPath('lost', { silent: true });
+  initTranslation();                 // en dernier : traduit tout ce qui vient d'être créé
   setTimeout(initIcons, 600);
 });
-
-/* ═══════════════════════════════════════════════════
-   TRADUCTION FR → AR  (liée au bouton FR/AR de base.js)
-   Thème clair/sombre : géré par base.js (html.dark) + comment.css
-   ═══════════════════════════════════════════════════ */
-const AR = {
-"Aller au contenu":"انتقل إلى المحتوى",
-"Comment ça marche ?":"كيف يعمل؟",
-"Chaque objet perdu mérite de":"كل غرض مفقود يستحق أن",
-"retrouver son propriétaire.":"يجد صاحبه.",
-"Suivez l'histoire d'une étudiante de la FSSM : elle perd son portefeuille sur le campus, le déclare en 2 minutes sur FoundIt, une camarade le dépose au Bureau des objets trouvés, le responsable vérifie son identité, et elle le récupère avec le sourire. Une ambiance universitaire marocaine, solidaire et sécurisée.":"تابع حكاية طالبة من كلية العلوم السملالية: تفقد محفظتها داخل الحرم الجامعي، وتصرّح بها في دقيقتين على FoundIt، فتودعها زميلة لها في مكتب الأشياء الموجودة، ويتحقق المسؤول من هويتها، وتسترجعها مبتسمة. أجواء جامعية مغربية، متضامنة وآمنة.",
-"J'ai perdu un objet":"ضاع لي شيء",
-"J'ai trouvé un objet":"وجدت شيئًا",
-"Sous-titres FR":"ترجمة بالفرنسية",
-"Un objet perdu ?":"ضاع منك شيء؟",
-"Une communauté prête à aider.":"مجتمع مستعد للمساعدة.",
-"Une récupération sécurisée.":"استرجاع آمن.",
-"Avec FoundIt, chaque objet mérite de retrouver son propriétaire.":"مع FoundIt، كل غرض يستحق أن يجد صاحبه.",
-"Bureau officiel des objets trouvés":"المكتب الرسمي للأشياء الموجودة",
-"Plébiscité par 24 000+ étudiants":"يحظى بثقة أكثر من 24 000 طالب",
-"Perdu quelque chose ?":"ضاع منك شيء؟",
-"On vous aide à le retrouver.":"نساعدك على إيجاده.",
-"FoundIt n'est pas une marketplace entre particuliers. Chaque récupération physique est centralisée, vérifiée et remise par le Bureau officiel des objets trouvés de votre université — en toute sécurité, avec suivi et confidentialité.":"FoundIt ليس سوقًا بين الأفراد. كل عملية استرجاع فعلية تتم مركزيًا، ويتم التحقق منها وتسليمها من طرف المكتب الرسمي للأشياء الموجودة في جامعتك — في أمان تام، مع تتبّع وسرّية.",
-"taux de récupération":"نسبة الاسترجاع",
-"correspondance moyenne":"متوسط وقت المطابقة",
-"remises vérifiées":"تسليمات موثّقة",
-"Pourquoi centraliser ? Jamais de rendez-vous entre inconnus.":"لماذا المركزية؟ لا مواعيد أبدًا بين غرباء.",
-"Les personnes qui trouvent déposent au Bureau. Les propriétaires récupèrent au Bureau avec pièce d'identité + preuve. Votre adresse et votre téléphone restent privés.":"من يعثر على شيء يودعه في المكتب. وأصحابه يسترجعونه من المكتب بإدلاء وثيقة الهوية + إثبات الملكية. عنوانك ورقم هاتفك يبقيان خاصَّين.",
-"Centre étudiant, Bur. 104":"مركز الطلبة، المكتب 104",
-"Lun–Ven · 9h–17h":"الاثنين–الجمعة · 9:00–17:00",
-"Fonctionnement":"طريقة العمل",
-"Choisissez votre situation":"اختر وضعيتك",
-"Deux parcours simples, une seule destination sûre — le Bureau des objets trouvés. Sélectionnez votre parcours pour voir étape par étape ce qui se passe.":"مساران بسيطان، ووجهة آمنة واحدة — مكتب الأشياء الموجودة. اختر مسارك لترى خطوة بخطوة ما يحدث.",
-"Déclarer et récupérer":"صرّح واسترجع",
-"Déposer et aider":"أودع وساعد",
-"Affichage :":"العرض :",
-"Parcours Perdu":"مسار المفقود",
-"— 5 étapes vers la récupération":"— 5 خطوات نحو الاسترجاع",
-"Parcours Trouvé":"مسار الموجود",
-"— 5 étapes vers une bonne action":"— 5 خطوات نحو عمل خير",
-"Étape 1 · 2 minutes":"الخطوة 1 · دقيقتان",
-"Déclarez votre perte en quelques secondes":"صرّح بضياع شيئك في ثوانٍ",
-"Indiquez quoi, où et quand. Ajoutez photos, couleur, marque et dernier lieu aperçu. Plus c'est détaillé, plus notre recherche intelligente va vite.":"حدّد ماذا وأين ومتى. أضف الصور واللون والعلامة وآخر مكان رأيته فيه. كلما كان الوصف أدق، كان بحثنا الذكي أسرع.",
-"Formulaire guidé par catégories":"استمارة موجّهة حسب الفئات",
-"Photos de référence":"صور مرجعية",
-"Perdu : AirPods Pro":"مفقود: AirPods Pro",
-"Bibliothèque · 2e étage · Mar. 15h":"المكتبة · الطابق الثاني · الثلاثاء 15:00",
-"Recherche en cours…":"البحث جارٍ…",
-"Étape 2 · Automatique":"الخطوة 2 · تلقائي",
-"Recevez des correspondances intelligentes":"توصَّل بمطابقات ذكية",
-"Nous comparons chaque nouvel objet déposé au Bureau avec votre description. Vous recevez un e-mail et une alerte dès qu'un objet ressemble au vôtre.":"نقارن كل غرض جديد يُودَع في المكتب بوصفك. وتتوصل ببريد إلكتروني وتنبيه بمجرد أن يشبه غرض ما غرضك.",
-"94 % — Portefeuille noir, bibliothèque":"94 % — محفظة سوداء، المكتبة",
-"Correspondance potentielle !":"مطابقة محتملة!",
-"Vérifiez les photos en privé, sans coordonnées exposées":"تحقق من الصور بشكل خاص، دون عرض معطياتك الشخصية",
-"Voir la correspondance":"عرض المطابقة",
-"Étape 3 · Vérification":"الخطوة 3 · التحقق",
-"Prouvez que c'est à vous, en privé":"أثبت أنه ملكك، بشكل خاص",
-"Confirmez des détails que seul le propriétaire connaît — gravure, fond d'écran, contenu. Le Bureau vérifie. Aucune réclamation publique, aucun rendez-vous gênant.":"أكّد تفاصيل لا يعرفها سوى المالك — نقش، خلفية الشاشة، المحتوى. يتحقق المكتب. لا مطالبة علنية ولا موعد محرج.",
-"2 questions secrètes":"سؤالان سريان",
-"Double contrôle du Bureau":"مراقبة مزدوجة من المكتب",
-"Propriété vérifiée":"تم التحقق من الملكية",
-"Ticket n° F-2841 émis":"صدرت التذكرة رقم F-2841",
-"QR prêt":"رمز QR جاهز",
-"Étape 4 · Retrait":"الخطوة 4 · الاستلام",
-"Récupérez au Bureau":"استرجع من المكتب",
-"Présentez votre carte étudiante + QR au Centre étudiant Bur. 104. Montrez, signez, et vous êtes réunis. Moins de 3 minutes.":"قدّم بطاقتك الطلابية + رمز QR في مركز الطلبة، المكتب 104. أظهر، ووقّع، ويلتئم شملكما. أقل من 3 دقائق.",
-"QR de retrait":"رمز QR للاستلام",
-"Valide 7 jours · Bur. 104":"صالح 7 أيام · المكتب 104",
-"Lun–Ven 9h–17h":"الاثنين–الجمعة 9:00–17:00",
-"Étape 5 · Terminé":"الخطوة 5 · انتهى",
-"Clôturez et remerciez":"أغلق الملف واشكر",
-"Confirmez la récupération, donnez votre avis et remerciez anonymement la personne. Les objets non réclamés sont conservés 60 jours en sécurité.":"أكّد الاسترجاع، وأعطِ رأيك واشكر الشخص بشكل مجهول. الأغراض غير المطالَب بها تُحفظ 60 يومًا في أمان.",
-"Retrouvé !":"تم العثور عليه!",
-"Merci envoyé anonymement":"أُرسل الشكر بشكل مجهول",
-"Étape 1 · 1 minute":"الخطوة 1 · دقيقة واحدة",
-"Signalez ce que vous avez trouvé":"بلّغ عمّا وجدته",
-"Prenez une photo sur place, épinglez le lieu, l'heure et la catégorie — sans publier votre numéro de téléphone.":"التقط صورة في عين المكان، وحدّد المكان والوقت والفئة — دون نشر رقم هاتفك.",
-"Photo + lieu":"صورة + مكان",
-"Anonyme par défaut":"مجهول افتراضيًا",
-"Trouvé : Clés + USB":"موجود: مفاتيح + USB",
-"Bât. Sciences · Banc extérieur":"بناية العلوم · مقعد خارجي",
-"Brouillon enregistré":"تم حفظ المسودة",
-"Étape 2 · Le jour même":"الخطوة 2 · في اليوم نفسه",
-"Déposez au Bureau":"أودع في المكتب",
-"Apportez l'objet au Centre étudiant Bur. 104. L'équipe l'enregistre, le met sous scellé et le relie à votre signalement. Reçu de dépôt immédiat.":"أحضر الغرض إلى مركز الطلبة، المكتب 104. يسجّله الفريق ويختمه ويربطه ببلاغك. تتوصل بوصل الإيداع فورًا.",
-"Dépôt terminé — suivi et sécurisé":"تم الإيداع — متتبَّع وآمن",
-"Reçu de dépôt":"وصل الإيداع",
-"Étiquette n° IN-9032 · Sachet scellé":"الملصق رقم IN-9032 · كيس مختوم",
-"Fait en 2 min":"تم في دقيقتين",
-"Étape 3 · Automatique":"الخطوة 3 · تلقائي",
-"On s'occupe de la correspondance":"نتكفل بالمطابقة",
-"Le système et l'équipe comparent l'objet à toutes les déclarations de perte. S'il y a un match, le propriétaire est prévenu — vous n'avez rien d'autre à faire.":"يقارن النظام والفريق الغرض بجميع تصريحات الضياع. وإن وُجدت مطابقة، يُبلَّغ المالك — ولا شيء آخر عليك فعله.",
-"Comparaison auto…":"مقارنة تلقائية…",
-"3 déclarations analysées":"تم تحليل 3 تصريحات",
-"Aucune action requise":"لا إجراء مطلوب",
-"Étape 4 · Vérifié":"الخطوة 4 · تم التحقق",
-"Le propriétaire vérifie et récupère":"المالك يتحقق ويسترجع",
-"Le demandeur prouve la propriété à l'équipe et récupère avec sa pièce d'identité. On ne vous demandera jamais de rencontrer quelqu'un ni de partager vos coordonnées.":"يثبت صاحب الطلب ملكيته للفريق ويسترجع الغرض بوثيقة هويته. لن يُطلب منك أبدًا لقاء أي شخص أو مشاركة معطياتك.",
-"Confidentialité protégée":"السرّية محمية",
-"Votre nom reste masqué sauf accord":"يبقى اسمك مخفيًا إلا بموافقتك",
-"Étape 5 · Bravo":"الخطوة 5 · أحسنت",
-"Gagnez des points Bon Citoyen":"اربح نقاط المواطن الصالح",
-"Recevez un badge de remerciement sur votre profil et participez aux tirages mensuels. La gentillesse, reconnue.":"احصل على شارة شكر في ملفك الشخصي وشارك في السحوبات الشهرية. اللطف يُكافأ.",
-"+50 points gagnés":"+50 نقطة مكتسبة",
-"Badge Bon Citoyen débloqué":"تم فتح شارة المواطن الصالح",
-"Sécurité et confidentialité":"الأمان والسرّية",
-"Pensé pour la confiance, pas pour les transactions":"مُصمَّم للثقة، لا للمعاملات",
-"Contrairement aux marketplaces, FoundIt n'encourage jamais les rencontres entre inconnus. Le Bureau est le seul point de remise, supervisé.":"على عكس الأسواق الإلكترونية، لا يشجّع FoundIt أبدًا اللقاءات بين الغرباء. المكتب هو نقطة التسليم الوحيدة، وهي خاضعة للإشراف.",
-"Remises vérifiées par le Bureau":"تسليمات يتحقق منها المكتب",
-"Chaque objet est enregistré, scellé et remis uniquement avec carte étudiante + QR. Traçabilité complète, de bout en bout.":"كل غرض يُسجَّل ويُختم ولا يُسلَّم إلا ببطاقة الطالب + رمز QR. تتبّع كامل من البداية إلى النهاية.",
-"Registre de traçabilité":"سجل التتبّع",
-"Confidentiel par conception":"سرّي بحكم التصميم",
-"Numéros et adresses jamais affichés. Messagerie masquée et modérée si besoin. Signalement anonyme possible.":"لا تُعرض الأرقام والعناوين أبدًا. مراسلة مخفية ومُراقَبة عند الحاجة. التبليغ المجهول ممكن.",
-"Comment ça protège":"كيف يحمي",
-"Preuve de propriété":"إثبات الملكية",
-"Les demandeurs répondent à des questions réservées au propriétaire. L'équipe refuse les réclamations vagues.":"يجيب أصحاب الطلبات عن أسئلة خاصة بالمالك فقط. ويرفض الفريق المطالبات الغامضة.",
-"Politique de vérification":"سياسة التحقق",
-"Vos données restent sur le campus":"بياناتك تبقى داخل الحرم الجامعي",
-"Hébergées par l'université, conservées 90 jours après clôture, supprimables à tout moment. Conforme RGPD.":"تستضيفها الجامعة، وتُحفظ 90 يومًا بعد الإغلاق، ويمكن حذفها في أي وقت. مطابق للائحة حماية البيانات (RGPD).",
-"Données et conservation":"البيانات ومدة الحفظ",
-"Objets de valeur ? Soin renforcé.":"أغراض ثمينة؟ عناية مضاعفة.",
-"Ordinateurs, pièces d'identité et portefeuilles vont directement au coffre. Série, photo ou nom requis.":"الحواسيب ووثائق الهوية والمحافظ تذهب مباشرة إلى الخزنة. يُطلب الرقم التسلسلي أو الصورة أو الاسم.",
-"Lire le guide sécurité":"قراءة دليل الأمان",
-"Faites passer le mot":"انشر الخبر",
-"Aidez FoundIt à grandir":"ساعد FoundIt على النمو",
-"Vous admirez l'idée et souhaitez aider à faire connaître FoundIt ? Parlez-en autour de vous. Likez et partagez notre page sur Facebook, Instagram, YouTube, LinkedIn et GitHub.":"هل أعجبتك الفكرة وتريد المساعدة في التعريف بـ FoundIt؟ حدّث من حولك عنه. أعجب بصفحتنا وشاركها على فيسبوك وإنستغرام ويوتيوب ولينكدإن وغيت هاب.",
-"Ouaf ! Un partage = un objet retrouvé 🐾":"هاو! مشاركة واحدة = غرض يُسترجع 🐾",
-"Scannez un QR ou partagez — merci pour votre aide !":"امسح رمز QR أو شارك — شكرًا على مساعدتك!",
-"Plus la communauté partage, plus les objets retrouvent vite leurs propriétaires. Un simple partage peut réunir un étudiant avec son ordinateur, ses clés ou ses souvenirs. Merci pour votre soutien !":"كلما شارك المجتمع أكثر، وجدت الأغراض أصحابها أسرع. مشاركة بسيطة قد تجمع طالبًا بحاسوبه أو مفاتيحه أو ذكرياته. شكرًا على دعمك!",
-"12,4 k abonnés":"12,4 ألف متابع",
-"8,9 k abonnés":"8,9 ألف متابع",
-"3,2 k abonnés":"3,2 ألف متابع",
-"6,7 k abonnés":"6,7 ألف متابع",
-"Open-source · Soutenez-nous":"مفتوح المصدر · ادعمنا",
-"Partager":"مشاركة",
-"Copier le lien":"نسخ الرابط",
-"Voir le projet":"عرض المشروع",
-"Déjà":"بالفعل",
-"par la communauté étudiante":"من طرف مجتمع الطلبة",
-"Moins de 2 minutes":"أقل من دقيقتين",
-"Prêt à retrouver":"مستعد لاسترجاع",
-"vos affaires ?":"أغراضك؟",
-"Après avoir compris le fonctionnement, passez à l'action : rejoignez 24 000+ étudiants qui ont récupéré portefeuilles, clés, ordinateurs et cette fameuse gourde adorée.":"بعد أن فهمت طريقة العمل، انتقل إلى الفعل: انضم إلى أكثر من 24 000 طالب استرجعوا محافظهم ومفاتيحهم وحواسيبهم وتلك القارورة المحبوبة.",
-"Déclarer un objet":"التصريح بشيء",
-"Aller au tableau de bord":"الانتقال إلى لوحة التحكم",
-"Relire les étapes":"إعادة قراءة الخطوات",
-"Connexion universitaire · Zéro spam · Gratuit pour toujours":"دخول بحساب الجامعة · بدون رسائل مزعجة · مجاني دائمًا",
-"Vidéo bientôt disponible — découvrez les étapes ci-dessous.":"الفيديو سيتوفر قريبًا — اكتشف الخطوات أدناه.",
-"Affichage : J'ai perdu un objet — 5 étapes":"العرض: ضاع لي شيء — 5 خطوات",
-"Affichage : J'ai trouvé un objet — 5 étapes":"العرض: وجدت شيئًا — 5 خطوات",
-"Merci ! Vous aidez FoundIt à grandir 🐾":"شكرًا! أنت تساعد FoundIt على النمو 🐾",
-"Lien copié ! Partagez FoundIt autour de vous 🐾":"تم نسخ الرابط! شارك FoundIt مع من حولك 🐾",
-"Merci ! Découvrez notre projet open-source sur GitHub 🐶":"شكرًا! اكتشف مشروعنا مفتوح المصدر على غيت هاب 🐶"
-};
-
-/* compteurs dynamiques : "2 349 partages" / "48 h" */
-const AR_RX = [[/^([\d ,.]+) partages$/, '$1 مشاركة'], [/^(\d+) h$/, '$1 ساعة']];
-const TITLE_FR = document.title;
-const isAr = () => document.documentElement.lang === 'ar';
-
-function arOf(k) {
-  if (AR[k]) return AR[k];
-  for (const [re, to] of AR_RX) if (re.test(k)) return k.replace(re, to);
-  return null;
-}
-
-const orig = new WeakMap();   // mémorise le texte français d'origine de chaque nœud
-function tx(n) {
-  if (!orig.has(n)) {
-    const k = n.nodeValue.trim().replace(/\s+/g, ' ');
-    if (!k || !arOf(k)) return;
-    orig.set(n, n.nodeValue);
-  }
-  const raw = orig.get(n);
-  const m = raw.match(/^(\s*)([\s\S]*?)(\s*)$/);
-  const next = isAr() ? m[1] + arOf(m[2].replace(/\s+/g, ' ')) + m[3] : raw;
-  if (n.nodeValue !== next) n.nodeValue = next;
-}
-function walk(root) {
-  if (!root) return;
-  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-  for (let n; (n = w.nextNode());) tx(n);
-}
-function applyLang() {
-  walk(document.getElementById('main'));
-  walk(document.getElementById('toast'));
-  document.title = isAr() ? 'FoundIt — كيف يعمل؟ | أغراض الجامعة الموجودة' : TITLE_FR;
-}
-
-applyLang();
-document.addEventListener('base:lang', applyLang);   // bouton FR/AR de base.js
-// sécurité : si l'attribut lang de <html> change, on retraduit aussi
-new MutationObserver(applyLang).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-
-// textes ajoutés par le JS (hint, caption, compteurs, toasts) : traduits automatiquement
-const obs = new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => {
-  if (n.nodeType === 3) tx(n);
-  else if (n.nodeType === 1) walk(n);
-})));
-['main', 'toast'].forEach((id) => {
-  const el = document.getElementById(id);
-  if (el) obs.observe(el, { childList: true, subtree: true });
-});
-
-console.log('[traduction] chargée, langue =', document.documentElement.lang);

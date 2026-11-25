@@ -6,7 +6,7 @@
   <title>Déclarer un objet | Foundlt</title>
 
   <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Plus+Jakarta+Sans:wght@500;600;700&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
   <link rel="stylesheet" href="declarer.css">
 </head>
 
@@ -15,435 +15,328 @@
   <!-- Fond, navbar et footer : fournis par base.js -->
 
   <!-- CONTENU DE LA PAGE DECLARATION -->
- <main class="declaration-main">
+  <main class="declaration-main">
 
-    <!-- INTRODUCTION -->
     <section class="page-intro">
 
-        <span class="eyebrow" data-i18n="eyebrow">
-            ESPACE DE DÉCLARATION
-        </span>
+      <span class="eyebrow" data-i18n="eyebrow">ESPACE DE DÉCLARATION</span>
 
-        <h1 data-i18n="page-title">
-            Un objet perdu ou trouvé ?
-            <br>
-            <span>Faisons le lien !</span>
-        </h1>
+      <h1 data-i18n="page-title">
+        Un objet perdu ou trouvé ?
+        <br>
+        <span>Faisons le lien !</span>
+      </h1>
 
-        <p data-i18n="page-subtitle">
-            Chaque objet mérite de retrouver son propriétaire.
-            Déclarez votre perte ou votre trouvaille en quelques étapes.
-        </p>
+      <p data-i18n="page-subtitle">
+        Chaque objet mérite de retrouver son propriétaire.
+        Déclarez votre perte ou votre trouvaille en quelques étapes.
+      </p>
 
     </section>
 
 
-    <!-- DECLARATION CARD -->
     <section class="declaration-card">
 
-        <!-- STEP 1 -->
-        <div class="step-heading">
+      <!-- ETAPE 1 -->
+      <div class="step-heading">
 
-            <span class="step-number">01</span>
+        <span class="step-number">01</span>
 
-            <div>
-                <h2 data-i18n="choose-title">
-                    Que souhaitez-vous déclarer ?
-                </h2>
+        <div>
+          <h2 data-i18n="choose-title">Que souhaitez-vous déclarer ?</h2>
+          <p data-i18n="choose-sub">
+            Choisissez le type de déclaration pour afficher le formulaire adapté.
+          </p>
+        </div>
 
-                <p data-i18n="choose-sub">
-                    Choisissez le type de déclaration.
-                </p>
-            </div>
+      </div>
+
+
+      <!-- CHOIX PERDU / TROUVE -->
+      <div class="choice-grid">
+
+        <button type="button" class="choice-card selected" id="lost-choice" data-type="lost" aria-pressed="true">
+
+          <span class="choice-icon lost-icon">⌕</span>
+
+          <span class="choice-title" data-i18n="lost-choice">
+            J'ai perdu un objet
+          </span>
+
+          <span class="choice-desc" data-i18n="lost-desc">
+            Je souhaite retrouver mon objet.
+          </span>
+
+        </button>
+
+
+        <button type="button" class="choice-card" id="found-choice" data-type="found" aria-pressed="false">
+
+          <span class="choice-icon found-icon">✓</span>
+
+          <span class="choice-title" data-i18n="found-choice">
+            J'ai trouvé un objet
+          </span>
+
+          <span class="choice-desc" data-i18n="found-desc">
+            Je souhaite aider son propriétaire.
+          </span>
+
+        </button>
+
+      </div>
+
+
+      <!-- FORMULAIRE -->
+      <form id="declaration-form" novalidate>
+
+        <input type="hidden" id="declaration-type" name="declarationType" value="lost">
+
+
+        <!-- ETAPE 2 -->
+        <div class="form-section-title">
+
+          <span class="step-number">02</span>
+
+          <div>
+            <h2 data-i18n="personal-title">Vos informations</h2>
+            <p data-i18n="personal-sub">Pour que nous puissions vous contacter.</p>
+          </div>
 
         </div>
 
 
-        <!-- LOST / FOUND -->
-        <div class="choice-grid">
+        <div class="form-grid">
 
-            <button
-                type="button"
-                class="choice-card selected"
-                id="lost-choice"
-                aria-pressed="true">
+          <div class="field">
 
-                <span class="choice-icon lost-icon">⌕</span>
-
-                <span class="choice-title" data-i18n="lost-choice">
-                    J'ai perdu un objet
-                </span>
-
-                <span class="choice-desc" data-i18n="lost-desc">
-                    Je souhaite retrouver mon objet.
-                </span>
-
-            </button>
-
-
-            <button
-                type="button"
-                class="choice-card"
-                id="found-choice"
-                aria-pressed="false">
-
-                <span class="choice-icon found-icon">✓</span>
-
-                <span class="choice-title" data-i18n="found-choice">
-                    J'ai trouvé un objet
-                </span>
-
-                <span class="choice-desc" data-i18n="found-desc">
-                    Je souhaite aider son propriétaire.
-                </span>
-
-            </button>
-
-        </div>
-
-
-        <!-- FORM -->
-        <form id="declaration-form" novalidate>
+            <label for="fullname" data-i18n="fullname">Nom complet *</label>
 
             <input
-                type="hidden"
-                id="declaration-type"
-                name="declarationType"
-                value="lost"
+              id="fullname"
+              name="fullname"
+              type="text"
+              placeholder="Ex. : Sara Amrani"
+              required
             >
 
+            <small class="error-message"></small>
 
-            <!-- STEP 2 -->
-            <div class="form-section-title">
+          </div>
 
-                <span class="step-number">02</span>
 
-                <div>
-                    <h2 data-i18n="personal-title">
-                        Vos informations
-                    </h2>
+          <div class="field">
 
-                    <p data-i18n="personal-sub">
-                        Pour que nous puissions vous contacter.
-                    </p>
-                </div>
+            <label for="email" data-i18n="email">Adresse e-mail universitaire *</label>
 
-            </div>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="nom@uca.ac.ma"
+              required
+            >
 
+            <small class="hint" data-i18n="email-hint">
+              Utilisez votre adresse universitaire se terminant par @uca.ac.ma.
+            </small>
 
-            <div class="form-grid">
+            <small class="error-message"></small>
 
-                <div class="field">
+          </div>
 
-                    <label for="fullname" data-i18n="fullname">
-                        Nom complet *
-                    </label>
 
-                    <input
-                        id="fullname"
-                        name="fullname"
-                        type="text"
-                        placeholder="Ex. : Sara Amrani"
-                        required
-                    >
+          <div class="field">
 
-                    <small class="error-message"></small>
+            <label for="phone" data-i18n="phone">Téléphone (facultatif)</label>
 
-                </div>
+            <input
+              id="phone"
+              name="phone"
+              type="tel"
+              placeholder="06 00 00 00 00"
+            >
 
+          </div>
 
-                <div class="field">
+        </div>
 
-                    <label for="email" data-i18n="email">
-                        Adresse e-mail universitaire *
-                    </label>
 
-                    <input
-                        id="email"
-                        name="email"
-                        type="email"
-                        placeholder="nom@uca.ac.ma"
-                        required
-                    >
+        <!-- ETAPE 3 -->
+        <div class="form-section-title item-section">
 
-                    <small class="hint" data-i18n="email-hint">
-                        Utilisez votre adresse universitaire.
-                    </small>
+          <span class="step-number">03</span>
 
-                    <small class="error-message"></small>
+          <div>
+            <h2 data-i18n="item-title">Informations sur l'objet</h2>
+            <p data-i18n="item-sub">
+              Donnez le maximum de détails pour faciliter son identification.
+            </p>
+          </div>
 
-                </div>
+        </div>
 
 
-                <div class="field">
+        <div class="form-grid">
 
-                    <label for="phone" data-i18n="phone">
-                        Téléphone (facultatif)
-                    </label>
+          <div class="field">
 
-                    <input
-                        id="phone"
-                        name="phone"
-                        type="tel"
-                        placeholder="06 00 00 00 00"
-                    >
+            <label for="item-name" data-i18n="item-name">Nom de l'objet *</label>
 
-                </div>
+            <input
+              id="item-name"
+              name="itemName"
+              type="text"
+              placeholder="Ex. : Clés, portefeuille, sac..."
+              required
+            >
 
-            </div>
+            <small class="error-message"></small>
 
+          </div>
 
-            <!-- STEP 3 -->
-            <div class="form-section-title item-section">
 
-                <span class="step-number">03</span>
+          <div class="field">
 
-                <div>
-                    <h2 data-i18n="item-title">
-                        Informations sur l'objet
-                    </h2>
+            <label for="category" data-i18n="category">Catégorie *</label>
 
-                    <p data-i18n="item-sub">
-                        Donnez le maximum de détails.
-                    </p>
-                </div>
+            <select id="category" name="category" required>
 
-            </div>
+              <option value="" data-i18n="category-placeholder">Choisir une catégorie</option>
 
+              <option value="electronique" data-i18n="cat-electronics">Électronique</option>
 
-            <div class="form-grid">
+              <option value="documents" data-i18n="cat-documents">Documents / Carte étudiant</option>
 
-                <!-- ITEM NAME -->
-                <div class="field">
+              <option value="cles" data-i18n="cat-keys">Clés</option>
 
-                    <label for="item-name" data-i18n="item-name">
-                        Nom de l'objet *
-                    </label>
+              <option value="vetements" data-i18n="cat-clothes">Vêtements / Accessoires</option>
 
-                    <input
-                        id="item-name"
-                        name="itemName"
-                        type="text"
-                        placeholder="Ex. : Clés, portefeuille, sac..."
-                        required
-                    >
+              <option value="sac" data-i18n="cat-bag">Sac / Portefeuille</option>
 
-                    <small class="error-message"></small>
+              <option value="autre" data-i18n="cat-other">Autre</option>
 
-                </div>
+            </select>
 
+            <small class="error-message"></small>
 
-                <!-- CATEGORY -->
-                <div class="field">
+          </div>
 
-                    <label for="category" data-i18n="category">
-                        Catégorie *
-                    </label>
 
-                    <select id="category" name="category" required>
+          <div class="field">
 
-                        <option value="" data-i18n="category-placeholder">
-                            Choisir une catégorie
-                        </option>
+            <label for="item-date" id="date-label" data-i18n="lost-date">Date de perte *</label>
 
-                        <option value="electronique" data-i18n="cat-electronics">
-                            Électronique
-                        </option>
+            <input
+              id="item-date"
+              name="itemDate"
+              type="date"
+              required
+            >
 
-                        <option value="documents" data-i18n="cat-documents">
-                            Documents / Carte étudiant
-                        </option>
+            <small class="error-message"></small>
 
-                        <option value="cles" data-i18n="cat-keys">
-                            Clés
-                        </option>
+          </div>
 
-                        <option value="vetements" data-i18n="cat-clothes">
-                            Vêtements / Accessoires
-                        </option>
 
-                        <option value="sac" data-i18n="cat-bag">
-                            Sac / Portefeuille
-                        </option>
+          <div class="field">
 
-                        <option value="autre" data-i18n="cat-other">
-                            Autre
-                        </option>
+            <label for="place" id="place-label" data-i18n="lost-place">Lieu de perte *</label>
 
-                    </select>
+            <input
+              id="place"
+              name="place"
+              type="text"
+              placeholder="Ex. : Faculté des Sciences, amphi..."
+              required
+            >
 
-                    <small class="error-message"></small>
+            <small class="error-message"></small>
 
-                </div>
+          </div>
 
 
-                <!-- DATE -->
-                <div class="field">
+          <div class="field full-field">
 
-                    <label for="item-date" id="date-label" data-i18n="lost-date">
-                        Date de perte *
-                    </label>
+            <label for="description" data-i18n="description">Description détaillée *</label>
 
-                    <input
-                        id="item-date"
-                        name="itemDate"
-                        type="date"
-                        required
-                    >
+            <textarea
+              id="description"
+              name="description"
+              rows="5"
+              placeholder="Décrivez l'objet, sa couleur, sa marque, ses particularités..."
+              required
+            ></textarea>
 
-                    <small class="error-message"></small>
+            <small class="error-message"></small>
 
-                </div>
+          </div>
 
 
-                <!-- PLACE -->
-                <div class="field">
+          <!-- PHOTO -->
+          <div class="field full-field">
 
-                    <label for="place" id="place-label" data-i18n="lost-place">
-                        Lieu de perte *
-                    </label>
+            <label for="photo" data-i18n="photo">Ajouter une photo (facultatif)</label>
 
-                    <input
-                        id="place"
-                        name="place"
-                        type="text"
-                        placeholder="Ex. : Bibliothèque, Amphithéâtre..."
-                        required
-                    >
+            <label class="upload-box" for="photo">
 
-                    <small class="error-message"></small>
+              <span class="upload-symbol">＋</span>
 
-                </div>
+              <span>
+                <strong data-i18n="upload-title">Choisir une image</strong>
 
+                <small id="file-name" data-i18n="upload-hint">
+                  PNG, JPG ou JPEG — 5 Mo maximum
+                </small>
+              </span>
 
-                <!-- MAP -->
-                <div class="field full-field">
+            </label>
 
-                    <label data-i18n="map-title">
-                        Localisation sur la carte
-                    </label>
+            <input
+              class="file-input"
+              id="photo"
+              name="photo"
+              type="file"
+              accept="image/png,image/jpeg,image/jpg"
+            >
 
-                    <p class="hint" data-i18n="map-hint">
-                        Cliquez sur la carte pour choisir l'emplacement.
-                    </p>
+          </div>
 
-                    <div id="campus-map"></div>
+        </div>
 
-                    <input type="hidden" id="latitude" name="latitude">
 
-                    <input type="hidden" id="longitude" name="longitude">
+        <!-- BOUTON ENVOI -->
+        <div class="form-footer">
 
-                    <small id="map-coordinates" class="hint" data-i18n="map-empty">
-                        Aucun emplacement sélectionné.
-                    </small>
+          <p data-i18n="required-note">
+            Les champs marqués d'un * sont obligatoires.
+          </p>
 
-                </div>
+          <button class="submit-btn" type="submit">
 
+            <span data-i18n="submit">Envoyer ma déclaration</span>
 
-                <!-- DESCRIPTION -->
-                <div class="field full-field">
+            <span aria-hidden="true">→</span>
 
-                    <label for="description" data-i18n="description">
-                        Description détaillée *
-                    </label>
+          </button>
 
-                    <textarea
-                        id="description"
-                        name="description"
-                        rows="5"
-                        placeholder="Décrivez l'objet, sa couleur, sa marque..."
-                        required
-                    ></textarea>
+        </div>
 
-                    <small class="error-message"></small>
 
-                </div>
+        <div class="success-message hidden" id="success-message" role="status"></div>
 
-
-                <!-- PHOTO -->
-                <div class="field full-field">
-
-                    <label for="photo" data-i18n="photo">
-                        Ajouter une photo (facultatif)
-                    </label>
-
-                    <label class="upload-box" for="photo">
-
-                        <span class="upload-symbol">＋</span>
-
-                        <span>
-
-                            <strong data-i18n="upload-title">
-                                Choisir une image
-                            </strong>
-
-                            <small id="file-name" data-i18n="upload-hint">
-                                PNG, JPG ou JPEG — 5 Mo maximum
-                            </small>
-
-                        </span>
-
-                    </label>
-
-                    <input
-                        class="file-input"
-                        id="photo"
-                        name="photo"
-                        type="file"
-                        accept="image/png,image/jpeg"
-                    >
-
-                    <img
-                        id="photo-preview"
-                        class="photo-preview"
-                        alt="Aperçu de l'image"
-                    >
-
-                </div>
-
-            </div>
-
-
-            <!-- SUBMIT -->
-            <div class="form-footer">
-
-                <p data-i18n="required-note">
-                    Les champs marqués d'un * sont obligatoires.
-                </p>
-
-                <button class="submit-btn" type="submit">
-
-                    <span data-i18n="submit">
-                        Envoyer ma déclaration
-                    </span>
-
-                    <span aria-hidden="true">→</span>
-
-                </button>
-
-            </div>
-
-
-            <!-- SUCCESS -->
-            <div
-                class="success-message hidden"
-                id="success-message"
-                role="status">
-            </div>
-
-        </form>
+      </form>
 
     </section>
 
 
     <p class="privacy-note" data-i18n="privacy-note">
-        Vos informations seront utilisées uniquement dans le cadre du suivi de votre déclaration.
+      Vos informations seront utilisées uniquement dans le cadre du suivi de votre déclaration.
     </p>
 
-</main>
+  </main>
 
   <script src="base.js"></script>
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="declarer.js"></script>
 
 </body>

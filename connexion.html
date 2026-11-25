@@ -6,377 +6,94 @@
 <title>Foundlt</title>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Plus+Jakarta+Sans:wght@500;600;700&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
  <link rel="stylesheet" href="Connexion.css" />
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+ 
 </head>
 <body>
 
 <!-- Fond, navbar et footer : fournis par base.js -->
 
+<main>
+       <section class="form-center">
 
- 
-<div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
- 
-<div class="nav-shell">
-  
- 
-  <div class="mobile-menu hidden" id="mobile-menu">
-    <a href="#" class="active" data-view="home" data-i18n="nav-home">Accueil</a>
-    <a href="#" data-view="lost" data-i18n="nav-lost">Objets perdus</a>
-    <a href="#" data-view="found" data-i18n="nav-found">Objets trouvés</a>
-    
-    <a href="#" class="btn-declare"><span>+</span><span data-i18n="nav-publish">Déclarer</span></a>
-  </div>
-</div>
-<main class="auth-main">
+    <div class="auth-card">
 
-    <!-- WELCOME -->
-    <section id="welcomeSection" class="auth-section">
+        <div class="form-icon">🌿</div>
 
-        <div class="auth-container welcome-container">
+        <h2 id="formTitle">Bienvenue !</h2>
+        <p id="formSubtitle">Connectez-vous à votre espace universitaire</p>
 
-            <div class="welcome-icon">
-                <i class="fa-solid fa-magnifying-glass"></i>
+        <!-- CONNEXION -->
+        <form id="loginForm">
+
+            <label>Email académique</label>
+            <input type="email" id="loginEmail"
+                   placeholder="exemple@uca.ma" required>
+
+            <label>Mot de passe</label>
+            <div class="password-field">
+                <input type="password" id="loginPassword"
+                       placeholder="Votre mot de passe" required>
+                <button type="button" onclick="togglePassword('loginPassword')">👁</button>
             </div>
 
-            <h1>Bienvenue sur Foundlt !</h1>
+            <a href="#" class="forgot">Mot de passe oublié ?</a>
 
-            <p class="auth-description">
-                Retrouvez vos objets perdus en toute simplicité.
-            </p>
-
-            <div class="welcome-actions">
-
-                <button type="button" id="goToLogin" class="primary-btn">
-                    <i class="fa-solid fa-right-to-bracket"></i>
-                    Se connecter
-                </button>
-
-                <button type="button" id="goToRegister" class="secondary-btn">
-                    <i class="fa-solid fa-user-plus"></i>
-                    Créer un compte
-                </button>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- LOGIN -->
-    <section id="loginSection" class="auth-section" hidden>
-
-        <div class="auth-container">
-
-            <div class="auth-heading">
-
-                <span class="heading-icon">
-                    <i class="fa-solid fa-lock"></i>
-                </span>
-
-                <h2>Ravi de vous revoir !</h2>
-
-                <p>Connectez-vous à votre compte universitaire.</p>
-
-            </div>
-
-
-            <form id="loginForm">
-
-                <!-- EMAIL -->
-                <div class="form-group">
-
-                    <label for="loginEmail">Email universitaire</label>
-
-                    <div class="input-wrapper">
-
-                        <i class="fa-regular fa-envelope input-icon"></i>
-
-                        <input
-                            type="email"
-                            id="loginEmail"
-                            placeholder="exemple@uca.ac.ma"
-                            required
-                        >
-
-                    </div>
-
-                </div>
-
-
-                <!-- PASSWORD -->
-                <div class="form-group">
-
-                    <label for="loginPassword">Mot de passe</label>
-
-                    <div class="input-wrapper">
-
-                        <i class="fa-solid fa-lock input-icon"></i>
-
-                        <input
-                            type="password"
-                            id="loginPassword"
-                            placeholder="Votre mot de passe"
-                            required
-                        >
-
-                        <button type="button" class="toggle-password"
-                            data-target="loginPassword" aria-label="Afficher le mot de passe">
-                            <i class="fa-regular fa-eye"></i>
-                        </button>
-
-                    </div>
-
-                </div>
-
-
-                <div class="form-options">
-
-                    <label class="remember-label">
-                        <input type="checkbox" id="rememberMe">
-                        <span>Se souvenir de moi</span>
-                    </label>
-
-                    <a href="#" id="forgotPassword">
-                        Mot de passe oublié ?
-                    </a>
-
-                </div>
-
-
-                <button type="submit" class="primary-btn submit-btn">
-                    Se connecter
-                </button>
-
-            </form>
-
-
-            <div class="divider">
-                <span>OU</span>
-            </div>
-
-
-            <button type="button" id="googleLogin" class="google-btn">
-
-                <i class="fa-brands fa-google"></i>
-
-                Continuer avec Google
-
+            <button type="submit" class="submit-btn">
+                Se connecter →
             </button>
 
+        </form>
 
-            <p class="switch-text">
-                Vous n'avez pas de compte ?
-                <a href="#" id="showRegister">Créer un compte</a>
-            </p>
+        <!-- INSCRIPTION -->
+        <form id="registerForm" class="hidden">
 
+            <label>Nom complet</label>
+            <input type="text" id="fullName"
+                   placeholder="Votre nom complet" required>
 
-            <button type="button" id="backToWelcome" class="back-btn">
-                <i class="fa-solid fa-arrow-left"></i>
-                Retour
+            <label>Email académique</label>
+            <input type="email" id="registerEmail"
+                   placeholder="exemple@uca.ma" required>
+
+            <label>Mot de passe</label>
+            <input type="password" id="registerPassword"
+                   placeholder="Créer un mot de passe" required minlength="6">
+
+            <label>Confirmer le mot de passe</label>
+            <input type="password" id="confirmPassword"
+                   placeholder="Confirmer le mot de passe" required>
+
+            <button type="submit" class="submit-btn">
+                Créer mon compte →
             </button>
 
-        </div>
+        </form>
 
-    </section>
+        <div class="form-divider"><span>ou</span></div>
 
+        <button type="button" class="google-btn" id="googleButton">
+            <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg">
+            Continuer avec Google
+        </button>
 
-    <!-- REGISTER -->
-    <section id="registerSection" class="auth-section" hidden>
+        <p class="switch-account" id="loginText">
+            Vous n'avez pas de compte ?
+            <button type="button" onclick="showRegister()">Créer un compte</button>
+        </p>
 
-        <div class="auth-container register-container">
+        <p class="switch-account hidden" id="registerText">
+            Vous avez déjà un compte ?
+            <button type="button" onclick="showLogin()">Se connecter</button>
+        </p>
 
-            <div class="auth-heading">
+    </div>
 
-                <span class="heading-icon">
-                    <i class="fa-solid fa-user-plus"></i>
-                </span>
+</section>
 
-                <h2>Bienvenue sur Foundlt !</h2>
-
-                <p>Créez votre compte universitaire.</p>
-
-            </div>
-
-
-            <form id="registerForm">
-
-                <!-- NOM -->
-                <div class="form-group">
-
-                    <label for="fullName">Nom complet</label>
-
-                    <div class="input-wrapper">
-
-                        <i class="fa-regular fa-user input-icon"></i>
-
-                        <input
-                            type="text"
-                            id="fullName"
-                            placeholder="Votre nom complet"
-                            required
-                        >
-
-                    </div>
-
-                </div>
-
-
-                <!-- AGE -->
-                <div class="form-group">
-
-                    <label for="age">Âge</label>
-
-                    <div class="input-wrapper">
-
-                        <i class="fa-regular fa-calendar input-icon"></i>
-
-                        <input
-                            type="number"
-                            id="age"
-                            min="16"
-                            placeholder="Votre âge"
-                            required
-                        >
-
-                    </div>
-
-                </div>
-
-
-                <!-- NIVEAU -->
-                <div class="form-group">
-
-                    <label for="studyLevel">Niveau d'étude</label>
-
-                    <div class="input-wrapper">
-
-                        <i class="fa-solid fa-graduation-cap input-icon"></i>
-
-                        <select id="studyLevel" required>
-
-                            <option value="">Choisir votre niveau</option>
-                            <option value="S1">S1</option>
-                            <option value="S2">S2</option>
-                            <option value="S3">S3</option>
-                            <option value="S4">S4</option>
-                            <option value="S5">S5</option>
-                            <option value="S6">S6</option>
-                            <option value="Autre">Autre</option>
-
-                        </select>
-
-                    </div>
-
-                </div>
-
-
-                <!-- EMAIL -->
-                <div class="form-group">
-
-                    <label for="registerEmail">Email universitaire</label>
-
-                    <div class="input-wrapper">
-
-                        <i class="fa-regular fa-envelope input-icon"></i>
-
-                        <input
-                            type="email"
-                            id="registerEmail"
-                            placeholder="exemple@uca.ac.ma"
-                            required
-                        >
-
-                    </div>
-
-                </div>
-
-
-                <!-- PASSWORD -->
-                <div class="form-group">
-
-                    <label for="registerPassword">Mot de passe</label>
-
-                    <div class="input-wrapper">
-
-                        <i class="fa-solid fa-lock input-icon"></i>
-
-                        <input
-                            type="password"
-                            id="registerPassword"
-                            placeholder="Créer un mot de passe"
-                            required
-                        >
-
-                        <button type="button" class="toggle-password"
-                            data-target="registerPassword" aria-label="Afficher le mot de passe">
-                            <i class="fa-regular fa-eye"></i>
-                        </button>
-
-                    </div>
-
-                </div>
-
-
-                <!-- CONFIRM PASSWORD -->
-                <div class="form-group">
-
-                    <label for="confirmPassword">Confirmer le mot de passe</label>
-
-                    <div class="input-wrapper">
-
-                        <i class="fa-solid fa-lock input-icon"></i>
-
-                        <input
-                            type="password"
-                            id="confirmPassword"
-                            placeholder="Confirmer votre mot de passe"
-                            required
-                        >
-
-                        <button type="button" class="toggle-password"
-                            data-target="confirmPassword" aria-label="Afficher le mot de passe">
-                            <i class="fa-regular fa-eye"></i>
-                        </button>
-
-                    </div>
-
-                </div>
-
-
-                <button type="submit" class="primary-btn submit-btn">
-                    Créer un compte
-                </button>
-
-            </form>
-
-
-            <p class="switch-text">
-                Vous avez déjà un compte ?
-                <a href="#" id="showLogin">Se connecter</a>
-            </p>
-
-
-            <button type="button" id="backToWelcomeRegister" class="back-btn">
-                <i class="fa-solid fa-arrow-left"></i>
-                Retour
-            </button>
-
-        </div>
-
-    </section>
-
-
-    <!-- MESSAGE -->
-    <div id="messageBox" class="message-box" hidden></div>
-
-</main>
-
-
+    </main>
 
 <script src="base.js"></script>
 <script src="Connexion.js"></script>
 
 </body>
 </html>
-

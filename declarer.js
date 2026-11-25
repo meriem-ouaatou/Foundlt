@@ -1,13 +1,43 @@
-const $ = id => document.getElementById(id);
+const $ = (id) => document.getElementById(id);
 
-
-/* =====================================================
-   TRANSLATIONS
-===================================================== */
+/* =========================================================
+   TRADUCTIONS FR / AR
+========================================================= */
 
 const translations = {
 
     fr: {
+
+        'nav-home': 'Accueil',
+        'nav-lost': 'Objets perdus',
+        'nav-found': 'Objets trouvés',
+        'nav-contact': 'Contact',
+        'nav-publish': 'Déclarer',
+
+        login: 'Se connecter',
+        signup: 'Créer un compte',
+        myads: 'Mes annonces',
+        logout: 'Déconnexion',
+        notifs: 'Notifications',
+        markall: 'Tout lire',
+
+        'f-nav': 'Navigation',
+        'f-home': 'Accueil',
+        'f-lost': 'Objets perdus',
+        'f-found': 'Objets trouvés',
+        'f-declare': 'Déclarer un objet',
+        'f-res': 'Ressources',
+        'f-about': 'À propos',
+        'f-contact': 'Contact',
+        'f-how': 'Comment ça marche',
+        'f-faq': 'FAQ',
+        'f-love': 'Vous aimez l’idée ?',
+        'f-spread': 'Faites passer le mot !',
+        'f-like': 'Aimez, abonnez-vous et partagez nos réseaux sociaux',
+        'f-find': 'Une trouvaille ?',
+        'f-findtxt': 'Vous avez mis la main sur un objet oublié dans un amphi ou la bibliothèque ?',
+        'f-report': 'Signaler un objet',
+        'f-copy': '© 2026 Foundlt - Faculté des Sciences Semlalia Marrakech. Tous droits réservés.',
 
         eyebrow: 'ESPACE DE DÉCLARATION',
 
@@ -31,21 +61,21 @@ const translations = {
 
         'personal-sub': 'Pour que nous puissions vous contacter.',
 
-        fullname: 'Nom complet *',
+        'fullname': 'Nom complet *',
 
-        email: 'Adresse e-mail universitaire *',
+        'email': 'Adresse e-mail universitaire *',
 
-        'email-hint': 'Utilisez votre adresse universitaire se terminant par @uca.ac.ma.',
+        'email-hint': 'Utilisez votre adresse universitaire se terminant par @uca.ma ou @uca.ac.ma.',
 
-        phone: 'Téléphone (facultatif)',
+        'phone': 'Téléphone (facultatif)',
 
         'item-title': "Informations sur l'objet",
 
-        'item-sub': 'Donnez le maximum de détails pour faciliter son identification.',
+        'item-sub': "Donnez le maximum de détails pour faciliter son identification.",
 
         'item-name': "Nom de l'objet *",
 
-        category: 'Catégorie *',
+        'category': 'Catégorie *',
 
         'category-placeholder': 'Choisir une catégorie',
 
@@ -69,9 +99,9 @@ const translations = {
 
         'found-place': 'Lieu de découverte *',
 
-        description: 'Description détaillée *',
+        'description': 'Description détaillée *',
 
-        photo: 'Ajouter une photo (facultatif)',
+        'photo': 'Ajouter une photo (facultatif)',
 
         'upload-title': 'Choisir une image',
 
@@ -83,7 +113,7 @@ const translations = {
 
         'privacy-note': 'Vos informations seront utilisées uniquement dans le cadre du suivi de votre déclaration.',
 
-        'email-error': 'Veuillez utiliser une adresse universitaire valide (@uca.ac.ma).',
+        'email-error': 'Veuillez utiliser une adresse universitaire valide se terminant par @uca.ma ou @uca.ac.ma.',
 
         'required-error': 'Ce champ est obligatoire.',
 
@@ -93,20 +123,43 @@ const translations = {
 
         'success-found': 'Votre annonce est publiée dans « Objets trouvés » et ajoutée à votre profil.',
 
-        'map-title': 'Localisation sur la carte',
-
-        'map-hint': "Cliquez sur la carte pour choisir l'emplacement.",
-
-        'map-empty': 'Aucun emplacement sélectionné.',
-
-        'map-selected': 'Emplacement sélectionné',
-
-        'map-error': 'Veuillez sélectionner un emplacement sur la carte.'
+        'map-selected': 'Emplacement sélectionné'
 
     },
 
 
     ar: {
+
+        'nav-home': 'الرئيسية',
+        'nav-lost': 'الأشياء المفقودة',
+        'nav-found': 'الأشياء التي تم العثور عليها',
+        'nav-contact': 'اتصل بنا',
+        'nav-publish': 'صرّح',
+
+        login: 'تسجيل الدخول',
+        signup: 'إنشاء حساب',
+        myads: 'إعلاناتي',
+        logout: 'تسجيل الخروج',
+        notifs: 'الإشعارات',
+        markall: 'قراءة الكل',
+
+        'f-nav': 'التنقل',
+        'f-home': 'الرئيسية',
+        'f-lost': 'الأشياء المفقودة',
+        'f-found': 'الأشياء التي تم العثور عليها',
+        'f-declare': 'التصريح عن غرض',
+        'f-res': 'موارد',
+        'f-about': 'من نحن',
+        'f-contact': 'اتصل بنا',
+        'f-how': 'كيف يعمل الموقع',
+        'f-faq': 'الأسئلة الشائعة',
+        'f-love': 'هل أعجبتك الفكرة؟',
+        'f-spread': 'شارك الفكرة مع الآخرين!',
+        'f-like': 'تابع صفحاتنا وشاركها على مواقع التواصل',
+        'f-find': 'هل عثرت على شيء؟',
+        'f-findtxt': 'هل وجدت غرضاً منسياً في المدرج أو المكتبة؟',
+        'f-report': 'صرّح عن غرض',
+        'f-copy': '© 2026 Foundlt - كلية العلوم السملالية مراكش. جميع الحقوق محفوظة.',
 
         eyebrow: 'فضاء التصريح',
 
@@ -130,13 +183,13 @@ const translations = {
 
         'personal-sub': 'حتى نتمكن من التواصل معك.',
 
-        fullname: 'الاسم الكامل *',
+        'fullname': 'الاسم الكامل *',
 
-        email: 'البريد الإلكتروني الجامعي *',
+        'email': 'البريد الإلكتروني الجامعي *',
 
-        'email-hint': 'استعمل بريدك الجامعي الذي ينتهي بـ @uca.ac.ma.',
+        'email-hint': 'استعمل بريدك الجامعي الذي ينتهي بـ @uca.ma أو @uca.ac.ma.',
 
-        phone: 'رقم الهاتف (اختياري)',
+        'phone': 'رقم الهاتف (اختياري)',
 
         'item-title': 'معلومات عن الغرض',
 
@@ -144,7 +197,7 @@ const translations = {
 
         'item-name': 'اسم الغرض *',
 
-        category: 'الفئة *',
+        'category': 'الفئة *',
 
         'category-placeholder': 'اختر الفئة',
 
@@ -168,9 +221,9 @@ const translations = {
 
         'found-place': 'مكان العثور *',
 
-        description: 'وصف مفصل *',
+        'description': 'وصف مفصل *',
 
-        photo: 'إضافة صورة (اختياري)',
+        'photo': 'إضافة صورة (اختياري)',
 
         'upload-title': 'اختر صورة',
 
@@ -182,7 +235,7 @@ const translations = {
 
         'privacy-note': 'ستُستخدم معلوماتك فقط من أجل متابعة التصريح الذي قدمته.',
 
-        'email-error': 'يرجى استعمال بريد جامعي صحيح ينتهي بـ @uca.ac.ma.',
+        'email-error': 'يرجى استعمال بريد جامعي صحيح ينتهي بـ @uca.ma أو @uca.ac.ma.',
 
         'required-error': 'هذا الحقل إجباري.',
 
@@ -190,54 +243,28 @@ const translations = {
 
         'success-lost': 'تم نشر إعلانك في «الأشياء المفقودة» وإضافته إلى ملفك الشخصي.',
 
-        'success-found': 'تم نشر إعلانك في «الأشياء التي تم العثور عليها» وإضافته إلى ملفك الشخصي.',
+        'success-found': 'تم نشر إعلانك في «الأشياء الموجودة» وإضافته إلى ملفك الشخصي.',
 
-        'map-title': 'تحديد الموقع على الخريطة',
-
-        'map-hint': 'اضغط على الخريطة لاختيار المكان.',
-
-        'map-empty': 'لم يتم تحديد أي مكان بعد.',
-
-        'map-selected': 'تم تحديد المكان',
-
-        'map-error': 'يرجى تحديد المكان على الخريطة.'
+        'map-selected': 'الموقع المحدد'
 
     }
 
 };
 
 
-/* =====================================================
-   LANGUAGE
-===================================================== */
+/* =========================================================
+   LIAISON AVEC base.js
+========================================================= */
 
 let currentLanguage = document.documentElement.lang || 'fr';
 
+
+/* =========================================================
+   CHOIX OBJET PERDU / OBJET TROUVE
+========================================================= */
+
 let declarationType = 'lost';
 
-
-function translatePage() {
-
-    const t = translations[currentLanguage] || translations.fr;
-
-    document.querySelectorAll('[data-i18n]').forEach(element => {
-
-        const key = element.getAttribute('data-i18n');
-
-        if (t[key]) {
-            element.textContent = t[key];
-        }
-
-    });
-
-    updateTypeLabels();
-
-}
-
-
-/* =====================================================
-   LOST / FOUND
-===================================================== */
 
 function chooseType(type) {
 
@@ -249,15 +276,9 @@ function chooseType(type) {
 
     $('found-choice').classList.toggle('selected', type === 'found');
 
-    $('lost-choice').setAttribute(
-        'aria-pressed',
-        String(type === 'lost')
-    );
+    $('lost-choice').setAttribute('aria-pressed', String(type === 'lost'));
 
-    $('found-choice').setAttribute(
-        'aria-pressed',
-        String(type === 'found')
-    );
+    $('found-choice').setAttribute('aria-pressed', String(type === 'found'));
 
     updateTypeLabels();
 
@@ -294,11 +315,16 @@ function updateTypeLabels() {
 
 
 $('lost-choice').addEventListener('click', () => {
+
     chooseType('lost');
+
 });
 
+
 $('found-choice').addEventListener('click', () => {
+
     chooseType('found');
+
 });
 
 
@@ -307,10 +333,13 @@ $('found-choice').addEventListener('click', () => {
 ===================================================== */
 
 // Centre de la Faculté des Sciences Semlalia
+
 const campusLatitude = 31.64931;
 const campusLongitude = -8.01571;
 
+
 // Initialisation de la carte
+
 const campusMap = L.map('campus-map', {
     zoomControl: true,
     scrollWheelZoom: true
@@ -321,6 +350,7 @@ const campusMap = L.map('campus-map', {
 
 
 // Fond de carte OpenStreetMap
+
 L.tileLayer(
     'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
     {
@@ -328,11 +358,14 @@ L.tileLayer(
         maxZoom: 20
     }
 ).addTo(campusMap);
+
+
 /* =====================================================
    CAMPUS DEPARTMENTS
 ===================================================== */
 
 // Département de Chimie
+
 const chimieMarker = L.marker([
     31.647984,
     -8.015350
@@ -352,6 +385,7 @@ chimieMarker.bindTooltip(
 
 
 // Département d'Informatique
+
 const informatiqueMarker = L.marker([
     31.650495,
     -8.016123
@@ -369,30 +403,37 @@ informatiqueMarker.bindTooltip(
     }
 );
 
+
 // Marqueur de localisation sélectionnée
+
 let mapMarker = null;
 
 
 // Sélection d'un emplacement par clic
+
 campusMap.on('click', function(event) {
 
     const latitude = event.latlng.lat;
     const longitude = event.latlng.lng;
 
     // Supprimer l'ancien marqueur
+
     if (mapMarker) {
         campusMap.removeLayer(mapMarker);
     }
 
     // Ajouter le nouveau marqueur
+
     mapMarker = L.marker([latitude, longitude])
         .addTo(campusMap);
 
     // Enregistrer les coordonnées
+
     $('latitude').value = latitude;
     $('longitude').value = longitude;
 
     // Afficher les coordonnées
+
     const t = translations[currentLanguage] || translations.fr;
 
     $('map-coordinates').textContent =
@@ -404,14 +445,15 @@ campusMap.on('click', function(event) {
 
 
 // Actualiser l'affichage de la carte
+
 setTimeout(function() {
     campusMap.invalidateSize();
 }, 500);
 
 
-/* =====================================================
+/* =========================================================
    FORM VALIDATION
-===================================================== */
+========================================================= */
 
 const form = $('declaration-form');
 
@@ -434,21 +476,45 @@ function showError(input, message) {
 function clearErrors() {
 
     document.querySelectorAll('.field.invalid').forEach(field => {
+
         field.classList.remove('invalid');
+
     });
 
+
     document.querySelectorAll('.error-message').forEach(error => {
+
         error.textContent = '';
+
     });
 
 }
 
 
-/* Remove errors while typing */
+/* Effacer les erreurs pendant la saisie */
 
-form.querySelectorAll('input, select, textarea').forEach(input => {
+form.querySelectorAll('input,select,textarea').forEach(input => {
 
     input.addEventListener('input', () => {
+
+        const field = input.closest('.field');
+
+        if (field) {
+
+            field.classList.remove('invalid');
+
+            const error = field.querySelector('.error-message');
+
+            if (error) {
+                error.textContent = '';
+            }
+
+        }
+
+    });
+
+
+    input.addEventListener('change', () => {
 
         const field = input.closest('.field');
 
@@ -469,52 +535,25 @@ form.querySelectorAll('input, select, textarea').forEach(input => {
 });
 
 
-/* =====================================================
-   PHOTO PREVIEW
-===================================================== */
+/* PHOTO */
 
-let photoURL = null;
+$('photo').addEventListener('change', () => {
 
-
-$('photo').addEventListener('change', function() {
-
-    const file = this.files[0];
-
-    const preview = $('photo-preview');
-
-    const t = translations[currentLanguage] || translations.fr;
+    const file = $('photo').files[0];
 
     $('file-name').textContent = file
         ? file.name
-        : t['upload-hint'];
-
-    if (photoURL) {
-        URL.revokeObjectURL(photoURL);
-        photoURL = null;
-    }
-
-    if (file && file.type.startsWith('image/')) {
-
-        photoURL = URL.createObjectURL(file);
-
-        preview.src = photoURL;
-
-        preview.style.display = 'block';
-
-    } else {
-
-        preview.removeAttribute('src');
-
-        preview.style.display = 'none';
-
-    }
+        : translations[currentLanguage]['upload-hint'];
 
 });
 
 
-/* =====================================================
-   CATEGORIES
-===================================================== */
+/* =========================================================
+   PUBLICATION
+   liste publique (fl-items) + profil (fl-profil)
+========================================================= */
+
+// valeur du formulaire -> [catégorie des listes, emoji, couleur 1, couleur 2]
 
 const CAT_MAP = {
 
@@ -533,43 +572,9 @@ const CAT_MAP = {
 };
 
 
-/* =====================================================
-   USER SESSION
-===================================================== */
-
-function getCurrentUser() {
-
-    if (window.Base && typeof Base.user === 'function') {
-        return Base.user() || {};
-    }
-
-    return {};
-
-}
-
-
-function prefillFromSession() {
-
-    const user = getCurrentUser();
-
-    if (!$('fullname').value) {
-        $('fullname').value = user.name || '';
-    }
-
-    if (!$('email').value) {
-        $('email').value = user.email || '';
-    }
-
-}
-
-
-/* =====================================================
-   PUBLISH DECLARATION
-===================================================== */
-
 function publishDeclaration() {
 
-    const [category, emoji, color1, color2] =
+    const [c, e, c1, c2] =
         CAT_MAP[$('category').value] || CAT_MAP.autre;
 
     const id = Date.now();
@@ -580,56 +585,40 @@ function publishDeclaration() {
 
     const date = $('item-date').value;
 
-    const description = $('description').value.trim();
-
-    const user = getCurrentUser();
+    const user = Base.user() || {};
 
     const email = user.email || $('email').value.trim();
 
     const name = user.name || $('fullname').value.trim();
 
-    const latitude = $('latitude').value || null;
 
-    const longitude = $('longitude').value || null;
-
-
-    /* PUBLIC LIST */
+    /* 1) Liste publique */
 
     try {
 
-        const items = JSON.parse(
-            localStorage.getItem('fl-items') || '[]'
-        );
+        const items = JSON.parse(localStorage.getItem('fl-items') || '[]');
 
         items.unshift({
 
             id,
-
             type: declarationType,
-
-            c: category,
-
+            c,
             t: title,
-
             l: place,
-
             date,
 
-            ds: description,
+            latitude: $('latitude').value,
+            longitude: $('longitude').value,
+
+            ds: $('description').value.trim(),
 
             r: 0,
-
             st: 'open',
 
             owner: email,
-
             by: name,
 
             phone: $('phone').value.trim(),
-
-            latitude,
-
-            longitude,
 
             created: id
 
@@ -637,47 +626,44 @@ function publishDeclaration() {
 
         localStorage.setItem('fl-items', JSON.stringify(items));
 
-    } catch (error) {
-
-        console.error('Erreur fl-items:', error);
-
-    }
+    } catch (err) {}
 
 
-    /* USER PROFILE */
+    /* 2) Profil */
 
-    let profile = null;
+    let P = null;
 
     try {
-
-        profile = JSON.parse(localStorage.getItem('fl-profil'));
-
-    } catch (error) {
-
-        profile = null;
-
-    }
+        P = JSON.parse(localStorage.getItem('fl-profil'));
+    } catch (err) {}
 
 
-    if (!profile || (email && profile.email !== email)) {
+    if (!P || (email && P.email !== email)) {
 
-        profile = {
+        let acc = {};
+
+        try {
+
+            acc = (
+                JSON.parse(localStorage.getItem('foundletsUsers') || '{}') || {}
+            )[String(email).toLowerCase()] || {};
+
+        } catch (err) {}
+
+
+        P = {
 
             av: '🔬',
-
             xp: 0,
-
             since: Date.now(),
 
             name,
-
             email,
 
             phone: '',
-
             fac: '',
 
-            pw: '',
+            pw: acc.password || '',
 
             pubs: []
 
@@ -686,32 +672,24 @@ function publishDeclaration() {
     }
 
 
-    if (!Array.isArray(profile.pubs)) {
-        profile.pubs = [];
+    if (!Array.isArray(P.pubs)) {
+        P.pubs = [];
     }
 
 
-    profile.pubs.unshift({
+    P.pubs.unshift({
 
         id,
 
         t: title,
-
         l: place,
-
         d: date,
 
         st: declarationType,
 
-        e: emoji,
-
-        c1: color1,
-
-        c2: color2,
-
-        latitude,
-
-        longitude,
+        e,
+        c1,
+        c2,
 
         created: id
 
@@ -720,27 +698,20 @@ function publishDeclaration() {
 
     try {
 
-        localStorage.setItem(
-            'fl-profil',
-            JSON.stringify(profile)
-        );
+        localStorage.setItem('fl-profil', JSON.stringify(P));
 
-    } catch (error) {
-
-        console.error('Erreur profil:', error);
-
-    }
+    } catch (err) {}
 
 }
 
 
-/* =====================================================
-   FORM SUBMISSION
-===================================================== */
+/* =========================================================
+   ENVOI DU FORMULAIRE
+========================================================= */
 
-form.addEventListener('submit', function(event) {
+form.addEventListener('submit', e => {
 
-    event.preventDefault();
+    e.preventDefault();
 
     clearErrors();
 
@@ -749,29 +720,21 @@ form.addEventListener('submit', function(event) {
 
     let valid = true;
 
-    const t = translations[currentLanguage] || translations.fr;
-
 
     const requiredFields = [
 
         'fullname',
-
         'email',
-
         'item-name',
-
         'category',
-
         'item-date',
-
         'place',
-
         'description'
 
     ];
 
 
-    /* REQUIRED FIELDS */
+    /* Vérifier les champs obligatoires */
 
     requiredFields.forEach(id => {
 
@@ -779,7 +742,10 @@ form.addEventListener('submit', function(event) {
 
         if (!input.value.trim()) {
 
-            showError(input, t['required-error']);
+            showError(
+                input,
+                translations[currentLanguage]['required-error']
+            );
 
             valid = false;
 
@@ -788,11 +754,11 @@ form.addEventListener('submit', function(event) {
     });
 
 
-    /* UNIVERSITY EMAIL */
+    /* Vérifier l'adresse universitaire */
 
     const email = $('email');
 
-    const universityEmail = /^[a-zA-Z0-9._%+-]+@uca\.ac\.ma$/i;
+    const universityEmail = /^[a-zA-Z0-9._%+-]+@uca(\.ac)?\.ma$/i;
 
 
     if (
@@ -800,39 +766,43 @@ form.addEventListener('submit', function(event) {
         !universityEmail.test(email.value.trim())
     ) {
 
-        showError(email, t['email-error']);
+        showError(
+            email,
+            translations[currentLanguage]['email-error']
+        );
 
         valid = false;
 
     }
 
 
-    /* PHOTO VALIDATION */
+    /* Vérifier la photo */
 
     const photo = $('photo').files[0];
 
 
-    if (photo) {
-
-        if (
+    if (
+        photo &&
+        (
             !['image/png', 'image/jpeg'].includes(photo.type) ||
             photo.size > 5 * 1024 * 1024
-        ) {
+        )
+    ) {
 
-            alert(t['file-error']);
+        alert(translations[currentLanguage]['file-error']);
 
-            valid = false;
-
-        }
+        valid = false;
 
     }
 
 
-    /* STOP IF INVALID */
+    /* Si le formulaire n'est pas valide */
 
     if (!valid) {
 
-        const firstError = document.querySelector('.field.invalid input, .field.invalid select, .field.invalid textarea');
+        const firstError = document.querySelector(
+            '.field.invalid input,.field.invalid select,.field.invalid textarea'
+        );
 
         firstError?.focus();
 
@@ -841,103 +811,89 @@ form.addEventListener('submit', function(event) {
     }
 
 
-    /* PUBLISH */
+    /* Publier l'annonce */
 
     publishDeclaration();
 
 
-    /* SUCCESS MESSAGE */
-
-    $('success-message').textContent =
-        t[declarationType === 'lost' ? 'success-lost' : 'success-found'];
-
-    $('success-message').classList.remove('hidden');
-
-
-    /* RESET FORM */
+    /* Vider le formulaire */
 
     form.reset();
 
     $('declaration-type').value = declarationType;
 
-    $('file-name').textContent = t['upload-hint'];
-
-    $('photo-preview').style.display = 'none';
-
-    $('photo-preview').removeAttribute('src');
-
-
-    if (photoURL) {
-
-        URL.revokeObjectURL(photoURL);
-
-        photoURL = null;
-
-    }
-
-
-    /* RESET MAP */
-
-    $('latitude').value = '';
-
-    $('longitude').value = '';
-
-    if (mapMarker) {
-
-        campusMap.removeLayer(mapMarker);
-
-        mapMarker = null;
-
-    }
-
-    $('map-coordinates').textContent = t['map-empty'];
-
+    $('file-name').textContent =
+        translations[currentLanguage]['upload-hint'];
 
     prefillFromSession();
+
+
+    /* Message de réussite */
+
+    $('success-message').textContent =
+        translations[currentLanguage][
+            declarationType === 'lost'
+                ? 'success-lost'
+                : 'success-found'
+        ];
+
+
+    $('success-message').classList.remove('hidden');
 
 
     $('success-message').scrollIntoView({
 
         behavior: 'smooth',
-
         block: 'nearest'
 
     });
 
+
+    /*
+        IMPORTANT :
+        Cette version est une démonstration Front-end.
+        Pour enregistrer réellement les déclarations,
+        il faudra connecter un Backend et une base de données.
+    */
+
 });
 
 
-/* =====================================================
-   INITIALIZATION
-===================================================== */
+/* =========================================================
+   INITIALISATION
+========================================================= */
 
-prefillFromSession();
+function prefillFromSession() {
 
-translatePage();
+    const u = Base.user();
 
+    if (!u) return;
 
-/* CONNECT TO base.js */
+    if (!$('fullname').value) {
+        $('fullname').value = u.name || '';
+    }
 
-if (window.Base && typeof Base.addTranslations === 'function') {
-
-    Base.addTranslations(translations);
+    if (!$('email').value) {
+        $('email').value = u.email || '';
+    }
 
 }
 
 
-document.addEventListener('base:lang', function(event) {
+prefillFromSession();
 
-    currentLanguage = event.detail;
 
-    translatePage();
+Base.addTranslations(translations);
+
+currentLanguage = document.documentElement.lang || 'fr';
+
+updateTypeLabels();
+
+
+document.addEventListener('base:lang', e => {
+
+    currentLanguage = e.detail;
+
+    updateTypeLabels();
 
 });
-
-
-/* FIX MAP SIZE */
-
-setTimeout(function() {
-
-    campusMap.invalidateSize();
-
-}, 300);
