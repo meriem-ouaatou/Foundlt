@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="fr" data-auth="out">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foundlt</title>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Plus+Jakarta+Sans:wght@500;600;700&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+ <link rel="stylesheet" href="Apropos.css" />
+</head>
+<body>
+
+<!-- Fond, navbar et footer : fournis par base.js -->
+
+<main class="about-page">
+
+    <!-- INTRO SECTION -->
+    <section class="about-hero">
+
+        <div class="about-hero-content">
+            <span class="about-label">QUI SOMMES-NOUS ?</span>
+
+            <h1>
+                Derrière chaque objet perdu,
+                <span>il y a une histoire.</span>
+            </h1>
+
+            <p>
+                Nous sommes trois étudiantes qui avons décidé de transformer
+                un problème quotidien à l'université en une solution simple,
+                organisée et utile pour tous.
+            </p>
+
+            <a href="#our-story" class="about-btn">
+                Découvrir notre histoire
+                <span>→</span>
+            </a>
+        </div>
+
+        <div class="about-hero-visual">
+            <div class="visual-circle circle-one"></div>
+            <div class="visual-circle circle-two"></div>
+
+            <div class="visual-card">
+                <span class="visual-icon">✦</span>
+                <h3>Lost?</h3>
+                <p>Don't worry, we're here to help!</p>
+                <div class="visual-line"></div>
+                <span class="visual-brand">FOUNDLETS</span>
+            </div>
+
+            <span class="floating-item item-one">⌕</span>
+            <span class="floating-item item-two">✧</span>
+            <span class="floating-item item-three">+</span>
+        </div>
+
+    </section>
+
+
+    <!-- OUR STORY -->
+    <section class="about-story" id="our-story">
+
+        <div class="section-heading">
+            <span class="about-label">NOTRE HISTOIRE</span>
+            <h2>Comment <span>tout a commencé</span> ?</h2>
+        </div>
+
+        <div class="story-box">
+
+            <div class="story-number">01</div>
+
+            <div class="story-content">
+                <h3>Une idée née d'un problème réel</h3>
+
+                <p>
+                    Tout a commencé par une observation simple :
+                    à l'université, les annonces concernant les objets
+                    perdus et trouvés sont souvent dispersées dans
+                    différents groupes WhatsApp.
+                </p>
+
+                <p>
+                    Les informations se mélangent, les publications
+                    deviennent difficiles à retrouver et certains objets
+                    ne retrouvent jamais leurs propriétaires.
+                </p>
+
+                <p>
+                    Nous avons alors imaginé une plateforme centralisée
+                    qui rassemble toutes ces annonces dans un seul endroit,
+                    de manière claire, simple et organisée.
+                </p>
+
+                <div class="story-highlight">
+                    <span>✦</span>
+                    Une petite idée pour créer une grande différence.
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- OUR OBJECTIVES -->
+    <section class="about-objectives">
+
+        <div class="section-heading">
+            <span class="about-label">NOTRE MISSION</span>
+            <h2>Ce que nous voulons <span>accomplir</span></h2>
+
+            <p>
+                Plus qu'une plateforme, nous voulons créer
+                un espace d'entraide au sein de notre université.
+            </p>
+        </div>
+
+        <div class="objectives-grid">
+
+            <article class="objective-card">
+                <div class="objective-icon">♡</div>
+                <h3>Solidarité</h3>
+                <p>
+                    Encourager les étudiants à s'entraider
+                    et à retrouver ensemble les objets perdus.
+                </p>
+                <span class="objective-number">01</span>
+            </article>
+
+            <article class="objective-card">
+                <div class="objective-icon">⌕</div>
+                <h3>Organisation</h3>
+                <p>
+                    Regrouper les annonces dans un espace unique,
+                    clair et facile à consulter.
+                </p>
+                <span class="objective-number">02</span>
+            </article>
+
+            <article class="objective-card">
+                <div class="objective-icon">✧</div>
+                <h3>Technologie utile</h3>
+                <p>
+                    Utiliser le numérique pour résoudre
+                    un problème concret de la vie universitaire.
+                </p>
+                <span class="objective-number">03</span>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- OUR TEAM -->
+    <section class="about-team">
+
+        <div class="section-heading">
+            <span class="about-label">RENCONTREZ L'ÉQUIPE</span>
+            <h2>Trois étudiantes, <span>une seule idée.</span></h2>
+
+            <p>
+                Derrière Foundlets, il y a une équipe motivée
+                par l'envie de créer quelque chose d'utile.
+            </p>
+        </div>
+
+
+        <div class="team-grid">
+
+            <!-- ASSIA -->
+            <article class="team-card team-card-one">
+
+                <div class="team-top">
+                    <span class="team-index">01 / TEAM</span>
+                    <span class="team-decoration">✧</span>
+                </div>
+
+                <div class="team-avatar">A</div>
+
+                <h3>Assia Essataa</h3>
+                <span class="team-role">Étudiante</span>
+
+                <div class="team-divider"></div>
+
+                <div class="team-info">
+                    <span>NIVEAU D'ÉTUDES</span>
+                    <p>À compléter</p>
+                </div>
+
+                <div class="team-info">
+                    <span>RESPONSABILITÉ</span>
+                    <p>À compléter</p>
+                </div>
+
+                <div class="team-actions">
+                    <a href="mailto:EMAIL_ASSIA_A_REMPLACER"
+                       class="team-link">
+                        ✉ Email académique
+                    </a>
+
+                    <a href="assia.html" class="team-page-link"
+                       aria-label="Page personnelle d'Assia">
+                        →
+                    </a>
+                </div>
+
+            </article>
+
+
+            <!-- DOUNIA -->
+            <article class="team-card team-card-two">
+
+                <div class="team-top">
+                    <span class="team-index">02 / TEAM</span>
+                    <span class="team-decoration">✧</span>
+                </div>
+
+                <div class="team-avatar">D</div>
+
+                <h3>Dounia ABOU EL KACEM</h3>
+                <span class="team-role">Étudiante</span>
+
+                <div class="team-divider"></div>
+
+                <div class="team-info">
+                    <span>NIVEAU D'ÉTUDES</span>
+                    <p>À compléter</p>
+                </div>
+
+                <div class="team-info">
+                    <span>RESPONSABILITÉ</span>
+                    <p>À compléter</p>
+                </div>
+
+                <div class="team-actions">
+                    <a href="mailto:EMAIL_DOUNIA_A_REMPLACER"
+                       class="team-link">
+                        ✉ Email académique
+                    </a>
+
+                    <a href="dounia.html" class="team-page-link"
+                       aria-label="Page personnelle de Dounia">
+                        →
+                    </a>
+                </div>
+
+            </article>
+
+
+            <!-- MARIAM -->
+            <article class="team-card team-card-three">
+
+                <div class="team-top">
+                    <span class="team-index">03 / TEAM</span>
+                    <span class="team-decoration">✧</span>
+                </div>
+
+                <div class="team-avatar">M</div>
+
+                <h3>Meriem OUAATOU</h3>
+                <span class="team-role">Étudiante</span>
+
+                <div class="team-divider"></div>
+
+                <div class="team-info">
+                    <span>NIVEAU D'ÉTUDES</span>
+                    <p>À compléter</p>
+                </div>
+
+                <div class="team-info">
+                    <span>RESPONSABILITÉ</span>
+                    <p>À compléter</p>
+                </div>
+
+                <div class="team-actions">
+                    <a href="mailto:EMAIL_MARIAM_A_REMPLACER"
+                       class="team-link">
+                        ✉ Email académique
+                    </a>
+
+                    <a href="mariam.html" class="team-page-link"
+                       aria-label="Page personnelle de Mariam">
+                        →
+                    </a>
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- FINAL MESSAGE -->
+    <section class="about-final">
+
+        <span class="final-star">✦</span>
+
+        <h2>
+            Ensemble, faisons de chaque objet perdu
+            une <span>histoire retrouvée.</span>
+        </h2>
+
+        <p>
+            Foundlets, une initiative étudiante pour une université
+            plus solidaire et organisée.
+        </p>
+
+        <a href="acceuil.html" class="about-btn final-btn">
+            Retour à l'accueil →
+        </a><br><br>
+
+    </section><br><br>
+<!-- FAQ Section -->
+<section class="faq-section" id="faq">
+    <div class="faq-container">
+
+        <div class="faq-header">
+            <span class="faq-subtitle">FAQ</span>
+            <h2>Questions fréquentes</h2>
+            <p>Vous avez des questions ? Nous avons les réponses !</p>
+        </div>
+
+        <div class="faq-list">
+
+            <details class="faq-item">
+                <summary>Comment publier un objet perdu ?</summary>
+                <p>
+                    Accédez à la page « Objets perdus », puis remplissez
+                    le formulaire avec les informations nécessaires.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Comment signaler un objet trouvé ?</summary>
+                <p>
+                    Rendez-vous dans la section « Objets trouvés »,
+                    ajoutez une description et indiquez le lieu où
+                    vous avez trouvé l'objet.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Comment récupérer mon objet perdu ?</summary>
+                <p>
+                    Si vous reconnaissez votre objet dans les annonces,
+                    vous pouvez contacter la personne qui l'a trouvé
+                    pour organiser sa récupération.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Est-ce que Foundlt est gratuit ?</summary>
+                <p>
+                    Oui, Foundlt est une plateforme gratuite destinée
+                    à faciliter les échanges entre les étudiants.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Dois-je utiliser mon adresse universitaire ?</summary>
+                <p>
+                    Oui, la connexion se fait avec votre adresse e-mail
+                    universitaire afin de réserver l'accès aux membres
+                    de la communauté universitaire.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Comment contacter l'équipe Foundlt ?</summary>
+                <p>
+                    Vous pouvez consulter la page « Contact » pour
+                    nous envoyer vos questions ou signaler un problème.
+                </p>
+            </details>
+
+        </div>
+    </div>
+</section>
+</main>
+
+<script src="base.js"></script>
+
+</body>
+</html>
+/*/* =================================
+   ABOUT PAGE - FOUNDLETS
+================================= */
+
+.about-page {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 35px 5% 70px;
+    color: var(--foreground, #1D1D1D);
+    overflow: hidden;
+}
+
+.about-page * {
+    box-sizing: border-box;
+}
+
+
+/* =================================
+   HERO SECTION
+================================= */
+
+.about-hero {
+    min-height: 430px;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 40px;
+    padding: 55px 25px;
+}
+
+.about-hero-content {
+    max-width: 650px;
+}
+
+.about-label {
+    display: inline-block;
+    color: var(--primary-orange, #D95D26);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.about-hero h1 {
+    font-size: clamp(34px, 5vw, 58px);
+    line-height: 1.15;
+    font-weight: 850;
+    margin: 0 0 22px;
+    letter-spacing: -1.5px;
+}
+
+.about-hero h1 span,
+.section-heading h2 span,
+.about-final h2 span {
+    color: var(--primary-found, #1D4E3E);
+}
+
+.about-hero-content > p {
+    color: var(--muted-foreground, #5f6670);
+    font-size: 16px;
+    line-height: 1.9;
+    max-width: 530px;
+    margin-bottom: 28px;
+}
+
+.about-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 23px;
+    background: var(--primary-found, #1D4E3E);
+    color: white;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    transition: 0.3s ease;
+}
+
+.about-btn:hover {
+    background: var(--primary-orange, #D95D26);
+    transform: translateY(-4px);
+}
+
+
+/* HERO VISUAL */
+
+.about-hero-visual {
+    min-height: 330px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.visual-circle {
+    position: absolute;
+    border-radius: 50%;
+}
+
+.circle-one {
+    width: 290px;
+    height: 290px;
+    background: rgba(29, 78, 62, 0.09);
+}
+
+.circle-two {
+    width: 220px;
+    height: 220px;
+    border: 2px dashed rgba(217, 93, 38, 0.35);
+}
+
+.visual-card {
+    position: relative;
+    z-index: 2;
+    width: 220px;
+    padding: 30px 22px;
+    background: var(--background, #F9F7F2);
+    border: 1px solid rgba(29, 78, 62, 0.15);
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 15px 45px rgba(29, 78, 62, 0.12);
+    transform: rotate(-4deg);
+}
+
+.visual-icon {
+    display: block;
+    font-size: 38px;
+    color: var(--primary-orange, #D95D26);
+}
+
+.visual-card h3 {
+    font-size: 30px;
+    color: var(--primary-found, #1D4E3E);
+    margin: 10px 0;
+}
+
+.visual-card p {
+    color: var(--muted-foreground, #5f6670);
+    font-size: 12px;
+}
+
+.visual-line {
+    width: 50px;
+    height: 3px;
+    margin: 20px auto;
+    background: var(--primary-orange, #D95D26);
+    border-radius: 5px;
+}
+
+.visual-brand {
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: var(--primary-found, #1D4E3E);
+}
+
+.floating-item {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--background, #F9F7F2);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    font-size: 25px;
+    color: var(--primary-orange, #D95D26);
+    z-index: 3;
+}
+
+.item-one {
+    top: 45px;
+    left: 15%;
+}
+
+.item-two {
+    right: 12%;
+    top: 70px;
+}
+
+.item-three {
+    bottom: 35px;
+    right: 17%;
+}
+
+
+/* =================================
+   SECTION HEADINGS
+================================= */
+
+.section-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 45px;
+}
+
+.section-heading h2 {
+    font-size: clamp(27px, 4vw, 39px);
+    margin: 0 0 15px;
+    font-weight: 850;
+}
+
+.section-heading > p {
+    color: var(--muted-foreground, #5f6670);
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+
+/* =================================
+   OUR STORY
+================================= */
+
+.about-story {
+    padding: 65px 0;
+}
+
+.story-box {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 25px;
+    padding: 40px;
+    background: var(--background, #F9F7F2);
+    border: 1px solid rgba(29, 78, 62, 0.13);
+    border-radius: 18px;
+    position: relative;
+    box-shadow: 0 10px 35px rgba(29, 78, 62, 0.05);
+}
+
+.story-number {
+    width: 70px;
+    height: 70px;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    background: var(--primary-found, #1D4E3E);
+    color: white;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.story-content h3 {
+    font-size: 23px;
+    margin: 0 0 18px;
+    color: var(--primary-found, #1D4E3E);
+}
+
+.story-content p {
+    color: var(--muted-foreground, #5f6670);
+    line-height: 1.9;
+    font-size: 14px;
+    margin-bottom: 13px;
+}
+
+.story-highlight {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: rgba(217, 93, 38, 0.08);
+    color: var(--primary-orange, #D95D26);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+/* =================================
+   OBJECTIVES
+================================= */
+
+.about-objectives {
+    padding: 65px 0;
+}
+
+.objectives-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.objective-card {
+    position: relative;
+    padding: 30px 25px;
+    min-height: 230px;
+    background: var(--background, #F9F7F2);
+    border: 1px solid rgba(29, 78, 62, 0.12);
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.3s ease;
+}
+
+.objective-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--primary-orange, #D95D26);
+    box-shadow: 0 15px 30px rgba(29, 78, 62, 0.08);
+}
+
+.objective-icon {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: rgba(29, 78, 62, 0.1);
+    color: var(--primary-found, #1D4E3E);
+    font-size: 26px;
+    margin-bottom: 22px;
+}
+
+.objective-card h3 {
+    font-size: 19px;
+    margin: 0 0 12px;
+    color: var(--primary-found, #1D4E3E);
+}
+
+.objective-card p {
+    font-size: 13px;
+    color: var(--muted-foreground, #5f6670);
+    line-height: 1.8;
+}
+
+.objective-number {
+    position: absolute;
+    right: 18px;
+    bottom: 8px;
+    font-size: 45px;
+    font-weight: 900;
+    color: rgba(29, 78, 62, 0.06);
+}
+
+
+/* =================================
+   TEAM SECTION
+================================= */
+
+.about-team {
+    padding: 75px 0;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    align-items: stretch;
+}
+
+.team-card {
+    position: relative;
+    padding: 27px 23px;
+    border-radius: 17px;
+    background: var(--background, #F9F7F2);
+    border: 1px solid rgba(29, 78, 62, 0.15);
+    transition: 0.35s ease;
+    overflow: hidden;
+}
+
+.team-card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 18px 40px rgba(29, 78, 62, 0.1);
+}
+
+.team-card-one {
+    border-top: 4px solid var(--primary-found, #1D4E3E);
+}
+
+.team-card-two {
+    border-top: 4px solid var(--primary-orange, #D95D26);
+}
+
+.team-card-three {
+    border-top: 4px solid var(--primary-found, #1D4E3E);
+}
+
+.team-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.team-index {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: var(--muted-foreground, #5f6670);
+}
+
+.team-decoration {
+    font-size: 23px;
+    color: var(--primary-orange, #D95D26);
+}
+
+.team-avatar {
+    width: 78px;
+    height: 78px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--primary-found, #1D4E3E);
+    color: white;
+    font-size: 31px;
+    font-weight: 800;
+    margin-bottom: 18px;
+    border: 5px solid rgba(29, 78, 62, 0.1);
+}
+
+.team-card-two .team-avatar {
+    background: var(--primary-orange, #D95D26);
+    border-color: rgba(217, 93, 38, 0.12);
+}
+
+.team-card h3 {
+    font-size: 19px;
+    margin: 0 0 7px;
+    color: var(--foreground, #1D1D1D);
+}
+
+.team-role {
+    color: var(--primary-orange, #D95D26);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.team-divider {
+    height: 1px;
+    background: rgba(29, 78, 62, 0.15);
+    margin: 22px 0;
+}
+
+.team-info {
+    margin-bottom: 17px;
+}
+
+.team-info > span {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--muted-foreground, #5f6670);
+}
+
+.team-info p {
+    font-size: 13px;
+    margin: 7px 0 0;
+    font-weight: 600;
+    color: var(--primary-found, #1D4E3E);
+}
+
+.team-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 25px;
+    padding-top: 17px;
+    border-top: 1px solid rgba(29, 78, 62, 0.12);
+}
+
+.team-link {
+    color: var(--primary-found, #1D4E3E);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.team-link:hover {
+    color: var(--primary-orange, #D95D26);
+}
+
+.team-page-link {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    background: var(--primary-found, #1D4E3E);
+    color: white;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 20px;
+    transition: 0.3s;
+}
+
+.team-page-link:hover {
+    background: var(--primary-orange, #D95D26);
+    transform: translateX(4px);
+}
+
+
+/* =================================
+   FINAL SECTION
+================================= */
+
+.about-final {
+    position: relative;
+    text-align: center;
+    padding: 65px 25px;
+    margin-top: 45px;
+    border-radius: 20px;
+    background: rgba(29, 78, 62, 0.08);
+    border: 1px solid rgba(29, 78, 62, 0.12);
+}
+
+.final-star {
+    font-size: 30px;
+    color: var(--primary-orange, #D95D26);
+}
+
+.about-final h2 {
+    max-width: 700px;
+    margin: 15px auto;
+    font-size: clamp(25px, 4vw, 37px);
+    line-height: 1.4;
+}
+
+.about-final > p {
+    color: var(--muted-foreground, #5f6670);
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.final-btn {
+    margin-top: 5px;
+}
+
+
+/* =================================
+   DARK MODE
+================================= */
+
+html.dark .about-page .story-box,
+html.dark .about-page .objective-card,
+html.dark .about-page .team-card,
+html.dark .about-page .visual-card {
+    background: var(--nav-bg, #202a26);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+html.dark .about-page .team-card h3 {
+    color: var(--foreground, #fff);
+}
+
+html.dark .about-page .about-final {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+html.dark .about-page .visual-card p,
+html.dark .about-page .story-content p,
+html.dark .about-page .objective-card p,
+html.dark .about-page .team-info > span {
+    color: var(--muted-foreground, #b5b5b5);
+}
+
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 850px) {
+
+    .about-hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 35px 10px;
+    }
+
+    .about-hero-content {
+        margin: auto;
+    }
+
+    .about-hero-content > p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .about-hero-visual {
+        min-height: 300px;
+    }
+
+    .objectives-grid,
+    .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .story-box {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    .about-page {
+        padding: 20px 17px 45px;
+    }
+
+    .about-hero h1 {
+        font-size: 35px;
+    }
+
+    .objectives-grid,
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .story-box {
+        padding: 25px 20px;
+    }
+
+    .story-content h3 {
+        font-size: 20px;
+    }
+
+    .section-heading {
+        margin-bottom: 30px;
+    }
+
+    .about-story,
+    .about-objectives,
+    .about-team {
+        padding: 45px 0;
+    }
+
+    .about-final {
+        padding: 45px 20px;
+    }
+
+}
+/* FAQ Section */
+.faq-section {
+    padding: 70px 20px;
+    background: var(--background);
+}
+.faq-item {
+    border-radius: 20px;
+}
+.faq-container {
+    max-width: 850px;
+    margin: auto;
+}
+
+.faq-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.faq-subtitle {
+    color: var(--primary-orange);
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.faq-header h2 {
+    font-size: 32px;
+    color: var(--primary-found);
+    margin: 10px 0;
+}
+
+.faq-header p {
+    color: var(--muted-foreground);
+}
+
+.faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.faq-item {
+    background: white;
+    border: 1px solid #e8e5df;
+    border-radius: 12px;
+    padding: 18px 22px;
+    transition: 0.3s ease;
+    
+    border-radius: 20px;
+
+}
+
+.faq-item[open] {
+    border-color: var(--primary-found);
+}
+
+.faq-item summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--primary-found);
+    list-style: none;
+    position: relative;
+    padding-right: 25px;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary::after {
+    content: "+";
+    position: absolute;
+    right: 0;
+    color: var(--primary-orange);
+    font-size: 22px;
+    top: -5px;
+}
+
+.faq-item[open] summary::after {
+    content: "−";
+    
+}
+
+.faq-item p {
+    color: var(--muted-foreground);
+    line-height: 1.7;
+    margin-top: 15px;
+}
+.faq-container {
+    background: white;
+    border-radius: 25px;
+    padding: 30px;
+    overflow: hidden;
+}
+
+.faq-list {
+    border-radius: 25px;
+    overflow: hidden;
+}
+.faq-container {
+    background: white;
+    border-radius: 25px;
+    padding: 30px;
+    overflow: hidden;
+}
+
+.faq-list {
+    border-radius: 25px;
+    overflow: hidden;
+}
+.faq-section {
+    border-radius: 35px;
+    overflow: hidden;
+}
+// ==========================================
+// FOUNDLT - JAVASCRIPT COMMUN
+// ==========================================
+
+// 1. Fonction raccourcie
+const $ = id => document.getElementById(id);
+
+
+// ==========================================
+// 2. NAVIGATION ENTRE LES PAGES
+// ==========================================
+
+// أسماء ملفات الصفحات
+const pageLinks = {
+  home: "home.html",
+  lost: "objets-perdus.html",
+  found: "objets-trouves.html",
+  contact: "contact.html",
+  about: "apropos.html"
+};
+
+// تحديد الصفحة الحالية
+const currentPage = window.location.pathname.split("/").pop() || "home.html";
+
+// إبراز الرابط الخاص بالصفحة الحالية
+document.querySelectorAll(".main-nav a, .mobile-menu a").forEach(link => {
+  const href = link.getAttribute("href");
+
+  if (href === currentPage) {
+    link.classList.add("active");
+  } else {
+    link.classList.remove("active");
+  }
+});
+
+// إغلاق القائمة عند الضغط على رابط
+document.querySelectorAll(".mobile-menu a").forEach(link => {
+  link.addEventListener("click", () => {
+    $("mobile-menu")?.classList.add("hidden");
+  });
+});
+
+// ربط الشعار بالصفحة الرئيسية
+if ($("logo-home")) {
+  $("logo-home").href = pageLinks.home;
+}
+
+
+// ==========================================
+// 3. GESTION DES MENUS
+// ==========================================
+
+const popups = [
+  "lang-menu",
+  "profile-panel",
+  "profile-menu",
+  "notif-popover"
+];
+
+function closeAll(except = null) {
+  popups.forEach(id => {
+    if (id !== except && $(id)) {
+      $(id).classList.add("hidden");
+    }
+  });
+
+  ["profile-trigger", "profile-trigger-in"].forEach(id => {
+    $(id)?.classList.remove("open");
+  });
+}
+
+function toggle(id) {
+  const element = $(id);
+
+  if (!element) return;
+
+  const open = element.classList.contains("hidden");
+
+  closeAll(id);
+  element.classList.toggle("hidden", !open);
+
+  const trigger = {
+    "profile-panel": "profile-trigger",
+    "profile-menu": "profile-trigger-in"
+  }[id];
+
+  if (trigger) {
+    $(trigger)?.classList.toggle("open", open);
+  }
+}
+
+
+// ==========================================
+// 4. MENU MOBILE
+// ==========================================
+
+if ($("mobile-burger")) {
+  $("mobile-burger").addEventListener("click", () => {
+    $("mobile-menu")?.classList.toggle("hidden");
+  });
+}
+
+
+// ==========================================
+// 5. MODE SOMBRE / CLAIR
+// ==========================================
+
+if ($("theme-toggle")) {
+  $("theme-toggle").addEventListener("click", () => {
+    document.documentElement.classList.toggle("dark");
+
+    const darkMode = document.documentElement.classList.contains("dark");
+
+    localStorage.setItem("foundlt-theme", darkMode ? "dark" : "light");
+  });
+}
+
+// استرجاع الوضع المختار سابقاً
+const savedTheme = localStorage.getItem("foundlt-theme");
+
+if (savedTheme === "dark") {
+  document.documentElement.classList.add("dark");
+} else {
+  document.documentElement.classList.remove("dark");
+}
+
+
+// ==========================================
+// 6. CHANGEMENT DE LANGUE
+// ==========================================
+
+const T = {
+  fr: {
+    "nav-home": "Accueil",
+    "nav-lost": "Objets perdus",
+    "nav-found": "Objets trouvés",
+    "nav-contact": "Contact",
+    "nav-publish": "Déclarer",
+
+    "login": "Se connecter",
+    "signup": "Créer un compte",
+
+    "f-nav": "Navigation",
+    "f-home": "Accueil",
+    "f-lost": "Objets perdus",
+    "f-found": "Objets trouvés",
+    "f-declare": "Déclarer un objet",
+    "f-res": "Ressources",
+    "f-about": "À propos",
+    "f-contact": "Contact",
+    "f-how": "Comment ça marche",
+    "f-faq": "FAQ",
+
+    "f-love": "Vous aimez l’idée ?",
+    "f-spread": "Faites passer le mot !",
+    "f-like": "Aimez, abonnez-vous et partagez nos réseaux sociaux",
+
+    "f-find": "Une trouvaille ?",
+    "f-findtxt": "Vous avez mis la main sur un objet oublié dans un amphi ou la bibliothèque ?",
+    "f-report": "Signaler un objet",
+
+    "f-copy": "© 2026 Foundlt - Faculté des Sciences Semlalia Marrakech. Tous droits réservés.",
+
+    "myads": "Mes annonces",
+    "logout": "Déconnexion",
+    "notifs": "Notifications",
+    "markall": "Tout lire"
+  },
+
+  ar: {
+    "nav-home": "الرئيسية",
+    "nav-lost": "الأشياء المفقودة",
+    "nav-found": "الأشياء الموجودة",
+    "nav-contact": "اتصل بنا",
+    "nav-publish": "أعلن",
+
+    "login": "تسجيل الدخول",
+    "signup": "إنشاء حساب",
+
+    "f-nav": "التنقل",
+    "f-home": "الرئيسية",
+    "f-lost": "الأشياء المفقودة",
+    "f-found": "الأشياء الموجودة",
+    "f-declare": "التصريح بشيء",
+    "f-res": "الموارد",
+    "f-about": "حول",
+    "f-contact": "اتصل بنا",
+    "f-how": "كيف يعمل",
+    "f-faq": "الأسئلة الشائعة",
+
+    "f-love": "أعجبتك الفكرة؟",
+    "f-spread": "انشر الخبر!",
+    "f-like": "أعجب بصفحاتنا واشترك وشارك على مواقع التواصل",
+
+    "f-find": "وجدت شيئاً؟",
+    "f-findtxt": "هل عثرت على شيء منسي في مدرج أو في المكتبة؟",
+    "f-report": "التصريح بشيء",
+
+    "f-copy": "© 2026 Foundlt - كلية العلوم السملالية مراكش. جميع الحقوق محفوظة.",
+
+    "myads": "إعلاناتي",
+    "logout": "تسجيل الخروج",
+    "notifs": "الإشعارات",
+    "markall": "قراءة الكل"
+  }
+};
+
+
+// تطبيق اللغة المختارة
+function setLanguage(language) {
+
+  if (!T[language]) return;
+
+  document.documentElement.lang = language;
+
+  document.documentElement.dir =
+    language === "ar" ? "rtl" : "ltr";
+
+  if ($("current-lang-text")) {
+    $("current-lang-text").textContent = language.toUpperCase();
+  }
+
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+
+    const key = element.dataset.i18n;
+
+    if (T[language][key] !== undefined) {
+      element.textContent = T[language][key];
+    }
+
+  });
+
+  localStorage.setItem("foundlt-language", language);
+
+  renderNotifs();
+  closeAll();
+}
+
+
+// زر اللغة
+if ($("lang-btn")) {
+  $("lang-btn").addEventListener("click", () => {
+    toggle("lang-menu");
+  });
+}
+
+// اختيار اللغة
+document.querySelectorAll("[data-lang]").forEach(button => {
+
+  button.addEventListener("click", () => {
+    setLanguage(button.dataset.lang);
+  });
+
+});
+
+// استرجاع اللغة السابقة
+const savedLanguage = localStorage.getItem("foundlt-language") || "fr";
+
+setLanguage(savedLanguage);
+
+
+// ==========================================
+// 7. GESTION DU PROFIL
+// ==========================================
+
+if ($("profile-trigger")) {
+  $("profile-trigger").addEventListener("click", () => {
+    toggle("profile-panel");
+  });
+}
+
+if ($("profile-trigger-in")) {
+  $("profile-trigger-in").addEventListener("click", () => {
+    toggle("profile-menu");
+  });
+}
+
+
+// ==========================================
+// 8. GESTION DES NOTIFICATIONS
+// ==========================================
+
+const notifs = [
+  {
+    text: "Quelqu’un a trouvé votre objet : clés",
+    read: false
+  },
+  {
+    text: "Votre annonce a été publiée",
+    read: true
+  }
+];
+
+function renderNotifs() {
+
+  if (!$("notif-list")) return;
+
+  const loggedIn =
+    document.documentElement.dataset.auth === "in";
+
+  if ($("mark-all-read")) {
+    $("mark-all-read").classList.toggle("hidden", !loggedIn);
+  }
+
+  if (!loggedIn) {
+
+    const message =
+      document.documentElement.lang === "ar"
+        ? "سجّل الدخول لعرض إشعاراتك."
+        : "Connectez-vous pour voir vos notifications.";
+
+    $("notif-list").innerHTML =
+      `<div class="notif-item">${message}</div>`;
+
+    return;
+  }
+
+  $("notif-list").innerHTML = notifs.map(notification => `
+    <div class="notif-item ${notification.read ? "" : "unread"}">
+      ${notification.text}
+    </div>
+  `).join("");
+
+}
+
+
+// زر الإشعارات
+if ($("notif-trigger")) {
+  $("notif-trigger").addEventListener("click", () => {
+    toggle("notif-popover");
+  });
+}
+
+// قراءة جميع الإشعارات
+if ($("mark-all-read")) {
+
+  $("mark-all-read").addEventListener("click", () => {
+
+    notifs.forEach(notification => {
+      notification.read = true;
+    });
+
+    renderNotifs();
+
+  });
+
+}
+
+
+// ==========================================
+// 9. AUTHENTIFICATION
+// ==========================================
+
+function setAuth(status) {
+
+  document.documentElement.dataset.auth = status;
+
+  localStorage.setItem("foundlt-auth", status);
+
+  renderNotifs();
+  closeAll();
+
+}
+
+// استرجاع حالة تسجيل الدخول
+const savedAuth = localStorage.getItem("foundlt-auth");
+
+if (savedAuth === "in" || savedAuth === "out") {
+  document.documentElement.dataset.auth = savedAuth;
+} else {
+  document.documentElement.dataset.auth = "out";
+}
+
+
+// تسجيل الدخول التجريبي
+// ملاحظة: هذا مجرد اختبار وليس تسجيل دخول حقيقي
+
+if ($("demo-login")) {
+
+  $("demo-login").addEventListener("click", event => {
+
+    event.preventDefault();
+
+    setAuth("in");
+
+  });
+
+}
+
+
+// تسجيل الخروج
+if ($("logout-btn")) {
+
+  $("logout-btn").addEventListener("click", () => {
+
+    setAuth("out");
+
+  });
+
+}
+
+
+// Mes annonces
+if ($("goto-dashboard")) {
+
+  $("goto-dashboard").addEventListener("click", () => {
+
+    alert("Aller à Mes annonces");
+
+    closeAll();
+
+  });
+
+}
+
+
+// ==========================================
+// 10. FERMER LES MENUS EN CLIQUANT À L'EXTÉRIEUR
+// ==========================================
+
+document.addEventListener("click", event => {
+
+  if (!event.target.closest(
+    ".lang-wrapper, .profile-wrapper, .notification-wrapper"
+  )) {
+
+    closeAll();
+
+  }
+
+});
+
+
+// ==========================================
+// 11. INITIALISATION
+// ==========================================
+
+renderNotifs();
+<header class="nav-glass">
+ 
+    <a class="logo" id="logo-home" aria-label="Foundlt">F<svg class="lens" viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="20" cy="20" r="14.5" fill="none" stroke="#D95D26" stroke-width="5"/>
+      <path d="M12.5 17.5a8.5 8.5 0 0 1 6-5" fill="none" stroke="#D95D26" stroke-width="2.6" stroke-linecap="round" opacity=".55"/>
+      <line class="handle" x1="31" y1="31" x2="43" y2="43" stroke-width="6.5" stroke-linecap="round"/>
+    </svg>und<span class="it">lt</span></a>
+ 
+    
+ 
+    <div class="header-actions">
+      <button class="icon-button" id="theme-toggle" title="Thème" aria-label="Thème">
+        <svg id="theme-icon" width="18" height="18" viewBox="0 0 20 20" fill="currentColor"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
+      </button>
+ 
+      <div class="lang-wrapper">
+        <button class="lang-btn" id="lang-btn" type="button">
+          <span id="current-lang-text">FR</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" opacity=".7"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="pop lang-menu hidden" id="lang-menu">
+          <button class="menu-item" data-lang="fr">Français</button>
+          <button class="menu-item" data-lang="ar">العربية</button>
+        </div>
+      </div>
+ 
+ 
+      
+  </header>

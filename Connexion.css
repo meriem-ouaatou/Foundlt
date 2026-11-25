@@ -1,171 +1,477 @@
-/* Connexion.css — style propre à la page Connexion.
-   Fond, navbar, footer : voir base.js */
- 
-/* FORMULAIRE CENTRE */
- 
-.form-center {
-    min-height: 75vh;
+/* =====================================
+   AUTH MAIN
+===================================== */
+
+.auth-main {
+    width: 100%;
+    min-height: 65vh;
+    padding: 45px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    background: transparent;
+    font-family: Arial, sans-serif;
+}
+
+.auth-section {
+    width: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 35px 15px;
 }
- 
-.auth-card {
+
+.auth-section[hidden],
+.message-box[hidden] {
+    display: none !important;
+}
+
+
+/* =====================================
+   ANIMATION
+===================================== */
+
+.auth-section:not([hidden]) .auth-container {
+    animation: appear 0.55s ease both;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =====================================
+   AUTH CONTAINER
+===================================== */
+
+.auth-container {
     width: 100%;
-    max-width: 460px;
-    padding: 38px;
- 
-    background: rgba(255,255,255,0.72);
-    backdrop-filter: blur(15px);
- 
-    border: 1px solid rgba(255,255,255,0.9);
-    border-radius: 25px;
- 
-    box-shadow: 0 12px 40px rgba(16,75,45,0.12);
- 
+    max-width: 440px;
+    padding: 35px;
+    box-sizing: border-box;
+
+    background: #FAF7F0;
+    border: 1px solid rgba(22, 59, 48, 0.15);
+    border-radius: 20px;
+
+    box-shadow: 0 8px 30px rgba(22, 59, 48, 0.07);
+
     text-align: center;
 }
- 
-.form-icon {
-    font-size: 40px;
-    margin-bottom: 12px;
+
+.register-container {
+    max-width: 470px;
 }
- 
-.auth-card h2 {
-    color: #104b2d;
-    font-family: Georgia, serif;
-    font-size: 32px;
-    margin-bottom: 10px;
+
+
+/* =====================================
+   WELCOME
+===================================== */
+
+.welcome-container {
+    padding: 45px 35px;
 }
- 
-.auth-card > p {
-    color: #777d75;
-    font-size: 14px;
-    margin-bottom: 25px;
-}
- 
-.auth-card form {
-    text-align: left;
-}
- 
-.auth-card label {
-    display: block;
-    margin: 15px 0 8px;
-    color: #104b2d;
-    font-weight: 600;
-    font-size: 14px;
-}
- 
-.auth-card input {
-    width: 100%;
-    padding: 14px;
-    border: 1px solid #d5d3c5;
-    border-radius: 12px;
-    background: rgba(255,255,255,0.7);
-    outline: none;
-}
- 
-.auth-card input:focus {
-    border-color: #246b45;
-    box-shadow: 0 0 0 3px rgba(36,107,69,0.10);
-}
- 
-.password-field {
+
+.welcome-icon,
+.heading-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 20px;
+
     display: flex;
-    position: relative;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 50%;
+    background: rgba(22, 59, 48, 0.09);
+
+    color: #163B30;
+    font-size: 25px;
+
+    animation: floatIcon 3s ease-in-out infinite;
 }
- 
-.password-field input {
-    padding-right: 45px;
+
+@keyframes floatIcon {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
 }
- 
-.password-field button {
-    position: absolute;
-    right: 12px;
-    top: 10px;
-    border: none;
-    background: transparent;
-    cursor: pointer;
+
+.welcome-container h1 {
+    color: #163B30;
+    font-size: 30px;
+    margin-bottom: 15px;
 }
- 
-.forgot {
-    display: block;
-    text-align: right;
-    margin: 12px 0 20px;
-    color: #246b45;
-    font-size: 13px;
+
+.auth-description {
+    color: #777;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 30px;
 }
- 
-.submit-btn {
+
+.welcome-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+
+/* =====================================
+   TITLES
+===================================== */
+
+.auth-heading {
+    margin-bottom: 28px;
+}
+
+.auth-heading .heading-icon {
+    width: 55px;
+    height: 55px;
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.auth-heading h2 {
+    color: #163B30;
+    font-size: 24px;
+    margin: 0 0 10px;
+}
+
+.auth-heading p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+
+/* =====================================
+   BUTTONS
+===================================== */
+
+.primary-btn,
+.secondary-btn {
     width: 100%;
-    padding: 15px;
-    border: none;
-    border-radius: 12px;
-    background: #104b2d;
-    color: white;
-    font-size: 16px;
+    min-height: 48px;
+    padding: 13px 18px;
+
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: 600;
+
     cursor: pointer;
-    transition: 0.3s;
+    transition: all 0.3s ease;
 }
- 
-.submit-btn:hover {
-    background: #df9550;
+
+.primary-btn {
+    background: #163B30;
+    color: white;
+    border: 1px solid #163B30;
+}
+
+.primary-btn:hover {
+    background: #D95D26;
+    border-color: #D95D26;
     transform: translateY(-2px);
 }
- 
-.form-divider {
+
+.primary-btn i,
+.secondary-btn i {
+    margin-right: 8px;
+}
+
+.secondary-btn {
+    background: transparent;
+    color: #163B30;
+    border: 1.5px solid #163B30;
+}
+
+.secondary-btn:hover {
+    background: #163B30;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.submit-btn {
+    margin-top: 10px;
+}
+
+
+/* =====================================
+   FORM GROUPS
+===================================== */
+
+.form-group {
+    text-align: left;
+    margin-bottom: 19px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+
+    color: #163B30;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.input-wrapper {
+    position: relative;
     display: flex;
     align-items: center;
-    gap: 15px;
-    margin: 22px 0;
-    color: #777;
 }
- 
-.form-divider::before,
-.form-divider::after {
+
+.input-icon {
+    position: absolute;
+    left: 15px;
+    color: #163B30;
+    font-size: 15px;
+    pointer-events: none;
+}
+
+.input-wrapper input,
+.input-wrapper select {
+    width: 100%;
+    height: 49px;
+
+    padding: 0 43px;
+    box-sizing: border-box;
+
+    background: white;
+    border: 1px solid #D8D8D2;
+    border-radius: 11px;
+
+    color: #333;
+    font-size: 14px;
+    outline: none;
+
+    transition: all 0.3s ease;
+}
+
+.input-wrapper input::placeholder {
+    color: #aaa;
+}
+
+.input-wrapper input:focus,
+.input-wrapper select:focus {
+    border-color: #163B30;
+    box-shadow: 0 0 0 3px rgba(22, 59, 48, 0.08);
+}
+
+
+/* =====================================
+   PASSWORD EYE
+===================================== */
+
+.toggle-password {
+    position: absolute;
+    right: 13px;
+
+    border: none;
+    background: transparent;
+
+    color: #888;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.toggle-password:hover {
+    color: #163B30;
+}
+
+
+/* =====================================
+   FORM OPTIONS
+===================================== */
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+
+    margin: 5px 0 20px;
+    font-size: 12px;
+}
+
+.remember-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #555;
+}
+
+.remember-label input {
+    accent-color: #163B30;
+}
+
+.form-options a,
+.switch-text a {
+    color: #D95D26;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.form-options a:hover,
+.switch-text a:hover {
+    text-decoration: underline;
+}
+
+
+/* =====================================
+   DIVIDER
+===================================== */
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin: 23px 0;
+
+    color: #999;
+    font-size: 12px;
+}
+
+.divider::before,
+.divider::after {
     content: "";
     flex: 1;
     height: 1px;
-    background: #d5d3c5;
+    background: #DDD;
 }
- 
+
+
+/* =====================================
+   GOOGLE BUTTON
+===================================== */
+
 .google-btn {
     width: 100%;
-    padding: 13px;
-    border: 1px solid #d5d3c5;
-    border-radius: 12px;
-    background: transparent;
+    min-height: 47px;
+
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 12px;
-    cursor: pointer;
+
+    background: white;
+    border: 1px solid #D8D8D2;
+    border-radius: 30px;
+
+    color: #333;
     font-size: 14px;
-}
- 
-.google-btn img {
-    width: 21px;
-}
- 
-.google-btn:hover {
-    background: #f5dfc5;
-}
- 
-.switch-account {
-    margin-top: 23px;
-    font-size: 13px;
-    color: #777;
-}
- 
-.switch-account button {
-    border: none;
-    background: none;
-    color: #246b45;
-    font-weight: bold;
+    font-weight: 600;
+
     cursor: pointer;
+    transition: 0.3s;
 }
- 
-.hidden {
-    display: none !important;
+
+.google-btn i {
+    color: #DB4437;
+    font-size: 18px;
+}
+
+.google-btn:hover {
+    background: #F2F2F2;
+    transform: translateY(-2px);
+}
+
+
+/* =====================================
+   SWITCH TEXT
+===================================== */
+
+.switch-text {
+    margin: 24px 0 12px;
+    color: #777;
+    font-size: 13px;
+}
+
+
+/* =====================================
+   BACK BUTTON
+===================================== */
+
+.back-btn {
+    margin-top: 10px;
+    padding: 9px 18px;
+
+    background: transparent;
+    border: none;
+
+    color: #163B30;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.back-btn i {
+    margin-right: 6px;
+}
+
+.back-btn:hover {
+    color: #D95D26;
+}
+
+
+/* =====================================
+   MESSAGE
+===================================== */
+
+.message-box {
+    width: 100%;
+    max-width: 440px;
+    margin-top: 18px;
+    padding: 13px;
+
+    box-sizing: border-box;
+    border-radius: 10px;
+
+    text-align: center;
+    font-size: 13px;
+
+    animation: appear 0.3s ease;
+}
+
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 500px) {
+
+    .auth-main {
+        padding: 25px 12px;
+    }
+
+    .auth-container {
+        padding: 27px 19px;
+    }
+
+    .welcome-container h1 {
+        font-size: 24px;
+    }
+
+    .auth-heading h2 {
+        font-size: 21px;
+    }
+
+    .form-options {
+        flex-wrap: wrap;
+    }
 }
