@@ -484,4 +484,11 @@ html[dir="rtl"] .form-footer {
         height: 280px;
     }
 
+}#campus-map {
+    width: 100%;
+    height: 400px;
+    min-height: 400px;
+    display: block;
+    position: relative;
+    z-index: 1;
 }
