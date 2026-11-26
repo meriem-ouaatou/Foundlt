@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -8,19 +7,7 @@
   <meta name="description" content="FoundIt — Portail Objets Trouvés et Perdus de la faculté. Recherchez, filtrez et retrouvez vos objets perdus sur le campus.">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            forest: '#15803d',
-            forestDark: '#166534',
-            ember: '#f97316',
-            cream: '#f8f7f4',
-          },
-          fontFamily: { inter: ['Inter','system-ui','sans-serif'] }
-        }
-      }
-    }
+    tailwind.config = { theme: { extend: { colors: { forest: '#15803d', forestDark: '#166534', ember: '#f97316', cream: '#f8f7f4' }, fontFamily: { inter: ['Inter','system-ui','sans-serif'] } } } }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,7 +17,6 @@
 </head>
 <body class="font-inter">
   <a href="#results-grid" class="skip-link">Aller aux résultats</a>
-  <!-- Topbar -->
   <header class="topbar">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 gap-4">
@@ -45,11 +31,11 @@
           <a href="#" class="nav-link">Comment ça marche</a>
         </nav>
         <div class="flex items-center gap-2">
-          <button id="mobile-filter-btn" class="btn-outline md:hidden" aria-haspopup="dialog" aria-controls="filters-sidebar">
-            <i data-lucide="sliders-horizontal" class="w-4 h-4"></i> Filtres
+          <button id="mobile-filter-btn" type="button" class="btn-outline md:hidden" aria-haspopup="dialog" aria-controls="filters-sidebar">
+            <i data-lucide="sliders-horizontal" class="w-4 h-4" aria-hidden="true"></i> Filtres
           </button>
-          <button class="btn-primary hidden sm:inline-flex">
-            <i data-lucide="plus-circle" class="w-4 h-4"></i> Déclarer un objet
+          <button type="button" class="btn-primary hidden sm:inline-flex">
+            <i data-lucide="plus-circle" class="w-4 h-4" aria-hidden="true"></i> Déclarer un objet
           </button>
         </div>
       </div>
@@ -57,178 +43,159 @@
   </header>
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="py-8 md:py-10 lg:py-12">
-      <!-- Hero premium WOW -->
-      <section class="hero-premium" aria-label="Présentation FoundIt">
-        <div class="hero-glow glow-orange" aria-hidden="true"></div>
-        <div class="hero-glow glow-cream" aria-hidden="true"></div>
-        <div class="hero-dots" aria-hidden="true"></div>
-        <div class="hero-inner">
-          <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 relative z-[1]">
-            <div class="max-w-2xl hero-fade">
-              <p class="eyebrow-glass"><span class="pulse-dot-light" aria-hidden="true"></span> Catalogue en direct — Faculté</p>
-              <p class="hero-title" aria-hidden="true">Objets Trouvés <span class="hero-accent">&amp; Perdus</span></p>
-              <p class="hero-subtitle">Le portail officiel de la faculté pour retrouver vos affaires : explorez les découvertes du campus déclarées par la communauté et réclamez en toute sécurité.</p>
-            </div>
-            <div class="hero-badges hero-fade-d">
-              <span class="glass-badge">
-                <span class="glass-icon"><i data-lucide="shield-check" class="w-4 h-4"></i></span>
-                <span class="text-left leading-tight"><span class="block font-bold text-white text-[13px]">Vérifié par FoundIt</span><span class="block text-white/60 text-xs font-medium">Bureau campus</span></span>
-              </span>
-              <span class="glass-badge">
-                <span class="glass-icon amber"><i data-lucide="map-pin" class="w-4 h-4"></i></span>
-                <span class="text-left leading-tight"><span class="block font-bold text-white text-[13px]">12 lieux</span><span class="block text-white/60 text-xs font-medium">couverts</span></span>
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
-      <div class="search-float" role="search">
+      <div class="search-float" role="search" hidden aria-hidden="true">
         <div class="search-shell-float">
           <div class="search-row">
             <div class="search-field">
-              <i data-lucide="search" class="w-5 h-5 shrink-0 text-neutral-400"></i>
+              <i data-lucide="search" class="w-5 h-5 shrink-0 text-neutral-400" aria-hidden="true"></i>
               <label for="search-input" class="sr-only">Rechercher un objet</label>
-              <input id="search-input" type="search" placeholder="Rechercher : Amphi A, bibliothèque, clés, sac…" autocomplete="off" aria-describedby="result-count">
+              <input id="search-input" type="search" placeholder="Rechercher : Amphi A, bibliothèque, clés, sac…" autocomplete="off" aria-describedby="result-count" tabindex="-1">
             </div>
             <div class="hidden md:flex search-divider" aria-hidden="true"></div>
             <div class="search-city">
-              <i data-lucide="map-pin" class="w-4 h-4 text-neutral-400"></i>
+              <i data-lucide="map-pin" class="w-4 h-4 text-neutral-400" aria-hidden="true"></i>
               <label for="header-city" class="sr-only">Lieu à la faculté</label>
-              <select id="header-city" aria-label="Filtrer par lieu à la faculté">
-                <option value="">Tous les lieux</option>
-              </select>
+              <select id="header-city" aria-label="Filtrer par lieu à la faculté" tabindex="-1"><option value="">Tous les lieux</option></select>
             </div>
-            <button id="search-btn" class="btn-primary search-btn"><i data-lucide="search" class="w-4 h-4"></i> Rechercher</button>
+            <button id="search-btn" type="button" class="btn-primary search-btn" tabindex="-1"><i data-lucide="search" class="w-4 h-4" aria-hidden="true"></i> Rechercher</button>
           </div>
           <div class="flex flex-wrap items-center gap-2 mt-3" aria-label="Recherches populaires">
             <span class="text-xs font-medium text-neutral-500">Populaire :</span>
-            <button class="chip" data-quick="Amphi">Amphi</button>
-            <button class="chip" data-quick="clés">Clés</button>
-            <button class="chip" data-quick="Bibliothèque">Bibliothèque</button>
-            <button class="chip" data-quick="Cafétéria">Cafétéria</button>
-            <button class="chip" data-quick="montre">Montre</button>
+            <button type="button" class="chip" data-quick="Amphi" tabindex="-1">Amphi</button>
+            <button type="button" class="chip" data-quick="clés" tabindex="-1">Clés</button>
+            <button type="button" class="chip" data-quick="Bibliothèque" tabindex="-1">Bibliothèque</button>
+            <button type="button" class="chip" data-quick="Cafétéria" tabindex="-1">Cafétéria</button>
+            <button type="button" class="chip" data-quick="montre" tabindex="-1">Montre</button>
           </div>
         </div>
       </div>
-      <!-- Barre-titre premium unifiée Trouvés / Perdus -->
       <section class="title-bar" aria-labelledby="page-title">
         <div class="title-dots" aria-hidden="true"></div>
-        <div class="title-glow" aria-hidden="true"></div>
-        <div class="title-left">
-          <h1 id="page-title" class="title-h1">Objets Trouvés</h1>
-          <span class="title-pill" aria-live="polite"><span class="title-dot" aria-hidden="true"></span><span id="hero-count">12 résultats</span></span>
+        <div class="title-main">
+          <nav class="title-breadcrumb" aria-label="Fil d'Ariane">
+            <a href="#" class="crumb-link">Accueil</a>
+            <span class="crumb-sep" aria-hidden="true">&gt;</span>
+            <span id="breadcrumb-current" class="crumb-current" aria-current="page">Objets Trouvés</span>
+          </nav>
+          <div class="title-row">
+            <div class="title-left">
+              <h1 id="page-title" class="title-h1" tabindex="-1">Objets Trouvés</h1>
+              <span class="title-pill" aria-live="polite" aria-atomic="true"><span class="title-dot" aria-hidden="true"></span><span id="hero-count">12 résultats</span></span>
+            </div>
+            <div id="mode-tabs" class="title-toggle" role="tablist" aria-label="Basculer entre objets trouvés et perdus">
+              <button id="tab-lost" type="button" class="mode-tab" role="tab" aria-selected="false" aria-controls="results-grid" data-mode="lost" tabindex="0">
+                <i data-lucide="search" class="w-4 h-4" aria-hidden="true"></i><span>Perdus</span><span id="count-lost" class="mode-count" aria-label="12 objets perdus">12</span>
+              </button>
+              <button id="tab-found" type="button" class="mode-tab active" role="tab" aria-selected="true" aria-controls="results-grid" data-mode="found" tabindex="0">
+                <i data-lucide="check-circle-2" class="w-4 h-4" aria-hidden="true"></i><span>Trouvés</span><span id="count-found" class="mode-count" aria-label="12 objets trouvés">12</span>
+              </button>
+            </div>
+          </div>
+          <div class="title-search-row" role="search" aria-label="Recherche objets">
+            <div class="title-search-field">
+              <i data-lucide="search" class="w-4 h-4 title-search-icon" aria-hidden="true"></i>
+              <label for="title-search-input" class="sr-only">Rechercher parmi les objets</label>
+              <input id="title-search-input" type="search" placeholder="Rechercher parmi les objets trouvés…" autocomplete="off" aria-describedby="result-count">
+            </div>
+            <div class="title-search-select-wrap">
+              <label for="title-sort-select" class="sr-only">Trier les résultats</label>
+              <select id="title-sort-select" aria-label="Trier les résultats">
+                <option value="recent">Plus récents</option>
+                <option value="oldest">Plus anciens</option>
+                <option value="views">Plus vus</option>
+              </select>
+              <i data-lucide="chevron-down" class="w-4 h-4 title-select-arrow" aria-hidden="true"></i>
+            </div>
+            <button id="title-apply-btn" type="button" class="title-apply-btn"><i data-lucide="check" class="w-4 h-4" aria-hidden="true"></i> Appliquer</button>
+          </div>
         </div>
-        <nav id="mode-tabs" class="title-toggle" role="tablist" aria-label="Basculer entre objets trouvés et perdus">
-          <button id="tab-found" class="mode-tab active" role="tab" aria-selected="true" aria-controls="results-grid" data-mode="found">
-            <i data-lucide="package-check" class="w-4 h-4"></i>
-            <span>Trouvés</span>
-            <span id="count-found" class="mode-count">12</span>
-          </button>
-          <button id="tab-lost" class="mode-tab" role="tab" aria-selected="false" aria-controls="results-grid" data-mode="lost">
-            <i data-lucide="package-open" class="w-4 h-4"></i>
-            <span>Perdus</span>
-            <span id="count-lost" class="mode-count">12</span>
-          </button>
-        </nav>
       </section>
-      <!-- Content split -->
       <div class="layout-split">
-        <!-- Sidebar -->
         <div id="sidebar-overlay" class="sidebar-overlay" hidden></div>
         <aside id="filters-sidebar" class="sidebar" aria-label="Filtres de recherche" role="dialog" aria-modal="false" aria-labelledby="filter-title">
           <div class="sidebar-card">
             <div class="flex items-center justify-between pb-4 border-b border-neutral-100">
-              <h2 id="filter-title" class="flex items-center gap-2 font-bold text-neutral-900"><i data-lucide="sliders-horizontal" class="w-4 h-4 text-forest"></i> Filtres</h2>
+              <h2 id="filter-title" class="flex items-center gap-2 font-bold text-neutral-900"><i data-lucide="sliders-horizontal" class="w-4 h-4 text-forest" aria-hidden="true"></i> Filtres</h2>
               <div class="flex items-center gap-1">
-                <button id="reset-filters" class="text-xs font-semibold text-neutral-500 hover:text-forest transition-colors underline underline-offset-2">Réinitialiser</button>
-                <button id="close-sidebar" class="icon-btn md:hidden" aria-label="Fermer les filtres"><i data-lucide="x" class="w-5 h-5"></i></button>
+                <button id="reset-filters" type="button" class="text-xs font-semibold text-neutral-500 hover:text-forest transition-colors underline underline-offset-2">Réinitialiser</button>
+                <button id="close-sidebar" type="button" class="icon-btn md:hidden" aria-label="Fermer les filtres"><i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i></button>
               </div>
             </div>
             <fieldset class="py-4 border-b border-neutral-100">
-              <legend class="filter-label"><i data-lucide="layout-grid" class="w-3.5 h-3.5"></i> Catégorie</legend>
-              <div id="category-list" class="space-y-1.5 mt-1"></div>
+              <legend class="filter-label"><i data-lucide="layout-grid" class="w-3.5 h-3.5" aria-hidden="true"></i> Catégorie</legend>
+              <div id="category-list" class="space-y-1.5 mt-1" role="group" aria-label="Choisir une catégorie"></div>
             </fieldset>
             <div class="py-4 border-b border-neutral-100">
-              <label for="city-select" class="filter-label"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Lieu à la faculté</label>
+              <label for="city-select" class="filter-label"><i data-lucide="map-pin" class="w-3.5 h-3.5" aria-hidden="true"></i> Lieu à la faculté</label>
               <div class="relative mt-2">
-                <select id="city-select" class="select-input">
-                  <option value="">Tous les lieux</option>
-                </select>
-                <i data-lucide="chevron-down" class="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 pointer-events-none"></i>
+                <select id="city-select" class="select-input" aria-label="Lieu à la faculté"><option value="">Tous les lieux</option></select>
+                <i data-lucide="chevron-down" class="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 pointer-events-none" aria-hidden="true"></i>
               </div>
             </div>
             <div class="py-4 border-b border-neutral-100">
-              <span class="filter-label" id="date-label"><i data-lucide="calendar" class="w-3.5 h-3.5"></i> Date de découverte</span>
+              <span class="filter-label" id="date-label"><i data-lucide="calendar" class="w-3.5 h-3.5" aria-hidden="true"></i> Date de découverte</span>
               <div class="grid grid-cols-2 gap-2 mt-2" role="group" aria-labelledby="date-label">
-                <div>
-                  <label for="date-from" class="text-[11px] font-semibold text-neutral-500 uppercase tracking-wide">Du</label>
-                  <input id="date-from" type="date" class="date-input mt-1" max="2026-11-25">
-                </div>
-                <div>
-                  <label for="date-to" class="text-[11px] font-semibold text-neutral-500 uppercase tracking-wide">Au</label>
-                  <input id="date-to" type="date" class="date-input mt-1" max="2026-11-25">
-                </div>
+                <div><label for="date-from" class="text-[11px] font-semibold text-neutral-500 uppercase tracking-wide">Du</label><input id="date-from" type="date" class="date-input mt-1" max="2026-11-25" aria-label="Date de début"></div>
+                <div><label for="date-to" class="text-[11px] font-semibold text-neutral-500 uppercase tracking-wide">Au</label><input id="date-to" type="date" class="date-input mt-1" max="2026-11-25" aria-label="Date de fin"></div>
               </div>
-              <div class="flex flex-wrap gap-1.5 mt-3">
-                <button class="chip-sm" data-range="7">7 jours</button>
-                <button class="chip-sm" data-range="30">30 jours</button>
-                <button class="chip-sm" data-range="90">3 mois</button>
+              <div class="flex flex-wrap gap-1.5 mt-3" role="group" aria-label="Raccourcis de période">
+                <button type="button" class="chip-sm" data-range="7">7 jours</button>
+                <button type="button" class="chip-sm" data-range="30">30 jours</button>
+                <button type="button" class="chip-sm" data-range="90">3 mois</button>
               </div>
             </div>
             <div class="py-4">
-              <span class="filter-label"><i data-lucide="arrow-up-down" class="w-3.5 h-3.5"></i> Trier par</span>
+              <span class="filter-label" id="sort-label"><i data-lucide="arrow-up-down" class="w-3.5 h-3.5" aria-hidden="true"></i> Trier par</span>
               <div class="relative mt-2">
                 <label for="sort-select" class="sr-only">Trier les résultats</label>
-                <select id="sort-select" class="select-input">
+                <select id="sort-select" class="select-input" aria-labelledby="sort-label">
                   <option value="recent">Plus récents</option>
                   <option value="oldest">Plus anciens</option>
                   <option value="views">Plus vus</option>
                 </select>
-                <i data-lucide="chevron-down" class="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 pointer-events-none"></i>
+                <i data-lucide="chevron-down" class="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 pointer-events-none" aria-hidden="true"></i>
               </div>
             </div>
             <div class="flex gap-2 pt-1">
-              <button id="apply-filters" class="btn-primary flex-1 justify-center"><i data-lucide="check" class="w-4 h-4"></i> Appliquer</button>
-              <button id="clear-filters-2" class="btn-outline">Effacer</button>
+              <button id="apply-filters" type="button" class="btn-primary flex-1 justify-center"><i data-lucide="check" class="w-4 h-4" aria-hidden="true"></i> Appliquer</button>
+              <button id="clear-filters-2" type="button" class="btn-outline">Effacer</button>
             </div>
           </div>
         </aside>
-        <!-- Results -->
-        <main class="results" aria-live="off">
+        <main class="results" aria-label="Résultats">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-            <p id="result-count" class="text-sm text-neutral-600" role="status" aria-live="polite"><strong class="text-neutral-900">12</strong> objets trouvés</p>
+            <p id="result-count" class="text-sm text-neutral-600" role="status" aria-live="polite" aria-atomic="true"><strong class="text-neutral-900">12</strong> objets trouvés</p>
             <div class="flex items-center gap-2">
-              <div id="active-filters" class="hidden sm:flex flex-wrap gap-1.5" aria-label="Filtres actifs"></div>
+              <div id="active-filters" class="hidden sm:flex flex-wrap gap-1.5" aria-label="Filtres actifs" aria-live="polite"></div>
               <div class="flex items-center border border-neutral-200 bg-white rounded-lg p-0.5" role="group" aria-label="Densité d'affichage">
-                <button class="icon-btn" aria-label="Vue grille" aria-pressed="true"><i data-lucide="layout-grid" class="w-4 h-4"></i></button>
-                <button class="icon-btn opacity-50" aria-label="Vue liste" aria-pressed="false"><i data-lucide="list" class="w-4 h-4"></i></button>
+                <button id="view-grid-btn" type="button" class="icon-btn view-active" aria-label="Vue grille" aria-pressed="true"><i data-lucide="layout-grid" class="w-4 h-4" aria-hidden="true"></i></button>
+                <button id="view-list-btn" type="button" class="icon-btn opacity-50" aria-label="Vue liste" aria-pressed="false"><i data-lucide="list" class="w-4 h-4" aria-hidden="true"></i></button>
               </div>
             </div>
           </div>
-          <div id="loading" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5" hidden aria-hidden="true">
+          <div id="loading" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5" hidden aria-hidden="true" aria-label="Chargement des objets">
             <div class="skeleton-card"><div class="skeleton-img"></div><div class="p-4 space-y-2"><div class="skeleton-line w-2/3"></div><div class="skeleton-line w-1/2"></div></div></div>
             <div class="skeleton-card"><div class="skeleton-img"></div><div class="p-4 space-y-2"><div class="skeleton-line w-2/3"></div><div class="skeleton-line w-1/2"></div></div></div>
             <div class="skeleton-card"><div class="skeleton-img"></div><div class="p-4 space-y-2"><div class="skeleton-line w-2/3"></div><div class="skeleton-line w-1/2"></div></div></div>
           </div>
-          <!-- RESERVE: lien vers page /declarer existante -->
-          <div id="results-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5" aria-live="polite" role="tabpanel" aria-labelledby="page-title"></div>
+          <div id="results-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5" role="tabpanel" aria-labelledby="page-title" aria-live="polite" aria-busy="false" tabindex="-1"></div>
           <div id="empty-state" class="empty-state" hidden>
-            <div class="empty-icon"><i data-lucide="package-open" class="w-8 h-8"></i></div>
+            <div class="empty-icon" aria-hidden="true"><i data-lucide="package-open" class="w-8 h-8"></i></div>
             <h3 id="empty-title" class="font-bold text-lg text-neutral-900 mt-4">Aucun objet trouvé</h3>
             <p id="empty-desc" class="text-sm text-neutral-500 mt-1 max-w-sm mx-auto">Essayez d'élargir vos critères : retirez un filtre, changez de lieu ou modifiez les dates.</p>
-            <button id="empty-reset" class="btn-primary mt-5"><i data-lucide="rotate-ccw" class="w-4 h-4"></i> Réinitialiser les filtres</button>
+            <button id="empty-reset" type="button" class="btn-primary mt-5"><i data-lucide="rotate-ccw" class="w-4 h-4" aria-hidden="true"></i> Réinitialiser les filtres</button>
           </div>
-          <div id="error-state" class="empty-state" hidden>
-            <div class="empty-icon error"><i data-lucide="alert-triangle" class="w-8 h-8"></i></div>
+          <div id="error-state" class="empty-state" hidden role="alert">
+            <div class="empty-icon error" aria-hidden="true"><i data-lucide="alert-triangle" class="w-8 h-8"></i></div>
             <h3 class="font-bold text-lg text-neutral-900 mt-4">Oups, une erreur est survenue</h3>
             <p class="text-sm text-neutral-500 mt-1">Impossible de charger les objets. Veuillez réessayer.</p>
-            <button id="error-retry" class="btn-primary mt-5"><i data-lucide="refresh-cw" class="w-4 h-4"></i> Réessayer</button>
+            <button id="error-retry" type="button" class="btn-primary mt-5"><i data-lucide="refresh-cw" class="w-4 h-4" aria-hidden="true"></i> Réessayer</button>
           </div>
           <nav id="pagination" class="pagination" aria-label="Pagination"></nav>
         </main>
       </div>
       <footer class="mt-14 pt-8 border-t border-neutral-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-neutral-500">
-        <p class="flex items-center gap-2"><span class="logo-mark sm-logo"><i data-lucide="package-search" class="w-4 h-4"></i></span> © 2026 FoundIt — Tous les objets sont vérifiés.</p>
+        <p class="flex items-center gap-2"><span class="logo-mark sm-logo" aria-hidden="true"><i data-lucide="package-search" class="w-4 h-4"></i></span> © 2026 FoundIt — Tous les objets sont vérifiés.</p>
         <div class="flex items-center gap-4 font-medium">
           <a href="#" class="hover:text-forest transition-colors">Confidentialité</a>
           <a href="#" class="hover:text-forest transition-colors">CGU</a>
@@ -237,18 +204,13 @@
       </footer>
     </div>
   </div>
-  <!-- Detail modal -->
-  <!-- RESERVE: lien vers page /declarer existante -->
   <div id="modal-overlay" class="modal-overlay" hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <button id="modal-close" class="modal-close" aria-label="Fermer les détails"><i data-lucide="x" class="w-5 h-5"></i></button>
+      <button id="modal-close" type="button" class="modal-close" aria-label="Fermer les détails"><i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i></button>
       <div id="modal-body"></div>
     </div>
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-  <script src="base.js"></script>
   <script src="/objetperdues.js" type="module"></script>
-
 </body>
-</html> 
-
+</html>
