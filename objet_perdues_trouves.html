@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" data-auth="in">
+<head>
+<script>/* accès réservé aux membres connectés */try{var s=JSON.parse(localStorage.getItem('fl-session')||'null'),u=JSON.parse(localStorage.getItem('foundletsUsers')||'[]');if(!s||!s.email||!u.some(function(x){return x&&String(x.email).toLowerCase()===String(s.email).toLowerCase()})){location.replace('connexion.html?next='+encodeURIComponent(location.pathname.split('/').pop()))}}catch(e){location.replace('connexion.html')}</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Foundlt — Objets Trouvés & Perdus</title>
+  <meta name="description" content="Foundlt — Portail Objets Trouvés et Perdus de la faculté.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: '#15803d',
+            forestDark: '#166534',
+            ember: '#f97316',
+            cream: '#f8f7f4'
+          },
+          fontFamily: {
+            inter: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="objet_perdues_trouves.css">
+</head>
+<body class="font-inter">
+  <a href="#results-grid" class="skip-link">Aller aux résultats</a>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+    <div class="py-8 md:py-10 lg:py-12">
+      <section class="title-bar" aria-labelledby="page-title">
+        <div class="title-dots" aria-hidden="true"></div>
+        <div class="title-main">
+          <nav class="title-breadcrumb" aria-label="Fil d'Ariane">
+            <a href="acceuil.html" class="crumb-link">Accueil</a>
+            <span class="crumb-sep" aria-hidden="true">&gt;</span>
+            <span id="breadcrumb-current" class="crumb-current" aria-current="page">Objets Trouvés</span>
+          </nav>
+
+          <div class="title-row">
+            <div class="title-left">
+              <h1 id="page-title" class="title-h1" tabindex="-1">Objets Trouvés</h1>
+            </div>
+
+            <div id="mode-tabs" class="title-toggle" role="tablist" aria-label="Basculer entre objets trouvés et perdus">
+              <button id="tab-lost" type="button" class="mode-tab" role="tab" aria-selected="false" aria-controls="results-grid" data-mode="lost" tabindex="0">
+                <i data-lucide="search" class="w-4 h-4" aria-hidden="true"></i>
+                <span>Perdus</span>
+                <span id="count-lost" class="mode-count">12</span>
+              </button>
+              <button id="tab-found" type="button" class="mode-tab active" role="tab" aria-selected="true" aria-controls="results-grid" data-mode="found" tabindex="0">
+                <i data-lucide="check-circle-2" class="w-4 h-4" aria-hidden="true"></i>
+                <span>Trouvés</span>
+                <span id="count-found" class="mode-count">12</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="title-search-row" role="search" aria-label="Recherche objets">
+            <div class="title-search-field">
+              <i data-lucide="search" class="w-4 h-4 title-search-icon" aria-hidden="true"></i>
+              <label for="title-search-input" class="sr-only">Rechercher parmi les objets</label>
+              <input id="title-search-input" type="search" placeholder="Rechercher parmi les objets trouvés…" autocomplete="off" aria-describedby="result-count">
+            </div>
+            <div class="title-search-select-wrap">
+              <label for="title-sort-select" class="sr-only">Trier les résultats</label>
+              <select id="title-sort-select" aria-label="Trier les résultats">
+                <option value="recent">Plus récents</option>
+                <option value="oldest">Plus anciens</option>
+                <option value="views">Plus vus</option>
+              </select>
+              <i data-lucide="chevron-down" class="w-4 h-4 title-select-arrow" aria-hidden="true"></i>
+            </div>
+            <button id="title-apply-btn" type="button" class="title-apply-btn">
+              <i data-lucide="check" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Appliquer</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <div class="layout-split">
+        <div id="sidebar-overlay" class="sidebar-overlay" hidden></div>
+        <aside id="filters-sidebar" class="sidebar" aria-label="Filtres de recherche" role="dialog" aria-modal="false" aria-labelledby="filter-title">
+          <div class="sidebar-card">
+            <div class="flex items-center justify-between pb-4 border-b border-neutral-100">
+              <h2 id="filter-title" class="flex items-center gap-2 font-bold text-neutral-900">
+                <i data-lucide="sliders-horizontal" class="w-4 h-4 text-forest" aria-hidden="true"></i> Filtres
+              </h2>
+              <div class="flex items-center gap-1">
+                <button id="reset-filters" type="button" class="text-xs font-semibold text-neutral-500 hover:text-forest transition-colors underline underline-offset-2">Réinitialiser</button>
+                <button id="close-sidebar" type="button" class="icon-btn md:hidden" aria-label="Fermer les filtres">
+                  <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+
+            <fieldset class="py-4 border-b border-neutral-100">
+              <legend class="filter-label"><i data-lucide="layout-grid" class="w-3.5 h-3.5" aria-hidden="true"></i> Catégorie</legend>
+              <div id="category-list" class="space-y-1.5 mt-1" role="group" aria-label="Choisir une catégorie"></div>
+            </fieldset>
+
+            <div class="py-4 border-b border-neutral-100">
+              <label for="city-select" class="filter-label"><i data-lucide="map-pin" class="w-3.5 h-3.5" aria-hidden="true"></i> Lieu à la faculté</label>
+              <div class="relative mt-2">
+                <select id="city-select" class="select-input" aria-label="Lieu à la faculté">
+                  <option value="">Tous les lieux</option>
+                </select>
+                <i data-lucide="chevron-down" class="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 pointer-events-none" aria-hidden="true"></i>
+              </div>
+            </div>
+
+            <div class="py-4 border-b border-neutral-100">
+              <span class="filter-label" id="date-label"><i data-lucide="calendar" class="w-3.5 h-3.5" aria-hidden="true"></i> Date de découverte</span>
+              <div class="grid grid-cols-2 gap-2 mt-2" role="group" aria-labelledby="date-label">
+                <div>
+                  <label for="date-from" class="text-[11px] font-semibold text-neutral-500 uppercase tracking-wide">Du</label>
+                  <input id="date-from" type="date" class="date-input mt-1" max="2026-11-27" aria-label="Date de début">
+                </div>
+                <div>
+                  <label for="date-to" class="text-[11px] font-semibold text-neutral-500 uppercase tracking-wide">Au</label>
+                  <input id="date-to" type="date" class="date-input mt-1" max="2026-11-27" aria-label="Date de fin">
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-1.5 mt-3" role="group" aria-label="Raccourcis de période">
+                <button type="button" class="chip-sm" data-range="7">7 jours</button>
+                <button type="button" class="chip-sm" data-range="30">30 jours</button>
+                <button type="button" class="chip-sm" data-range="90">3 mois</button>
+              </div>
+            </div>
+
+            <div class="py-4">
+              <span class="filter-label" id="sort-label"><i data-lucide="arrow-up-down" class="w-3.5 h-3.5" aria-hidden="true"></i> Trier par</span>
+              <div class="relative mt-2">
+                <label for="sort-select" class="sr-only">Trier les résultats</label>
+                <select id="sort-select" class="select-input" aria-labelledby="sort-label">
+                  <option value="recent">Plus récents</option>
+                  <option value="oldest">Plus anciens</option>
+                  <option value="views">Plus vus</option>
+                </select>
+                <i data-lucide="chevron-down" class="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 pointer-events-none" aria-hidden="true"></i>
+              </div>
+            </div>
+
+            <div class="flex gap-2 pt-1">
+              <button id="apply-filters" type="button" class="btn-primary flex-1 justify-center">
+                <i data-lucide="check" class="w-4 h-4" aria-hidden="true"></i> Appliquer
+              </button>
+              <button id="clear-filters-2" type="button" class="btn-outline">Effacer</button>
+            </div>
+          </div>
+        </aside>
+
+        <section class="results" aria-label="Résultats">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <p id="result-count" class="text-sm text-neutral-600" role="status" aria-live="polite" aria-atomic="true">
+              <strong class="text-neutral-900">12</strong> objets trouvés
+            </p>
+            <div class="flex items-center gap-2">
+              <div id="active-filters" class="hidden sm:flex flex-wrap gap-1.5" aria-label="Filtres actifs" aria-live="polite"></div>
+              <div class="flex items-center border border-neutral-200 bg-white rounded-lg p-0.5" role="group" aria-label="Densité d'affichage">
+                <button id="view-grid-btn" type="button" class="icon-btn view-active" aria-label="Vue grille" aria-pressed="true">
+                  <i data-lucide="layout-grid" class="w-4 h-4" aria-hidden="true"></i>
+                </button>
+                <button id="view-list-btn" type="button" class="icon-btn opacity-50" aria-label="Vue liste" aria-pressed="false">
+                  <i data-lucide="list" class="w-4 h-4" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="results-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5" role="tabpanel" aria-labelledby="page-title" aria-live="polite" aria-busy="false" tabindex="-1"></div>
+
+          <div id="empty-state" class="empty-state" hidden>
+            <div class="empty-icon" aria-hidden="true"><i data-lucide="package-open" class="w-8 h-8"></i></div>
+            <h3 id="empty-title" class="font-bold text-lg text-neutral-900 mt-4">Aucun objet trouvé</h3>
+            <p id="empty-desc" class="text-sm text-neutral-500 mt-1 max-w-sm mx-auto">Essayez d'élargir vos critères : retirez un filtre, changez de lieu ou modifiez les dates.</p>
+            <button id="empty-reset" type="button" class="btn-primary mt-5">
+              <i data-lucide="rotate-ccw" class="w-4 h-4" aria-hidden="true"></i> Réinitialiser les filtres
+            </button>
+          </div>
+
+          <nav id="pagination" class="pagination" aria-label="Pagination"></nav>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div id="modal-overlay" class="modal-overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button id="modal-close" type="button" class="modal-close" aria-label="Fermer les détails">
+        <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+      </button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="base.js"></script>
+  <script src="objet_perdues_trouves.js"></script>
+</body>
+</html>
