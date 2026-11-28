@@ -83,67 +83,24 @@ window.addEventListener('storage', (e) => { if (e.key === 'fl-items' || e.key ==
 /* ============ TRADUCTION FR / AR ============ */
 const OBJ_I18N = {
   fr: {
-    'skip-results': 'Aller aux résultats',
-    'crumb-home': 'Accueil',
-    'title-found': 'Objets Trouvés',
-    'title-lost': 'Objets Perdus',
-    'tab-lost': 'Perdus',
-    'tab-found': 'Trouvés',
-    'ph-search-found': 'Rechercher parmi les objets trouvés…',
-    'ph-search-lost': 'Rechercher parmi les objets perdus…',
-    'sort-recent': 'Plus récents',
-    'sort-oldest': 'Plus anciens',
-    'sort-views': 'Plus vus',
-    'apply-btn': 'Appliquer',
-    'filters-title': 'Filtres',
-    'reset-btn': 'Réinitialiser',
-    'clear-btn': 'Effacer',
-    'cat-label': 'Catégorie',
-    'place-label': 'Lieu à la faculté',
-    'place-all': 'Tous les lieux',
-    'date-found': 'Date de découverte',
-    'date-lost': 'Date de perte',
-    'date-from': 'Du',
-    'date-to': 'Au',
-    'range-7': '7 jours',
-    'range-30': '30 jours',
-    'range-90': '3 mois',
-    'sort-label': 'Trier par',
-    'results-label': 'Résultats',
-    'result-one': 'résultat',
-    'result-many': 'résultats',
-    'count-found-one': 'objet trouvé',
-    'count-found-many': 'objets trouvés',
-    'count-lost-one': 'objet perdu',
-    'count-lost-many': 'objets perdus',
-    'view-grid': 'Vue grille',
-    'view-list': 'Vue liste',
-    'badge-found': 'TROUVÉ',
-    'badge-lost': 'PERDU',
-    'modal-found': 'Objet Trouvé',
-    'modal-lost': 'Objet Perdu',
-    'see-details': 'Voir les détails',
-    'modal-place': 'Lieu',
-    'modal-date': 'Date',
-    'modal-views': 'Vues',
+    'skip-results': 'Aller aux résultats', 'crumb-home': 'Accueil', 'title-found': 'Objets Trouvés', 'title-lost': 'Objets Perdus',
+    'tab-lost': 'Perdus', 'tab-found': 'Trouvés', 'ph-search-found': 'Rechercher parmi les objets trouvés…',
+    'ph-search-lost': 'Rechercher parmi les objets perdus…', 'sort-recent': 'Plus récents', 'sort-oldest': 'Plus anciens', 'sort-views': 'Plus vus',
+    'apply-btn': 'Appliquer', 'filters-title': 'Filtres', 'reset-btn': 'Réinitialiser', 'clear-btn': 'Effacer', 'cat-label': 'Catégorie',
+    'place-label': 'Lieu à la faculté', 'place-all': 'Tous les lieux', 'date-found': 'Date de découverte', 'date-lost': 'Date de perte',
+    'date-from': 'Du', 'date-to': 'Au', 'range-7': '7 jours', 'range-30': '30 jours', 'range-90': '3 mois', 'sort-label': 'Trier par',
+    'results-label': 'Résultats', 'result-one': 'résultat', 'result-many': 'résultats', 'count-found-one': 'objet trouvé',
+    'count-found-many': 'objets trouvés', 'count-lost-one': 'objet perdu', 'count-lost-many': 'objets perdus', 'view-grid': 'Vue grille',
+    'view-list': 'Vue liste', 'badge-found': 'TROUVÉ', 'badge-lost': 'PERDU', 'modal-found': 'Objet Trouvé', 'modal-lost': 'Objet Perdu',
+    'see-details': 'Voir les détails', 'modal-place': 'Lieu', 'modal-date': 'Date', 'modal-views': 'Vues',
     'declare-note-found': 'Pour réclamer, présentez-vous au bureau avec votre carte étudiante et une preuve.',
     'declare-note-lost': 'Pour déclarer avoir aperçu ou retrouvé cet objet, signalez-le au bureau ou via la déclaration.',
-    'declare-hint': 'Vérification requise sur place.',
-    'claim-found': "C'est mon objet",
-    'claim-lost': 'Je l\'ai vu — signaler',
-    'share-toast': 'Lien copié dans le presse-papiers.',
-    'empty-title': 'Aucun objet trouvé',
+    'declare-hint': 'Vérification requise sur place.', 'claim-found': "C'est mon objet", 'claim-lost': 'Je l\'ai vu — signaler',
+    'share-toast': 'Lien copié dans le presse-papiers.', 'empty-title': 'Aucun objet trouvé',
     'empty-desc': 'Essayez d’élargir vos critères : retirez un filtre, changez de lieu ou modifiez les dates.',
-    'empty-reset': 'Réinitialiser les filtres',
-    'toast-found': 'Objets trouvés',
-    'toast-lost': 'Objets perdus',
+    'empty-reset': 'Réinitialiser les filtres', 'toast-found': 'Objets trouvés', 'toast-lost': 'Objets perdus',
     cats: {
-      electronics: 'Électronique',
-      accessories: 'Accessoires',
-      documents: 'Documents',
-      clothing: 'Vêtements',
-      sports: 'Sport & Vélo',
-      pets: 'Animaux'
+      electronics: 'Électronique', accessories: 'Accessoires', documents: 'Documents', clothing: 'Vêtements', sports: 'Sport & Vélo', pets: 'Animaux'
     },
     places: {
       'Amphi A': 'Amphi A',
@@ -155,73 +112,26 @@ const OBJ_I18N = {
       'Cour principale': 'Cour principale',
       'Parking': 'Parking',
       'Résidence universitaire': 'Résidence universitaire',
-      'Secrétariat': 'Secrétariat',
-      'Laboratoire': 'Laboratoire',
-      'Gymnase': 'Gymnase'
+      'Secrétariat': 'Secrétariat', 'Laboratoire': 'Laboratoire', 'Gymnase': 'Gymnase'
     }
   },
   ar: {
-    'skip-results': 'الانتقال إلى النتائج',
-    'crumb-home': 'الرئيسية',
-    'title-found': 'الأشياء الموجودة',
-    'title-lost': 'الأشياء المفقودة',
-    'tab-lost': 'المفقودة',
-    'tab-found': 'الموجودة',
-    'ph-search-found': 'ابحث ضمن الأشياء الموجودة…',
-    'ph-search-lost': 'ابحث ضمن الأشياء المفقودة…',
-    'sort-recent': 'الأحدث',
-    'sort-oldest': 'الأقدم',
-    'sort-views': 'الأكثر مشاهدة',
-    'apply-btn': 'تطبيق',
-    'filters-title': 'الفلاتر',
-    'reset-btn': 'إعادة ضبط',
-    'clear-btn': 'مسح',
-    'cat-label': 'الفئة',
-    'place-label': 'المكان داخل الكلية',
-    'place-all': 'جميع الأماكن',
-    'date-found': 'تاريخ العثور',
-    'date-lost': 'تاريخ الفقدان',
-    'date-from': 'من',
-    'date-to': 'إلى',
-    'range-7': '7 أيام',
-    'range-30': '30 يوماً',
-    'range-90': '3 أشهر',
-    'sort-label': 'ترتيب حسب',
-    'results-label': 'النتائج',
-    'result-one': 'نتيجة',
-    'result-many': 'نتائج',
-    'count-found-one': 'شيء موجود',
-    'count-found-many': 'أشياء موجودة',
-    'count-lost-one': 'شيء مفقود',
-    'count-lost-many': 'أشياء مفقودة',
-    'view-grid': 'عرض شبكة',
-    'view-list': 'عرض قائمة',
-    'badge-found': 'موجود',
-    'badge-lost': 'مفقود',
-    'modal-found': 'شيء موجود',
-    'modal-lost': 'شيء مفقود',
-    'see-details': 'عرض التفاصيل',
-    'modal-place': 'المكان',
-    'modal-date': 'التاريخ',
-    'modal-views': 'المشاهدات',
+    'skip-results': 'الانتقال إلى النتائج', 'crumb-home': 'الرئيسية', 'title-found': 'الأشياء الموجودة', 'title-lost': 'الأشياء المفقودة',
+    'tab-lost': 'المفقودة', 'tab-found': 'الموجودة', 'ph-search-found': 'ابحث ضمن الأشياء الموجودة…', 'ph-search-lost': 'ابحث ضمن الأشياء المفقودة…',
+    'sort-recent': 'الأحدث', 'sort-oldest': 'الأقدم', 'sort-views': 'الأكثر مشاهدة', 'apply-btn': 'تطبيق', 'filters-title': 'الفلاتر',
+    'reset-btn': 'إعادة ضبط', 'clear-btn': 'مسح', 'cat-label': 'الفئة', 'place-label': 'المكان داخل الكلية', 'place-all': 'جميع الأماكن',
+    'date-found': 'تاريخ العثور', 'date-lost': 'تاريخ الفقدان', 'date-from': 'من', 'date-to': 'إلى', 'range-7': '7 أيام', 'range-30': '30 يوماً',
+    'range-90': '3 أشهر', 'sort-label': 'ترتيب حسب', 'results-label': 'النتائج', 'result-one': 'نتيجة', 'result-many': 'نتائج',
+    'count-found-one': 'شيء موجود', 'count-found-many': 'أشياء موجودة', 'count-lost-one': 'شيء مفقود', 'count-lost-many': 'أشياء مفقودة',
+    'view-grid': 'عرض شبكة', 'view-list': 'عرض قائمة', 'badge-found': 'موجود', 'badge-lost': 'مفقود', 'modal-found': 'شيء موجود',
+    'modal-lost': 'شيء مفقود', 'see-details': 'عرض التفاصيل', 'modal-place': 'المكان', 'modal-date': 'التاريخ', 'modal-views': 'المشاهدات',
     'declare-note-found': 'للتصريح بملكية هذا الشيء، توجه إلى المكتب مصحوباً ببطاقة الطالب وإثبات الملكية.',
-    'declare-note-lost': 'للتصريح بمشاهدة أو العثور على هذا الشيء، أبلغ المكتب أو عبر التصريح.',
-    'declare-hint': 'يلزم التحقق في عين المكان.',
-    'claim-found': 'هذا غرضي',
-    'claim-lost': 'لقد رأيته — أبلغ',
-    'share-toast': 'تم نسخ الرابط إلى الحافظة.',
-    'empty-title': 'لم يتم العثور على أي شيء',
-    'empty-desc': 'حاول توسيع معايير البحث: أزل فلتراً، غيّر المكان أو عدّل التواريخ.',
-    'empty-reset': 'إعادة ضبط الفلاتر',
-    'toast-found': 'الأشياء الموجودة',
-    'toast-lost': 'الأشياء المفقودة',
+    'declare-note-lost': 'للتصريح بمشاهدة أو العثور على هذا الشيء، أبلغ المكتب أو عبر التصريح.', 'declare-hint': 'يلزم التحقق في عين المكان.',
+    'claim-found': 'هذا غرضي', 'claim-lost': 'لقد رأيته — أبلغ', 'share-toast': 'تم نسخ الرابط إلى الحافظة.',
+    'empty-title': 'لم يتم العثور على أي شيء', 'empty-desc': 'حاول توسيع معايير البحث: أزل فلتراً، غيّر المكان أو عدّل التواريخ.',
+    'empty-reset': 'إعادة ضبط الفلاتر', 'toast-found': 'الأشياء الموجودة', 'toast-lost': 'الأشياء المفقودة',
     cats: {
-      electronics: 'إلكترونيات',
-      accessories: 'إكسسوارات',
-      documents: 'وثائق',
-      clothing: 'ملابس',
-      sports: 'رياضة ودراجات',
-      pets: 'حيوانات'
+      electronics: 'إلكترونيات', accessories: 'إكسسوارات', documents: 'وثائق', clothing: 'ملابس', sports: 'رياضة ودراجات', pets: 'حيوانات'
     },
     places: {
       'Amphi A': 'المدرج A',
@@ -233,9 +143,7 @@ const OBJ_I18N = {
       'Cour principale': 'الساحة الرئيسية',
       'Parking': 'موقف السيارات',
       'Résidence universitaire': 'الحي الجامعي',
-      'Secrétariat': 'الكتابة العامة',
-      'Laboratoire': 'المختبر',
-      'Gymnase': 'القاعة الرياضية'
+      'Secrétariat': 'الكتابة العامة', 'Laboratoire': 'المختبر', 'Gymnase': 'القاعة الرياضية'
     }
   }
 };
@@ -262,98 +170,54 @@ function trPlace(place) {
 }
 
 function applyStaticTranslations() {
-  const skip = document.querySelector('.skip-link');
-  if (skip) skip.textContent = tr('skip-results');
+  const set = (el, v) => { if (el) el.textContent = v; };
+  const html = (el, v) => { if (el) el.innerHTML = v; };
+  const lab = (sel, icon, cls, key) => html(document.querySelector(sel), ico(icon, cls) + ' ' + esc(tr(key)));
 
-  const crumbHome = document.querySelector('.crumb-link');
-  if (crumbHome) crumbHome.textContent = tr('crumb-home');
+  set(document.querySelector('.skip-link'), tr('skip-results'));
+  set(document.querySelector('.crumb-link'), tr('crumb-home'));
+  set($('tab-lost')?.querySelector('span:not(.mode-count)'), tr('tab-lost'));
+  set($('tab-found')?.querySelector('span:not(.mode-count)'), tr('tab-found'));
+  set($('title-apply-btn')?.querySelector('span'), tr('apply-btn'));
+  ['title-sort-select', 'sort-select'].forEach((id) => ['recent', 'oldest', 'views'].forEach((v) =>
+    set($(id)?.querySelector('option[value="' + v + '"]'), tr('sort-' + v))));
 
-  const tabLostSpan = $('tab-lost')?.querySelector('span:not(.mode-count)');
-  const tabFoundSpan = $('tab-found')?.querySelector('span:not(.mode-count)');
-  if (tabLostSpan) tabLostSpan.textContent = tr('tab-lost');
-  if (tabFoundSpan) tabFoundSpan.textContent = tr('tab-found');
+  lab('#filter-title', 'sliders-horizontal', 'w-4 h-4 text-forest', 'filters-title');
+  set($('reset-filters'), tr('reset-btn'));
+  set($('clear-filters-2'), tr('clear-btn'));
+  html($('category-list')?.closest('fieldset')?.querySelector('legend'), ico('layout-grid', 'w-3.5 h-3.5') + ' ' + esc(tr('cat-label')));
+  lab('label[for="city-select"]', 'map-pin', 'w-3.5 h-3.5', 'place-label');
+  set(document.querySelector('label[for="date-from"]'), tr('date-from'));
+  set(document.querySelector('label[for="date-to"]'), tr('date-to'));
+  $$('[data-range]').forEach((b) => { if (['7', '30', '90'].includes(b.dataset.range)) b.textContent = tr('range-' + b.dataset.range); });
+  lab('#sort-label', 'arrow-up-down', 'w-3.5 h-3.5', 'sort-label');
+  const af = $('apply-filters')?.lastChild;
+  if (af && af.nodeType === 3) af.textContent = ' ' + tr('apply-btn');
 
-  const applySpan = $('title-apply-btn')?.querySelector('span');
-  if (applySpan) applySpan.textContent = tr('apply-btn');
+  document.querySelector('section.results')?.setAttribute('aria-label', tr('results-label'));
+  $('view-grid-btn')?.setAttribute('aria-label', tr('view-grid'));
+  $('view-list-btn')?.setAttribute('aria-label', tr('view-list'));
+  set($('empty-title'), tr('empty-title'));
+  set($('empty-desc'), tr('empty-desc'));
+  html($('empty-reset'), ico('rotate-ccw', 'w-4 h-4') + ' ' + esc(tr('empty-reset')));
 
-  const sortOpts = [
-    { val: 'recent', key: 'sort-recent' },
-    { val: 'oldest', key: 'sort-oldest' },
-    { val: 'views', key: 'sort-views' }
-  ];
-  ['title-sort-select', 'sort-select'].forEach((id) => {
-    const sel = $(id);
-    if (!sel) return;
-    sortOpts.forEach((o) => {
-      const opt = sel.querySelector('option[value="' + o.val + '"]');
-      if (opt) opt.textContent = tr(o.key);
-    });
-  });
-
-  if ($('filter-title')) {
-    $('filter-title').innerHTML = '<i data-lucide="sliders-horizontal" class="w-4 h-4 text-forest" aria-hidden="true"></i> ' + esc(tr('filters-title'));
-  }
-  if ($('reset-filters')) $('reset-filters').textContent = tr('reset-btn');
-  if ($('clear-filters-2')) $('clear-filters-2').textContent = tr('clear-btn');
-
-  const catLegend = document.querySelector('#category-list')?.closest('fieldset')?.querySelector('legend');
-  if (catLegend) catLegend.innerHTML = '<i data-lucide="layout-grid" class="w-3.5 h-3.5" aria-hidden="true"></i> ' + esc(tr('cat-label'));
-
-  const placeLabel = document.querySelector('label[for="city-select"]');
-  if (placeLabel) placeLabel.innerHTML = '<i data-lucide="map-pin" class="w-3.5 h-3.5" aria-hidden="true"></i> ' + esc(tr('place-label'));
-
-  const dateFromLabel = document.querySelector('label[for="date-from"]');
-  const dateToLabel = document.querySelector('label[for="date-to"]');
-  if (dateFromLabel) dateFromLabel.textContent = tr('date-from');
-  if (dateToLabel) dateToLabel.textContent = tr('date-to');
-
-  document.querySelectorAll('[data-range]').forEach((btn) => {
-    const r = btn.getAttribute('data-range');
-    if (r === '7') btn.textContent = tr('range-7');
-    if (r === '30') btn.textContent = tr('range-30');
-    if (r === '90') btn.textContent = tr('range-90');
-  });
-
-  if ($('sort-label')) {
-    $('sort-label').innerHTML = '<i data-lucide="arrow-up-down" class="w-3.5 h-3.5" aria-hidden="true"></i> ' + esc(tr('sort-label'));
-  }
-  const applyFilterSpan = $('apply-filters')?.lastChild;
-  if (applyFilterSpan && applyFilterSpan.nodeType === 3) applyFilterSpan.textContent = ' ' + tr('apply-btn');
-
-  const resSection = document.querySelector('section.results');
-  if (resSection) resSection.setAttribute('aria-label', tr('results-label'));
-  if ($('view-grid-btn')) $('view-grid-btn').setAttribute('aria-label', tr('view-grid'));
-  if ($('view-list-btn')) $('view-list-btn').setAttribute('aria-label', tr('view-list'));
-
-  if ($('empty-title')) $('empty-title').textContent = tr('empty-title');
-  if ($('empty-desc')) $('empty-desc').textContent = tr('empty-desc');
-  if ($('empty-reset')) {
-    $('empty-reset').innerHTML = '<i data-lucide="rotate-ccw" class="w-4 h-4" aria-hidden="true"></i> ' + esc(tr('empty-reset'));
-  }
-
-  const prevCity = state.city;
-  const citySel = $('city-select');
-  if (citySel) {
-    citySel.innerHTML = '<option value="">' + esc(tr('place-all')) + '</option>' +
+  const city = $('city-select');
+  if (city) {
+    const prev = state.city;
+    city.innerHTML = '<option value="">' + esc(tr('place-all')) + '</option>' +
       FACULTY_PLACES.map((c) => '<option value="' + esc(c) + '">' + esc(trPlace(c)) + '</option>').join('');
-    citySel.value = prevCity;
+    city.value = prev;
   }
 
   const list = $('category-list');
   if (list) {
     list.innerHTML = CATEGORIES.map((c) =>
       '<button type="button" class="cat-row' + (state.category === c.id ? ' active' : '') + '" data-cat="' + c.id + '">' +
-      '<span class="cat-dot" style="background:' + c.color + '"></span> ' + esc(trCat(c.id)) +
-      '<span class="count">0</span></button>'
-    ).join('');
-    list.querySelectorAll('.cat-row').forEach((b) => {
-      b.addEventListener('click', () => {
-        const v = b.getAttribute('data-cat');
-        state.category = state.category === v ? '' : v;
-        state.page = 1;
-        render();
-      });
-    });
+      '<span class="cat-dot" style="background:' + c.color + '"></span> ' + esc(trCat(c.id)) + '<span class="count">0</span></button>').join('');
+    list.querySelectorAll('.cat-row').forEach((b) => b.addEventListener('click', () => {
+      state.category = state.category === b.dataset.cat ? '' : b.dataset.cat;
+      state.page = 1; render();
+    }));
   }
 }
 
@@ -361,139 +225,83 @@ function applyStaticTranslations() {
 const state = { mode: 'found', search: '', category: '', city: '', dateFrom: '', dateTo: '', sort: 'recent', page: 1 };
 const PER_PAGE = 6;
 const $ = (id) => document.getElementById(id);
-const grid = () => $('results-grid');
+const $$ = (s) => document.querySelectorAll(s);
 const isLost = () => state.mode === 'lost';
 const currentDataset = () => (isLost() ? lostItems : foundItems);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ico = (name, cls) => '<i data-lucide="' + name + '" class="' + cls + '" aria-hidden="true"></i>';
+const setVal = (id, v) => { const el = $(id); if (el) el.value = v; };
+const safeIcons = () => { try { window.lucide?.createIcons?.(); } catch (e) {} };
 const fmtDate = (iso) => {
-  try {
-    const loc = getLang() === 'ar' ? 'ar-MA' : 'fr-FR';
-    return new Date(String(iso) + 'T12:00:00').toLocaleDateString(loc, { day: 'numeric', month: 'short', year: 'numeric' });
-  } catch (e) {
-    return String(iso);
-  }
-};
-const safeIcons = () => {
-  try {
-    if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
-  } catch (e) {}
+  try { return new Date(String(iso) + 'T12:00:00').toLocaleDateString(getLang() === 'ar' ? 'ar-MA' : 'fr-FR', { day: 'numeric', month: 'short', year: 'numeric' }); }
+  catch (e) { return String(iso); }
 };
 
 function showToast(msg) {
-  const t = $('toast');
-  if (!t) return;
-  t.textContent = msg;
-  t.hidden = false;
+  const t = $('toast'); if (!t) return;
+  t.textContent = msg; t.hidden = false;
   clearTimeout(showToast._timer);
   showToast._timer = setTimeout(() => { t.hidden = true; }, 2200);
 }
 
-function syncNavbarLinks() {
-  document.querySelectorAll('[data-view]').forEach((a) => {
-    const v = a.getAttribute('data-view');
-    const active = (v === 'lost' || v === 'found') && v === state.mode;
-    a.classList.toggle('active', active);
-  });
-}
-
 function syncModeTabs() {
-  const tf = $('tab-found');
-  const tl = $('tab-lost');
-  const cf = $('count-found');
-  const cl = $('count-lost');
-  if (cf) cf.textContent = String(foundItems.length);
-  if (cl) cl.textContent = String(lostItems.length);
-  if (tf) {
-    const active = state.mode === 'found';
-    tf.classList.toggle('active', active);
-    tf.setAttribute('aria-selected', String(active));
-  }
-  if (tl) {
-    const active = state.mode === 'lost';
-    tl.classList.toggle('active', active);
-    tl.setAttribute('aria-selected', String(active));
-  }
-  syncNavbarLinks();
+  $('count-found') && ($('count-found').textContent = foundItems.length);
+  $('count-lost') && ($('count-lost').textContent = lostItems.length);
+  [['found', 'tab-found'], ['lost', 'tab-lost']].forEach(([m, id]) => {
+    const b = $(id); if (!b) return;
+    b.classList.toggle('active', state.mode === m);
+    b.setAttribute('aria-selected', String(state.mode === m));
+  });
+  $$('[data-view]').forEach((a) => { const v = a.dataset.view; a.classList.toggle('active', (v === 'lost' || v === 'found') && v === state.mode); });
 }
 
 function syncModeTexts() {
-  const filtered = getFiltered();
-  const n = filtered.length;
-  const lost = isLost();
-  const lang = getLang();
-
-  if ($('page-title')) $('page-title').textContent = lost ? tr('title-lost') : tr('title-found');
-  if ($('breadcrumb-current')) $('breadcrumb-current').textContent = lost ? tr('title-lost') : tr('title-found');
-
-  const resWord = lang === 'ar'
-    ? (n === 1 ? tr('result-one') : tr('result-many'))
-    : (n > 1 ? tr('result-many') : tr('result-one'));
-  if ($('hero-count')) $('hero-count').textContent = n + ' ' + resWord;
-
-  const countWord = lang === 'ar'
-    ? (lost ? (n === 1 ? tr('count-lost-one') : tr('count-lost-many')) : (n === 1 ? tr('count-found-one') : tr('count-found-many')))
-    : (lost ? (n > 1 ? tr('count-lost-many') : tr('count-lost-one')) : (n > 1 ? tr('count-found-many') : tr('count-found-one')));
-
-  if ($('result-count')) {
-    $('result-count').innerHTML = '<strong class="text-neutral-900">' + n + '</strong> ' + esc(countWord);
-  }
-  if ($('title-search-input')) {
-    $('title-search-input').setAttribute('placeholder', lost ? tr('ph-search-lost') : tr('ph-search-found'));
-  }
-  if ($('date-label')) {
-    $('date-label').innerHTML = '<i data-lucide="calendar" class="w-3.5 h-3.5" aria-hidden="true"></i> ' + esc(lost ? tr('date-lost') : tr('date-found'));
-  }
+  const n = getFiltered().length, lost = isLost(), many = getLang() === 'ar' ? n !== 1 : n > 1;
+  const title = tr(lost ? 'title-lost' : 'title-found');
+  if ($('page-title')) $('page-title').textContent = title;
+  if ($('breadcrumb-current')) $('breadcrumb-current').textContent = title;
+  if ($('hero-count')) $('hero-count').textContent = n + ' ' + tr(many ? 'result-many' : 'result-one');
+  if ($('result-count')) $('result-count').innerHTML = '<strong class="text-neutral-900">' + n + '</strong> ' + esc(tr((lost ? 'count-lost-' : 'count-found-') + (many ? 'many' : 'one')));
+  $('title-search-input')?.setAttribute('placeholder', tr(lost ? 'ph-search-lost' : 'ph-search-found'));
+  if ($('date-label')) $('date-label').innerHTML = ico('calendar', 'w-3.5 h-3.5') + ' ' + esc(tr(lost ? 'date-lost' : 'date-found'));
 }
 
 function getFiltered() {
-  const q = (state.search || '').trim().toLowerCase();
+  const q = (state.search || '').trim().toLowerCase(), has = (s) => String(s || '').toLowerCase().includes(q);
   const out = currentDataset().filter((it) => {
-    const catTranslated = trCat(it.category).toLowerCase();
-    const placeTranslated = trPlace(it.city).toLowerCase();
-    if (q && !(
-      (it.title || '').toLowerCase().includes(q) ||
-      (it.desc || '').toLowerCase().includes(q) ||
-      (it.city || '').toLowerCase().includes(q) ||
-      catTranslated.includes(q) ||
-      placeTranslated.includes(q)
-    )) return false;
-    if (state.category && it.category !== state.category) return false;
-    if (state.city && it.city !== state.city) return false;
-    if (state.dateFrom && String(it.date || '') < state.dateFrom) return false;
-    if (state.dateTo && String(it.date || '') > state.dateTo) return false;
-    return true;
+    if (q && !(has(it.title) || has(it.desc) || has(it.city) || has(trCat(it.category)) || has(trPlace(it.city)))) return false;
+    const d = String(it.date || '');
+    return (!state.category || it.category === state.category) && (!state.city || it.city === state.city) &&
+           (!state.dateFrom || d >= state.dateFrom) && (!state.dateTo || d <= state.dateTo);
   });
-
-  if (state.sort === 'recent') out.sort((a, b) => String(b.date).localeCompare(String(a.date)));
-  else if (state.sort === 'oldest') out.sort((a, b) => String(a.date).localeCompare(String(b.date)));
-  else if (state.sort === 'views') out.sort((a, b) => (b.views || 0) - (a.views || 0));
-  return out;
+  const by = {
+    recent: (a, b) => String(b.date).localeCompare(String(a.date)),
+    oldest: (a, b) => String(a.date).localeCompare(String(b.date)),
+    views: (a, b) => (b.views || 0) - (a.views || 0)
+  };
+  return out.sort(by[state.sort] || (() => 0));
 }
 
-function cardHTML(it, idx) {
-  const lost = isLost();
-  const placeName = trPlace(it.city);
-  const catName = trCat(it.category);
-  const catItem = CATEGORIES.find((c) => c.id === it.category);
-  const color = (catItem && catItem.color) || '#15803d';
+/* photo, ou icône + dégradé de la catégorie quand l'annonce n'a pas de photo */
+const mediaHTML = (it, cls) => it.emoji
+  ? '<div class="' + cls + ' emoji-ph" style="' + phStyle(it) + '" aria-hidden="true"><span>' + it.emoji + '</span></div>'
+  : '<img class="' + cls + '" src="' + esc(it.img) + '" alt="' + esc(it.title) + '" loading="lazy" onerror="this.onerror=null;this.src=\'' + FALLBACK_IMG + '\'">';
 
+function cardHTML(it, idx) {
+  const lost = isLost(), place = esc(trPlace(it.city)), color = (CATEGORIES.find((c) => c.id === it.category) || {}).color || '#15803d';
   return (
     '<article class="item-card" style="animation-delay:' + Math.min(idx * 60, 300) + 'ms">' +
-      '<div class="card-media">' +
-        (it.emoji ? '<div class="emoji-ph" style="' + phStyle(it) + '" aria-hidden="true"><span>' + it.emoji + '</span></div>' : '<img src="' + esc(it.img) + '" alt="' + esc(it.title) + '" loading="lazy" onerror="this.onerror=null;this.src=\'' + FALLBACK_IMG + '\'">') +
-        '<span class="badge-trouve' + (lost ? ' badge-perdu' : '') + '"><i data-lucide="' + (lost ? 'search' : 'badge-check') + '" class="w-3 h-3"></i> ' + esc(lost ? tr('badge-lost') : tr('badge-found')) + '</span>' +
+      '<div class="card-media">' + mediaHTML(it, '') +
+        '<span class="badge-trouve' + (lost ? ' badge-perdu' : '') + '"><i data-lucide="' + (lost ? 'search' : 'badge-check') + '" class="w-3 h-3"></i> ' + esc(tr(lost ? 'badge-lost' : 'badge-found')) + '</span>' +
         '<span class="views-pill"><i data-lucide="eye" class="w-3 h-3"></i> ' + esc(it.views) + '</span>' +
       '</div>' +
       '<div class="card-body">' +
-        '<span class="card-cat" style="color:' + esc(color) + '">● ' + esc(catName) + '</span>' +
+        '<span class="card-cat" style="color:' + esc(color) + '">● ' + esc(trCat(it.category)) + '</span>' +
         '<h3 class="card-title">' + esc(it.title) + '</h3>' +
         '<p class="card-desc">' + esc(it.desc) + '</p>' +
-        '<div class="card-meta">' +
-          '<span><i data-lucide="map-pin"></i> ' + esc(placeName) + '</span>' +
-          '<span><i data-lucide="calendar"></i> ' + esc(fmtDate(it.date)) + '</span>' +
-        '</div>' +
+        '<div class="card-meta"><span><i data-lucide="map-pin"></i> ' + place + '</span><span><i data-lucide="calendar"></i> ' + esc(fmtDate(it.date)) + '</span></div>' +
         '<div class="card-foot">' +
-          '<span class="text-xs font-semibold text-neutral-400 inline-flex items-center gap-1"><i data-lucide="map-pin" class="w-3 h-3"></i> ' + esc(placeName) + '</span>' +
+          '<span class="text-xs font-semibold text-neutral-400 inline-flex items-center gap-1"><i data-lucide="map-pin" class="w-3 h-3"></i> ' + place + '</span>' +
           '<button type="button" class="card-link" data-open-modal="' + esc(it.id) + '">' + esc(tr('see-details')) + ' <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></button>' +
         '</div>' +
       '</div>' +
@@ -502,237 +310,156 @@ function cardHTML(it, idx) {
 }
 
 function applyViewMode() {
-  const g = grid();
-  const gb = $('view-grid-btn');
-  const lb = $('view-list-btn');
-  const isList = viewMode === 'list';
-  if (g) g.classList.toggle('list-view', isList);
-  if (gb) { gb.classList.toggle('view-active', !isList); gb.classList.toggle('opacity-50', isList); gb.setAttribute('aria-pressed', String(!isList)); }
-  if (lb) { lb.classList.toggle('view-active', isList); lb.classList.toggle('opacity-50', !isList); lb.setAttribute('aria-pressed', String(isList)); }
+  const list = viewMode === 'list';
+  $('results-grid')?.classList.toggle('list-view', list);
+  [['view-grid-btn', !list], ['view-list-btn', list]].forEach(([id, on]) => {
+    const b = $(id); if (!b) return;
+    b.classList.toggle('view-active', on); b.classList.toggle('opacity-50', !on); b.setAttribute('aria-pressed', String(on));
+  });
 }
 
 function renderActivePills() {
-  const box = $('active-filters');
-  if (!box) return;
+  const box = $('active-filters'); if (!box) return;
   const pills = [];
-  if (state.search) pills.push({ k: 'search', l: '« ' + state.search + ' »' });
-  if (state.category) pills.push({ k: 'category', l: trCat(state.category) });
-  if (state.city) pills.push({ k: 'city', l: trPlace(state.city) });
-  if (state.dateFrom || state.dateTo) pills.push({ k: 'date', l: (state.dateFrom || '…') + ' → ' + (state.dateTo || '…') });
-
-  box.innerHTML = pills.map((p) => '<span class="pill">' + esc(p.l) + '<button type="button" data-clear="' + p.k + '">×</button></span>').join('');
-  box.querySelectorAll('[data-clear]').forEach((b) => {
-    b.addEventListener('click', () => {
-      const k = b.getAttribute('data-clear');
-      if (k === 'search') { state.search = ''; if ($('title-search-input')) $('title-search-input').value = ''; }
-      if (k === 'category') state.category = '';
-      if (k === 'city') { state.city = ''; if ($('city-select')) $('city-select').value = ''; }
-      if (k === 'date') { state.dateFrom = ''; state.dateTo = ''; if ($('date-from')) $('date-from').value = ''; if ($('date-to')) $('date-to').value = ''; }
-      state.page = 1;
-      render();
-    });
-  });
+  if (state.search) pills.push(['search', '« ' + state.search + ' »']);
+  if (state.category) pills.push(['category', trCat(state.category)]);
+  if (state.city) pills.push(['city', trPlace(state.city)]);
+  if (state.dateFrom || state.dateTo) pills.push(['date', (state.dateFrom || '…') + ' → ' + (state.dateTo || '…')]);
+  box.innerHTML = pills.map(([k, l]) => '<span class="pill">' + esc(l) + '<button type="button" data-clear="' + k + '">×</button></span>').join('');
+  box.querySelectorAll('[data-clear]').forEach((b) => b.addEventListener('click', () => {
+    const k = b.dataset.clear;
+    if (k === 'date') { state.dateFrom = state.dateTo = ''; setVal('date-from', ''); setVal('date-to', ''); }
+    else { state[k] = ''; setVal({ search: 'title-search-input', city: 'city-select' }[k], ''); }
+    state.page = 1; render();
+  }));
 }
 
 function renderPagination(total) {
-  const nav = $('pagination');
-  if (!nav) return;
+  const nav = $('pagination'); if (!nav) return;
   const pages = Math.max(1, Math.ceil(total / PER_PAGE));
-  if (state.page > pages) state.page = pages;
-  if (total <= PER_PAGE) { nav.innerHTML = ''; return; }
-  let html = '';
-  for (let p = 1; p <= pages; p++) {
-    html += '<button type="button" class="page-btn ' + (p === state.page ? 'active' : '') + '" data-page="' + p + '">' + p + '</button>';
-  }
-  nav.innerHTML = html;
-  nav.querySelectorAll('[data-page]').forEach((b) => {
-    b.addEventListener('click', () => {
-      state.page = Number(b.getAttribute('data-page'));
-      render();
-    });
-  });
+  state.page = Math.min(state.page, pages);
+  nav.innerHTML = total <= PER_PAGE ? '' : Array.from({ length: pages }, (_, i) =>
+    '<button type="button" class="page-btn ' + (i + 1 === state.page ? 'active' : '') + '" data-page="' + (i + 1) + '">' + (i + 1) + '</button>').join('');
+  nav.querySelectorAll('[data-page]').forEach((b) => b.addEventListener('click', () => { state.page = Number(b.dataset.page); render(); }));
 }
 
 function refreshCategoryCounts() {
   const counts = {};
   currentDataset().forEach((i) => { counts[i.category] = (counts[i.category] || 0) + 1; });
-  document.querySelectorAll('#category-list .cat-row').forEach((b) => {
+  $$('#category-list .cat-row').forEach((b) => {
     const el = b.querySelector('.count');
-    if (el) el.textContent = String(counts[b.getAttribute('data-cat')] || 0);
-    const active = b.getAttribute('data-cat') === state.category;
-    b.classList.toggle('active', active);
+    if (el) el.textContent = counts[b.dataset.cat] || 0;
+    b.classList.toggle('active', b.dataset.cat === state.category);
   });
 }
 
 function render() {
-  const g = grid();
-  const emptyEl = $('empty-state');
-  if (!g) return;
-  syncModeTabs();
-  syncModeTexts();
-  refreshCategoryCounts();
-  const filtered = getFiltered();
-  const slice = filtered.slice((state.page - 1) * PER_PAGE, state.page * PER_PAGE);
-  const isEmpty = filtered.length === 0;
-  if (emptyEl) emptyEl.hidden = !isEmpty;
-  g.hidden = isEmpty;
-  g.innerHTML = slice.map(cardHTML).join('');
-  renderPagination(filtered.length);
-  renderActivePills();
-  applyViewMode();
-  safeIcons();
+  const g = $('results-grid'); if (!g) return;
+  syncModeTabs(); syncModeTexts(); refreshCategoryCounts();
+  const filtered = getFiltered(), empty = filtered.length === 0;
+  if ($('empty-state')) $('empty-state').hidden = !empty;
+  g.hidden = empty;
+  g.innerHTML = filtered.slice((state.page - 1) * PER_PAGE, state.page * PER_PAGE).map(cardHTML).join('');
+  renderPagination(filtered.length); renderActivePills(); applyViewMode(); safeIcons();
 }
 
 function setMode(mode) {
   if (mode !== 'found' && mode !== 'lost') return;
-  state.mode = mode;
-  state.page = 1;
-  if (location.hash !== '#' + mode) {
-    try { history.replaceState(null, '', '#' + mode); } catch (e) {}
-  }
+  state.mode = mode; state.page = 1;
+  if (location.hash !== '#' + mode) { try { history.replaceState(null, '', '#' + mode); } catch (e) {} }
   render();
-  showToast(mode === 'lost' ? tr('toast-lost') : tr('toast-found'));
+  showToast(tr(mode === 'lost' ? 'toast-lost' : 'toast-found'));
 }
 
 function openModal(id) {
   const item = [...foundItems, ...lostItems].find((x) => Number(x.id) === Number(id));
   if (!item) return;
   item.views += 1;
-  const lost = lostItems.some((x) => Number(x.id) === Number(id));
-  const placeName = trPlace(item.city);
-  const catName = trCat(item.category);
-
-  $('modal-body').innerHTML =
-    (item.emoji ? '<div class="hero-img emoji-ph" style="' + phStyle(item) + '" aria-hidden="true"><span>' + item.emoji + '</span></div>' : '<img class="hero-img" src="' + esc(item.img) + '" alt="' + esc(item.title) + '" onerror="this.onerror=null;this.src=\'' + FALLBACK_IMG + '\'">') +
+  const lost = lostItems.some((x) => Number(x.id) === Number(id)), place = esc(trPlace(item.city));
+  $('modal-body').innerHTML = mediaHTML(item, 'hero-img') +
     '<div class="modal-detail-content">' +
       '<div class="modal-tags-row">' +
-        '<span class="modal-status-badge' + (lost ? ' is-lost' : '') + '">' + esc(lost ? tr('badge-lost') : tr('badge-found')) + '</span>' +
-        '<span class="modal-meta-pill">' + esc(catName) + '</span>' +
-        '<span class="modal-meta-pill">' + esc(placeName) + '</span>' +
+        '<span class="modal-status-badge' + (lost ? ' is-lost' : '') + '">' + esc(tr(lost ? 'badge-lost' : 'badge-found')) + '</span>' +
+        '<span class="modal-meta-pill">' + esc(trCat(item.category)) + '</span><span class="modal-meta-pill">' + place + '</span>' +
       '</div>' +
       '<h2 id="modal-title" class="modal-heading">' + esc(item.title) + '</h2>' +
       '<div class="modal-meta-line">' +
-        '<span><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> ' + esc(placeName) + '</span>' +
-        '<span><i data-lucide="calendar" class="w-3.5 h-3.5"></i> ' + esc(fmtDate(item.date)) + '</span>' +
-        '<span><i data-lucide="eye" class="w-3.5 h-3.5"></i> ' + esc(item.views) + ' ' + esc(tr('modal-views').toLowerCase()) + '</span>' +
+        '<span>' + ico('map-pin', 'w-3.5 h-3.5') + ' ' + place + '</span>' +
+        '<span>' + ico('calendar', 'w-3.5 h-3.5') + ' ' + esc(fmtDate(item.date)) + '</span>' +
+        '<span>' + ico('eye', 'w-3.5 h-3.5') + ' ' + esc(item.views) + ' ' + esc(tr('modal-views').toLowerCase()) + '</span>' +
       '</div>' +
       '<p class="modal-desc">' + esc(item.desc) + '</p>' +
-      '<div class="modal-declare-box">' +
-        '<i data-lucide="shield-alert" aria-hidden="true"></i>' +
-        '<span>' + esc(lost ? tr('declare-note-lost') : tr('declare-note-found')) + '</span>' +
-      '</div>' +
+      '<div class="modal-declare-box">' + ico('shield-alert', '') + '<span>' + esc(tr(lost ? 'declare-note-lost' : 'declare-note-found')) + '</span></div>' +
       '<div class="modal-actions">' +
-        '<button type="button" id="modal-claim-btn" class="modal-claim-btn">' +
-          '<i data-lucide="hand-helping" class="w-4 h-4" aria-hidden="true"></i> ' + esc(lost ? tr('claim-lost') : tr('claim-found')) +
-        '</button>' +
-        '<button type="button" id="modal-share-btn" class="modal-share-btn" aria-label="Partager">' +
-          '<i data-lucide="share-2" class="w-4 h-4" aria-hidden="true"></i>' +
-        '</button>' +
+        '<button type="button" id="modal-claim-btn" class="modal-claim-btn">' + ico('hand-helping', 'w-4 h-4') + ' ' + esc(tr(lost ? 'claim-lost' : 'claim-found')) + '</button>' +
+        '<button type="button" id="modal-share-btn" class="modal-share-btn" aria-label="Partager">' + ico('share-2', 'w-4 h-4') + '</button>' +
       '</div>' +
     '</div>';
-
   $('modal-overlay').hidden = false;
-  safeIcons();
-  render();
+  safeIcons(); render();
 
   $('modal-claim-btn')?.addEventListener('click', () => showToast(tr('declare-hint')));
   $('modal-share-btn')?.addEventListener('click', async () => {
-    const shareUrl = location.origin + location.pathname + '#' + (lost ? 'lost' : 'found') + '-item-' + item.id;
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(shareUrl);
-      }
-    } catch (e) {}
+    try { await navigator.clipboard?.writeText(location.origin + location.pathname + '#' + (lost ? 'lost' : 'found') + '-item-' + item.id); } catch (e) {}
     showToast(tr('share-toast'));
   });
 }
 
 function bindEvents() {
-  $('tab-found')?.addEventListener('click', () => setMode('found'));
-  $('tab-lost')?.addEventListener('click', () => setMode('lost'));
+  const on = (id, evt, fn) => $(id)?.addEventListener(evt, fn);
+  const go = (fn) => () => { fn(); state.page = 1; render(); };   // applique un changement de filtre et revient à la page 1
 
+  on('tab-found', 'click', () => setMode('found'));
+  on('tab-lost', 'click', () => setMode('lost'));
   document.addEventListener('click', (e) => {
-    const navItem = e.target.closest('[data-view]');
-    if (!navItem) return;
-    const v = navItem.getAttribute('data-view');
-    if (v === 'lost' || v === 'found') {
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      const mm = $('mobile-menu');
-      if (mm) mm.classList.add('hidden');
-      setMode(v);
-    }
+    const v = e.target.closest('[data-view]')?.dataset.view;
+    if (v !== 'lost' && v !== 'found') return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    $('mobile-menu')?.classList.add('hidden');
+    setMode(v);
   }, true);
 
-  $('title-search-input')?.addEventListener('input', (e) => { state.search = e.target.value; state.page = 1; render(); });
-  $('title-apply-btn')?.addEventListener('click', () => { state.page = 1; render(); });
-  $('apply-filters')?.addEventListener('click', () => { state.page = 1; render(); });
+  on('title-search-input', 'input', (e) => go(() => { state.search = e.target.value; })());
+  on('title-apply-btn', 'click', go(() => {}));
+  on('apply-filters', 'click', go(() => {}));
+  [['title-sort-select', 'sort-select'], ['sort-select', 'title-sort-select']].forEach(([id, other]) =>
+    on(id, 'change', (e) => { state.sort = e.target.value; setVal(other, state.sort); render(); }));
+  on('city-select', 'change', (e) => go(() => { state.city = e.target.value; })());
+  on('date-from', 'change', (e) => go(() => { state.dateFrom = e.target.value; })());
+  on('date-to', 'change', (e) => go(() => { state.dateTo = e.target.value; })());
 
-  $('title-sort-select')?.addEventListener('change', (e) => { state.sort = e.target.value; if ($('sort-select')) $('sort-select').value = state.sort; render(); });
-  $('sort-select')?.addEventListener('change', (e) => { state.sort = e.target.value; if ($('title-sort-select')) $('title-sort-select').value = state.sort; render(); });
-  $('city-select')?.addEventListener('change', (e) => { state.city = e.target.value; state.page = 1; render(); });
-  $('date-from')?.addEventListener('change', (e) => { state.dateFrom = e.target.value; state.page = 1; render(); });
-  $('date-to')?.addEventListener('change', (e) => { state.dateTo = e.target.value; state.page = 1; render(); });
+  $$('[data-range]').forEach((btn) => btn.addEventListener('click', () => {
+    const days = Number(btn.dataset.range); if (!days) return;
+    const to = new Date(), from = new Date();
+    from.setDate(to.getDate() - days);
+    state.dateFrom = from.toISOString().slice(0, 10); state.dateTo = to.toISOString().slice(0, 10);
+    setVal('date-from', state.dateFrom); setVal('date-to', state.dateTo);
+    state.page = 1; render();
+  }));
 
-  document.querySelectorAll('[data-range]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const days = Number(btn.getAttribute('data-range'));
-      if (!days) return;
-      const toDate = new Date();
-      const fromDate = new Date();
-      fromDate.setDate(toDate.getDate() - days);
-      const toStr = toDate.toISOString().slice(0, 10);
-      const fromStr = fromDate.toISOString().slice(0, 10);
-      state.dateFrom = fromStr;
-      state.dateTo = toStr;
-      if ($('date-from')) $('date-from').value = fromStr;
-      if ($('date-to')) $('date-to').value = toStr;
-      state.page = 1;
-      render();
-    });
-  });
-
-  const resetFn = () => {
-    state.search = ''; state.category = ''; state.city = ''; state.dateFrom = ''; state.dateTo = ''; state.sort = 'recent'; state.page = 1;
-    if ($('title-search-input')) $('title-search-input').value = '';
-    if ($('city-select')) $('city-select').value = '';
-    if ($('date-from')) $('date-from').value = '';
-    if ($('date-to')) $('date-to').value = '';
-    if ($('sort-select')) $('sort-select').value = 'recent';
-    if ($('title-sort-select')) $('title-sort-select').value = 'recent';
+  const reset = () => {
+    Object.assign(state, { search: '', category: '', city: '', dateFrom: '', dateTo: '', sort: 'recent', page: 1 });
+    ['title-search-input', 'city-select', 'date-from', 'date-to'].forEach((id) => setVal(id, ''));
+    setVal('sort-select', 'recent'); setVal('title-sort-select', 'recent');
     render();
   };
-  $('reset-filters')?.addEventListener('click', resetFn);
-  $('clear-filters-2')?.addEventListener('click', resetFn);
-  $('empty-reset')?.addEventListener('click', resetFn);
+  ['reset-filters', 'clear-filters-2', 'empty-reset'].forEach((id) => on(id, 'click', reset));
 
-  $('view-grid-btn')?.addEventListener('click', () => { viewMode = 'grid'; render(); });
-  $('view-list-btn')?.addEventListener('click', () => { viewMode = 'list'; render(); });
-
-  $('results-grid')?.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-open-modal]');
-    if (btn) openModal(btn.getAttribute('data-open-modal'));
-  });
-  $('modal-close')?.addEventListener('click', () => { $('modal-overlay').hidden = true; });
-  $('modal-overlay')?.addEventListener('click', (e) => { if (e.target === $('modal-overlay')) $('modal-overlay').hidden = true; });
+  on('view-grid-btn', 'click', () => { viewMode = 'grid'; render(); });
+  on('view-list-btn', 'click', () => { viewMode = 'list'; render(); });
+  on('results-grid', 'click', (e) => { const b = e.target.closest('[data-open-modal]'); if (b) openModal(b.dataset.openModal); });
+  on('modal-close', 'click', () => { $('modal-overlay').hidden = true; });
+  on('modal-overlay', 'click', (e) => { if (e.target === $('modal-overlay')) $('modal-overlay').hidden = true; });
 
   window.addEventListener('hashchange', () => {
     const h = location.hash.replace('#', '').toLowerCase();
     if (h === 'lost' || h === 'found') setMode(h);
   });
-
-  document.addEventListener('base:lang', () => {
-    applyStaticTranslations();
-    render();
-    safeIcons();
-  });
+  document.addEventListener('base:lang', () => { applyStaticTranslations(); render(); safeIcons(); });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
   const h = location.hash.replace('#', '').toLowerCase();
   if (h === 'lost' || h === 'found') state.mode = h;
-  applyStaticTranslations();
-  bindEvents();
-  render();
-  safeIcons();
+  applyStaticTranslations(); bindEvents(); render(); safeIcons();
 });
