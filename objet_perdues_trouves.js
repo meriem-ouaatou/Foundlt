@@ -14,7 +14,8 @@ const FACULTY_PLACES = [
   'Secrétariat', 'Laboratoire', 'Gymnase'
 ];
 
-const FALLBACK_IMG = 'https://images.unsplash.com/photo-1494117462811-ce3a662b1a02?w=800&q=80&auto=format&fit=crop';
+/* image de secours 100 % locale (pas de réseau) : s'affiche si la photo ne charge pas */
+const FALLBACK_IMG = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><rect width="800" height="600" fill="#e7e5e4"/><g fill="none" stroke="#a8a29e" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"><path d="M400 210l110 60v120l-110 60-110-60V270z"/><path d="M290 270l110 60 110-60M400 330v120"/></g></svg>');
 let viewMode = 'grid';
 
 const foundItems = [
@@ -46,6 +47,38 @@ const lostItems = [
   { id: 111, title: 'Perdu : classeur TP chimie + blouse', desc: 'Oublié en Salle TP, paillasse 6. Indispensable pour examen jeudi.', category: 'documents', city: 'Salle TP', date: '2026-11-18', views: 154, img: 'https://images.unsplash.com/photo-1456735190827-d1262f71b8a3?w=800&q=80&auto=format&fit=crop' },
   { id: 112, title: 'Perdu : écharpe tricotée bordeaux', desc: 'Perdue au Secrétariat en déposant un dossier. Fait main.', category: 'clothing', city: 'Secrétariat', date: '2026-11-13', views: 97, img: 'https://images.unsplash.com/photo-1520903920243-00d872a2d1c9?w=800&q=80&auto=format&fit=crop' }
 ];
+
+/* ============ ANNONCES PUBLIÉES VIA « DÉCLARER » (localStorage « fl-items ») ============
+   Les annonces de l'utilisateur passent en tête de liste, avant les exemples. */
+const BASE_FOUND = foundItems.slice(), BASE_LOST = lostItems.slice();
+const USER_CAT = { tech: 'electronics', docs: 'documents', keys: 'accessories', clothes: 'clothing', bags: 'accessories', other: 'accessories' };
+/* sans photo : icône + dégradé de la catégorie, comme dans Profil */
+const USER_ICON = {
+  tech: ['📱', '#dfe7f5', '#8fa6d6'], docs: ['📄', '#e8dccb', '#c9a97b'], keys: ['🔑', '#e3f3ec', '#8fcdb0'],
+  clothes: ['👕', '#f1dfe8', '#d79ab8'], bags: ['🎒', '#cfd5dc', '#8e99a6'], other: ['📦', '#ece6d8', '#c4b58f']
+};
+const phStyle = (it) => 'background:linear-gradient(135deg,' + it.c1 + ',' + it.c2 + ')';
+
+function syncUserItems() {
+  let saved = [];
+  try { saved = JSON.parse(localStorage.getItem('fl-items') || '[]'); } catch (e) {}
+  const mine = { found: [], lost: [] };
+  (Array.isArray(saved) ? saved : []).forEach((x) => {
+    if (!x || x.st === 'returned' || !mine[x.type]) return;
+    if (x.l && !FACULTY_PLACES.includes(x.l)) FACULTY_PLACES.push(x.l);   // le lieu saisi devient filtrable
+    const photo = (window.Base && Base.photo(x.id)) || '';
+    const ic = USER_ICON[x.c] || USER_ICON.other;
+    mine[x.type].push({
+      id: x.id, title: x.t, desc: x.ds || '', category: USER_CAT[x.c] || 'accessories', city: x.l || '',
+      date: x.date, views: Number(x.r) || 0, img: photo || FALLBACK_IMG,
+      emoji: photo ? '' : ic[0], c1: ic[1], c2: ic[2]
+    });
+  });
+  foundItems.splice(0, foundItems.length, ...mine.found, ...BASE_FOUND);
+  lostItems.splice(0, lostItems.length, ...mine.lost, ...BASE_LOST);
+}
+syncUserItems();
+window.addEventListener('storage', (e) => { if (e.key === 'fl-items' || e.key === 'fl-photos') { syncUserItems(); render(); } });
 
 /* ============ TRADUCTION FR / AR ============ */
 const OBJ_I18N = {
@@ -93,6 +126,12 @@ const OBJ_I18N = {
     'modal-place': 'Lieu',
     'modal-date': 'Date',
     'modal-views': 'Vues',
+    'declare-note-found': 'Pour réclamer, présentez-vous au bureau avec votre carte étudiante et une preuve.',
+    'declare-note-lost': 'Pour déclarer avoir aperçu ou retrouvé cet objet, signalez-le au bureau ou via la déclaration.',
+    'declare-hint': 'Vérification requise sur place.',
+    'claim-found': "C'est mon objet",
+    'claim-lost': 'Je l\'ai vu — signaler',
+    'share-toast': 'Lien copié dans le presse-papiers.',
     'empty-title': 'Aucun objet trouvé',
     'empty-desc': 'Essayez d’élargir vos critères : retirez un filtre, changez de lieu ou modifiez les dates.',
     'empty-reset': 'Réinitialiser les filtres',
@@ -165,6 +204,12 @@ const OBJ_I18N = {
     'modal-place': 'المكان',
     'modal-date': 'التاريخ',
     'modal-views': 'المشاهدات',
+    'declare-note-found': 'للتصريح بملكية هذا الشيء، توجه إلى المكتب مصحوباً ببطاقة الطالب وإثبات الملكية.',
+    'declare-note-lost': 'للتصريح بمشاهدة أو العثور على هذا الشيء، أبلغ المكتب أو عبر التصريح.',
+    'declare-hint': 'يلزم التحقق في عين المكان.',
+    'claim-found': 'هذا غرضي',
+    'claim-lost': 'لقد رأيته — أبلغ',
+    'share-toast': 'تم نسخ الرابط إلى الحافظة.',
     'empty-title': 'لم يتم العثور على أي شيء',
     'empty-desc': 'حاول توسيع معايير البحث: أزل فلتراً، غيّر المكان أو عدّل التواريخ.',
     'empty-reset': 'إعادة ضبط الفلاتر',
@@ -435,7 +480,7 @@ function cardHTML(it, idx) {
   return (
     '<article class="item-card" style="animation-delay:' + Math.min(idx * 60, 300) + 'ms">' +
       '<div class="card-media">' +
-        '<img src="' + esc(it.img) + '" alt="' + esc(it.title) + '" loading="lazy" onerror="this.onerror=null;this.src=\'' + FALLBACK_IMG + '\'">' +
+        (it.emoji ? '<div class="emoji-ph" style="' + phStyle(it) + '" aria-hidden="true"><span>' + it.emoji + '</span></div>' : '<img src="' + esc(it.img) + '" alt="' + esc(it.title) + '" loading="lazy" onerror="this.onerror=null;this.src=\'' + FALLBACK_IMG + '\'">') +
         '<span class="badge-trouve' + (lost ? ' badge-perdu' : '') + '"><i data-lucide="' + (lost ? 'search' : 'badge-check') + '" class="w-3 h-3"></i> ' + esc(lost ? tr('badge-lost') : tr('badge-found')) + '</span>' +
         '<span class="views-pill"><i data-lucide="eye" class="w-3 h-3"></i> ' + esc(it.views) + '</span>' +
       '</div>' +
@@ -554,21 +599,52 @@ function openModal(id) {
   if (!item) return;
   item.views += 1;
   const lost = lostItems.some((x) => Number(x.id) === Number(id));
+  const placeName = trPlace(item.city);
+  const catName = trCat(item.category);
+
   $('modal-body').innerHTML =
-    '<img class="hero-img" src="' + esc(item.img) + '" alt="' + esc(item.title) + '">' +
-    '<div class="p-5 space-y-3">' +
-      '<span class="text-xs font-bold uppercase px-2.5 py-1 rounded-full ' + (lost ? 'bg-orange-100 text-orange-800' : 'bg-emerald-100 text-emerald-800') + '">' + esc(lost ? tr('modal-lost') : tr('modal-found')) + '</span>' +
-      '<h2 id="modal-title" class="text-xl font-extrabold text-neutral-900">' + esc(item.title) + '</h2>' +
-      '<p class="text-sm text-neutral-600">' + esc(item.desc) + '</p>' +
-      '<div class="text-xs text-neutral-600 bg-stone-50 p-3 rounded-xl border border-stone-200 space-y-1">' +
-        '<div><strong>' + esc(tr('modal-place')) + ' :</strong> ' + esc(trPlace(item.city)) + '</div>' +
-        '<div><strong>' + esc(tr('modal-date')) + ' :</strong> ' + esc(fmtDate(item.date)) + '</div>' +
-        '<div><strong>' + esc(tr('modal-views')) + ' :</strong> ' + esc(item.views) + '</div>' +
+    (item.emoji ? '<div class="hero-img emoji-ph" style="' + phStyle(item) + '" aria-hidden="true"><span>' + item.emoji + '</span></div>' : '<img class="hero-img" src="' + esc(item.img) + '" alt="' + esc(item.title) + '" onerror="this.onerror=null;this.src=\'' + FALLBACK_IMG + '\'">') +
+    '<div class="modal-detail-content">' +
+      '<div class="modal-tags-row">' +
+        '<span class="modal-status-badge' + (lost ? ' is-lost' : '') + '">' + esc(lost ? tr('badge-lost') : tr('badge-found')) + '</span>' +
+        '<span class="modal-meta-pill">' + esc(catName) + '</span>' +
+        '<span class="modal-meta-pill">' + esc(placeName) + '</span>' +
+      '</div>' +
+      '<h2 id="modal-title" class="modal-heading">' + esc(item.title) + '</h2>' +
+      '<div class="modal-meta-line">' +
+        '<span><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> ' + esc(placeName) + '</span>' +
+        '<span><i data-lucide="calendar" class="w-3.5 h-3.5"></i> ' + esc(fmtDate(item.date)) + '</span>' +
+        '<span><i data-lucide="eye" class="w-3.5 h-3.5"></i> ' + esc(item.views) + ' ' + esc(tr('modal-views').toLowerCase()) + '</span>' +
+      '</div>' +
+      '<p class="modal-desc">' + esc(item.desc) + '</p>' +
+      '<div class="modal-declare-box">' +
+        '<i data-lucide="shield-alert" aria-hidden="true"></i>' +
+        '<span>' + esc(lost ? tr('declare-note-lost') : tr('declare-note-found')) + '</span>' +
+      '</div>' +
+      '<div class="modal-actions">' +
+        '<button type="button" id="modal-claim-btn" class="modal-claim-btn">' +
+          '<i data-lucide="hand-helping" class="w-4 h-4" aria-hidden="true"></i> ' + esc(lost ? tr('claim-lost') : tr('claim-found')) +
+        '</button>' +
+        '<button type="button" id="modal-share-btn" class="modal-share-btn" aria-label="Partager">' +
+          '<i data-lucide="share-2" class="w-4 h-4" aria-hidden="true"></i>' +
+        '</button>' +
       '</div>' +
     '</div>';
+
   $('modal-overlay').hidden = false;
   safeIcons();
   render();
+
+  $('modal-claim-btn')?.addEventListener('click', () => showToast(tr('declare-hint')));
+  $('modal-share-btn')?.addEventListener('click', async () => {
+    const shareUrl = location.origin + location.pathname + '#' + (lost ? 'lost' : 'found') + '-item-' + item.id;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(shareUrl);
+      }
+    } catch (e) {}
+    showToast(tr('share-toast'));
+  });
 }
 
 function bindEvents() {

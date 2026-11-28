@@ -5,8 +5,8 @@ const $ = id => document.getElementById(id);
 const read = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch { return d; } };
 const getUsers = () => { const u = read("foundletsUsers", []); return Array.isArray(u) ? u : []; };
 const validEmail = e => /^[a-zA-Z0-9._%+-]+@uca\.ac\.ma$/i.test(e);
-const PAGES_OK = ["declarer.html", "objetperdues.html", "objettrouves.html", "Profil.html"];
-const nextPage = () => { const n = new URLSearchParams(location.search).get("next"); return PAGES_OK.includes(n) ? n : "acceuil.html"; };
+const PAGES_OK = ["declarer.html", "objet_perdues_trouves.html", "Profil.html"];
+const nextPage = () => { const n = new URLSearchParams(location.search).get("next"); return PAGES_OK.includes(n) ? n : "Profil.html"; };
 
 /* ---------- sections + messages ---------- */
 const sections = { welcome: $("welcomeSection"), login: $("loginSection"), register: $("registerSection") };

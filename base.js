@@ -19,17 +19,15 @@
   window.__baseLoaded = true;
 
   /* ============ RÉGLAGES (modifie ici = modifié dans toutes les pages) ============ */
-  var PAGES   = {
-    home: 'accueil.html',
-    lost: 'objet_perdues_trouves.html#lost',
-    found: 'objet_perdues_trouves.html#found',
-    contact: 'Contact.html'
-  };
+  var COMBINED = 'objet_perdues_trouves.html';
+  var PAGES = { home: 'accueil.html', lost: COMBINED + '#lost', found: COMBINED + '#found', contact: 'Contact.html' };
   var DECLARE = 'declarer.html', DASH = 'Profil.html', LOGIN = 'connexion.html';
-  var K = { dark: 'fl-dark', lang: 'fl-lang', session: 'fl-session' };
-  var PROTECTED_PAGES = ['objet_perdues_trouves.html', 'declarer.html'];   // réservées aux membres
+  var K = { dark: 'fl-dark', lang: 'fl-lang', session: 'fl-session' }, NK = 'fl-notifs', PK = 'fl-photos';
+  var PROTECTED_PAGES = [COMBINED, 'declarer.html'];   // réservées aux membres
 
+  /* ============ OUTILS ============ */
   var $ = function (id) { return document.getElementById(id); };
+  var $$ = function (s) { return document.querySelectorAll(s); };
   var store = {
     get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
@@ -37,50 +35,25 @@
   };
   function read(k, d) { try { var v = JSON.parse(store.get(k)); return v == null ? d : v; } catch (e) { return d; } }
   function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  function list(k) { var a = read(k, []); return Array.isArray(a) ? a : []; }
+  function low(s) { return String(s || '').toLowerCase(); }
 
-  function injectCSS() {
-    if ($('base-injected-css')) return;
-    var st = document.createElement('style');
-    st.id = 'base-injected-css';
-    st.textContent = CSS;
-    document.head.appendChild(st);
-  }
-
-  function closeAll() {
-    document.querySelectorAll('.pop').forEach(function (p) { p.classList.add('hidden'); });
-    document.querySelectorAll('.icon-button.open, .profile-pill.open').forEach(function (b) { b.classList.remove('open'); });
-  }
-
-  function toggle(id) {
-    var el = $(id);
-    if (!el) return;
-    var willOpen = el.classList.contains('hidden');
-    closeAll();
-    if (willOpen) {
-      el.classList.remove('hidden');
-      var triggerMap = { 'lang-menu': 'lang-btn', 'notif-popover': 'notif-trigger', 'profile-panel': 'profile-trigger', 'profile-menu': 'profile-trigger-in' };
-      var tr = $(triggerMap[id]);
-      if (tr) tr.classList.add('open');
-    }
-  }
-
+  /* ============ PAGES / SESSION / PROFILS ============ */
   function pageFile() { return location.pathname.split('/').pop() || ''; }
   function needsLogin() { return document.body.hasAttribute('data-protected') || PROTECTED_PAGES.indexOf(pageFile().toLowerCase()) !== -1; }
   function goLogin() { location.replace(LOGIN + '?next=' + encodeURIComponent(pageFile())); }
 
   /* Session valide = session enregistrée ET compte existant dans « foundletsUsers » */
   function getUser() {
-    var s = read(K.session, null), users = read('foundletsUsers', []);
-    if (!s || !s.email || !Array.isArray(users)) return null;
-    var m = String(s.email).toLowerCase();
-    return users.some(function (u) { return u && String(u.email).toLowerCase() === m; }) ? s : null;
+    var s = read(K.session, null);
+    return s && s.email && list('foundletsUsers').some(function (u) { return u && low(u.email) === low(s.email); }) ? s : null;
   }
 
   /* Un profil par utilisateur : « fl-profil » = personne connectée, « fl-profils » = tous, rangés par email */
   function swapProfile(email) {
     var all = read('fl-profils', {}), cur = read('fl-profil', null);
-    if (cur && cur.email) all[String(cur.email).toLowerCase()] = cur;
-    var next = email && all[String(email).toLowerCase()];
+    if (cur && cur.email) all[low(cur.email)] = cur;
+    var next = email && all[low(email)];
     if (next) write('fl-profil', next); else store.del('fl-profil');
     write('fl-profils', all);
   }
@@ -93,24 +66,21 @@
       var t = x.created || new Date((x.date || x.d) + 'T00:00:00').getTime();
       return isNaN(t) || t >= cut;
     };
-    function prunePubs(p) {
+    var prune = function (p) {
       if (!p || !Array.isArray(p.pubs)) return false;
       var f = p.pubs.filter(fresh), changed = f.length !== p.pubs.length;
       p.pubs = f; return changed;
-    }
-    var items = read('fl-items', []);
-    if (Array.isArray(items)) { var keep = items.filter(fresh); if (keep.length !== items.length) write('fl-items', keep); }
-    var all = read('fl-profils', {}), ch = false;
-    Object.keys(all).forEach(function (k) { if (prunePubs(all[k])) ch = true; });
+    };
+    var items = list('fl-items'), keep = items.filter(fresh);
+    if (keep.length !== items.length) write('fl-items', keep);
+    var all = read('fl-profils', {}), ch = false, me = read('fl-profil', null);
+    Object.keys(all).forEach(function (k) { if (prune(all[k])) ch = true; });
     if (ch) write('fl-profils', all);
-    var me = read('fl-profil', null);
-    if (prunePubs(me)) write('fl-profil', me);
+    if (prune(me)) write('fl-profil', me);
   }
 
-  /* Photos des annonces : « fl-photos » { idAnnonce: dataURL }, compressées (JPEG, 800px max) */
-  var PK = 'fl-photos';
-  function readPhotos() { var o = read(PK, {}); return (o && typeof o === 'object' && !Array.isArray(o)) ? o : {}; }
-  function writePhotos(o) { return write(PK, o); }
+  /* ============ PHOTOS DES ANNONCES : « fl-photos » { idAnnonce: dataURL }, JPEG 800px max ============ */
+  function readPhotos() { var o = read(PK, {}); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; }
   function compressImage(file) {
     return new Promise(function (resolve, reject) {
       var fr = new FileReader();
@@ -119,10 +89,8 @@
         var img = new Image();
         img.onerror = reject;
         img.onload = function () {
-          var max = 800, k = Math.min(1, max / Math.max(img.width, img.height));
-          var cv = document.createElement('canvas');
+          var k = Math.min(1, 800 / Math.max(img.width, img.height)), cv = document.createElement('canvas'), ctx = cv.getContext('2d');
           cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
-          var ctx = cv.getContext('2d');
           ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
           ctx.drawImage(img, 0, 0, cv.width, cv.height);
           var q = 0.75, out = cv.toDataURL('image/jpeg', q);
@@ -134,38 +102,44 @@
       fr.readAsDataURL(file);
     });
   }
-  function cleanPhotos() {
-    var P = readPhotos(), ids = {}, ch = false, items = read('fl-items', []);
-    if (Array.isArray(items)) items.forEach(function (x) { if (x) ids[x.id] = 1; });
+  function cleanPhotos() {   // supprime les photos dont l'annonce n'existe plus
+    var P = readPhotos(), ids = {}, ch = false;
+    list('fl-items').forEach(function (x) { if (x) ids[x.id] = 1; });
     Object.keys(P).forEach(function (k) { if (!ids[k]) { delete P[k]; ch = true; } });
-    if (ch) writePhotos(P);
+    if (ch) write(PK, P);
   }
 
-  /* ============ TRADUCTIONS ============ */
+  /* ============ TRADUCTIONS (les pages peuvent en ajouter : Base.addTranslations) ============ */
   var T = {
     fr: { 'nav-home': 'Accueil', 'nav-lost': 'Objets perdus', 'nav-found': 'Objets trouvés', 'nav-contact': 'Contact', 'nav-publish': 'Déclarer', login: 'Se connecter', signup: 'Créer un compte', 'f-nav': 'Navigation', 'f-home': 'Accueil', 'f-lost': 'Objets perdus', 'f-found': 'Objets trouvés', 'f-declare': 'Déclarer un objet', 'f-res': 'Ressources', 'f-about': 'À propos', 'f-contact': 'Contact', 'f-how': 'Comment ça marche', 'f-faq': 'FAQ', 'f-love': 'Vous aimez l’idée ?', 'f-spread': 'Faites passer le mot !', 'f-like': 'Aimez, abonnez-vous et partagez nos réseaux sociaux', 'f-find': 'Une trouvaille ?', 'f-findtxt': 'Vous avez mis la main sur un objet oublié dans un amphi ou la bibliothèque ?', 'f-report': 'Signaler un objet', 'f-copy': '© 2026 Foundlt - Faculté des Sciences Semlalia Marrakech. Tous droits réservés.', myads: 'Mes annonces', logout: 'Déconnexion', notifs: 'Notifications', markall: 'Tout lire', nonotifs: 'Aucune notification' },
     ar: { 'nav-home': 'الرئيسية', 'nav-lost': 'الأشياء المفقودة', 'nav-found': 'الأشياء الموجودة', 'nav-contact': 'اتصل بنا', 'nav-publish': 'أعلن', login: 'تسجيل الدخول', signup: 'إنشاء حساب', 'f-nav': 'التنقل', 'f-home': 'الرئيسية', 'f-lost': 'الأشياء المفقودة', 'f-found': 'الأشياء الموجودة', 'f-declare': 'التصريح بشيء', 'f-res': 'الموارد', 'f-about': 'حول', 'f-contact': 'اتصل بنا', 'f-how': 'كيف يعمل', 'f-faq': 'الأسئلة الشائعة', 'f-love': 'أعجبتك الفكرة؟', 'f-spread': 'انشر الخبر!', 'f-like': 'أعجب بصفحاتنا واشترك وشارك على مواقع التواصل', 'f-find': 'وجدت شيئاً؟', 'f-findtxt': 'هل عثرت على شيء منسي في مدرج أو في المكتبة؟', 'f-report': 'التصريح بشيء', 'f-copy': '© 2026 Foundlt - كلية العلوم السملالية مراكش. جميع الحقوق محفوظة.', myads: 'إعلاناتي', logout: 'تسجيل الخروج', notifs: 'الإشعارات', markall: 'قراءة الكل', nonotifs: 'لا توجد إشعارات' }
   };
 
-  /* ============ NOTIFICATIONS ============ */
-  var NK = 'fl-notifs';
-  function allNotifs() { var a = read(NK, []); return Array.isArray(a) ? a : []; }
-  function myEmail() { var u = getUser(); return u && u.email ? String(u.email).toLowerCase() : ''; }
+  /* ============ NOTIFICATIONS (« fl-notifs », une liste par destinataire = email) ============ */
+  function myEmail() { var u = getUser(); return u && u.email ? low(u.email) : ''; }
   function renderNotifs() {
-    var listEl = $('notif-list'), dotEl = $('notif-dot');
-    if (!listEl) return;
-    var me = myEmail();
-    var mine = me ? allNotifs().filter(function (n) { return String(n.to || '').toLowerCase() === me; }) : [];
-    var unread = mine.some(function (n) { return !n.read; });
-    if (dotEl) dotEl.classList.toggle('hidden', !unread);
-    if (!mine.length) {
-      var lang = document.documentElement.lang === 'ar' ? 'ar' : 'fr';
-      listEl.innerHTML = '<div class="notif-item">' + (T[lang].nonotifs || 'Aucune notification') + '</div>';
-      return;
-    }
-    listEl.innerHTML = mine.slice().reverse().map(function (n) {
+    var box = $('notif-list'), dot = $('notif-dot');
+    if (!box) return;
+    var me = myEmail(), mine = me ? list(NK).filter(function (n) { return low(n.to) === me; }) : [];
+    if (dot) dot.classList.toggle('hidden', !mine.some(function (n) { return !n.read; }));
+    box.innerHTML = mine.length ? mine.slice().reverse().map(function (n) {
       return '<div class="notif-item' + (n.read ? '' : ' unread') + '"><div class="font-bold">' + (n.by || '') + '</div><div>' + (n.title || '') + '</div><div>' + (n.msg || '') + '</div></div>';
-    }).join('');
+    }).join('') : '<div class="notif-item">' + (T[document.documentElement.lang === 'ar' ? 'ar' : 'fr'].nonotifs || 'Aucune notification') + '</div>';
+  }
+
+  /* ============ INTERFACE : panneaux, langue, profil ============ */
+  function closeAll() {
+    $$('.pop').forEach(function (p) { p.classList.add('hidden'); });
+    $$('.icon-button.open, .profile-pill.open').forEach(function (b) { b.classList.remove('open'); });
+  }
+  function toggle(id) {
+    var el = $(id); if (!el) return;
+    var open = el.classList.contains('hidden');
+    closeAll();
+    if (!open) return;
+    el.classList.remove('hidden');
+    var tr = $({ 'lang-menu': 'lang-btn', 'notif-popover': 'notif-trigger', 'profile-panel': 'profile-trigger', 'profile-menu': 'profile-trigger-in' }[id]);
+    if (tr) tr.classList.add('open');
   }
 
   function setLanguage(l) {
@@ -173,14 +147,8 @@
     var root = document.documentElement;
     root.lang = l; root.dir = l === 'ar' ? 'rtl' : 'ltr';
     if ($('current-lang-text')) $('current-lang-text').textContent = l.toUpperCase();
-    document.querySelectorAll('[data-i18n]').forEach(function (el) {
-      var v = T[l][el.dataset.i18n];
-      if (v !== undefined) el.textContent = v;
-    });
-    document.querySelectorAll('[data-i18n-ph]').forEach(function (el) {
-      var p = T[l][el.dataset.i18nPh];
-      if (p !== undefined) el.placeholder = p;
-    });
+    $$('[data-i18n]').forEach(function (el) { var v = T[l][el.dataset.i18n]; if (v !== undefined) el.textContent = v; });
+    $$('[data-i18n-ph]').forEach(function (el) { var p = T[l][el.dataset.i18nPh]; if (p !== undefined) el.placeholder = p; });
     store.set(K.lang, l);
     renderNotifs(); closeAll();
     document.dispatchEvent(new CustomEvent('base:lang', { detail: l }));
@@ -188,104 +156,84 @@
 
   function syncProfile() {
     var user = getUser(); if (!user) return;
-    var P = read('fl-profil', null);
-    var name = (P && P.name) || user.name || '';
-    document.querySelectorAll('.profile-name').forEach(function (e) { e.textContent = name.split(' ')[0]; });
-    if (P && P.av) {
-      document.querySelectorAll('.profile-pill .avatar-circle').forEach(function (c) {
-        c.innerHTML = '<span style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:19px;background:#e8e4da">' + P.av + '</span>';
-      });
-    }
+    var P = read('fl-profil', null), name = (P && P.name) || user.name || '';
+    $$('.profile-name').forEach(function (e) { e.textContent = name.split(' ')[0]; });
+    if (P && P.av) $$('.profile-pill .avatar-circle').forEach(function (c) {
+      c.innerHTML = '<span style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:19px;background:#e8e4da">' + P.av + '</span>';
+    });
   }
 
   function setAuth(user) {
     document.documentElement.dataset.auth = user ? 'in' : 'out';
     if (user) {
-      var seed = encodeURIComponent(user.name || 'user');
-      document.querySelectorAll('.profile-pill img, .profile-menu img').forEach(function (i) {
-        i.src = 'https://api.dicebear.com/7.x/avataaars/svg?seed=' + seed; i.alt = user.name || '';
-      });
-      document.querySelectorAll('.profile-name').forEach(function (e) { e.textContent = (user.name || '').split(' ')[0]; });
-      var b = document.querySelector('.profile-menu .font-bold'); if (b) b.textContent = user.name || '';
-      var m = document.querySelector('.profile-menu .menu-email'); if (m) m.textContent = user.email || '';
+      var seed = encodeURIComponent(user.name || 'user'), first = (user.name || '').split(' ')[0];
+      $$('.profile-pill img, .profile-menu img').forEach(function (i) { i.src = 'https://api.dicebear.com/7.x/avataaars/svg?seed=' + seed; i.alt = user.name || ''; });
+      $$('.profile-name').forEach(function (e) { e.textContent = first; });
+      var b = document.querySelector('.profile-menu .font-bold'), m = document.querySelector('.profile-menu .menu-email');
+      if (b) b.textContent = user.name || '';
+      if (m) m.textContent = user.email || '';
     }
-    syncProfile();
-    renderNotifs(); closeAll();
+    syncProfile(); renderNotifs(); closeAll();
     document.dispatchEvent(new CustomEvent('base:auth', { detail: user }));
   }
 
+  /* liens de navigation + page active (avec support #lost / #found sur objet_perdues_trouves.html) */
+  function syncNavActive() {
+    var file = (pageFile() || 'accueil.html').toLowerCase(), hash = (location.hash || '').toLowerCase();
+    $$('[data-view]').forEach(function (a) {
+      var href = PAGES[a.dataset.view]; if (!href) return;
+      a.setAttribute('href', href);
+      var p = href.toLowerCase().split('#'), h = p[1] ? '#' + p[1] : '';
+      a.classList.toggle('active', file === COMBINED && p[0] === COMBINED && h ? hash === h : p[0] === file);
+    });
+  }
+
   function init() {
-    purgeExpired();
-    cleanPhotos();
-    injectCSS();
+    purgeExpired(); cleanPhotos();
+    if (!$('base-injected-css')) {
+      var st = document.createElement('style'); st.id = 'base-injected-css'; st.textContent = CSS; document.head.appendChild(st);
+    }
     document.body.insertAdjacentHTML('afterbegin', BG_NAV);
     document.body.insertAdjacentHTML('beforeend', FOOTER);
     var nt = $('notif-trigger');
     if (nt && !$('notif-dot')) { var dot = document.createElement('span'); dot.id = 'notif-dot'; dot.className = 'notif-dot hidden'; nt.appendChild(dot); }
     window.addEventListener('storage', function (e) { if (e.key === NK || e.key === K.session) renderNotifs(); });
 
-    /* liens de navigation + page active (avec support #lost / #found sur objet_perdues_trouves.html) */
-    function syncNavActive() {
-      var currentFile = (location.pathname.split('/').pop() || 'accueil.html').toLowerCase();
-      var currentHash = (location.hash || '').toLowerCase();
-      document.querySelectorAll('[data-view]').forEach(function (a) {
-        var href = PAGES[a.dataset.view];
-        if (!href) return;
-        a.setAttribute('href', href);
-        var parts = href.toLowerCase().split('#');
-        var targetFile = parts[0];
-        var targetHash = parts[1] ? '#' + parts[1] : '';
-        var isActive = false;
-        if (currentFile === 'objet_perdues_trouves.html' && targetFile === 'objet_perdues_trouves.html') {
-          isActive = targetHash ? (currentHash === targetHash) : true;
-        } else {
-          isActive = (targetFile === currentFile);
-        }
-        a.classList.toggle('active', isActive);
-      });
-    }
     syncNavActive();
     window.addEventListener('hashchange', syncNavActive);
-
-    document.querySelectorAll('.btn-declare').forEach(function (a) { a.setAttribute('href', DECLARE); });
+    $$('.btn-declare').forEach(function (a) { a.setAttribute('href', DECLARE); });
     if ($('logo-home')) $('logo-home').setAttribute('href', PAGES.home);
 
-    /* menu mobile, thème */
-    if ($('mobile-burger')) $('mobile-burger').onclick = function () { $('mobile-menu').classList.toggle('hidden'); };
+    /* clics : menu mobile, thème, langue, panneaux (un seul ensemble d'écouteurs, sans erreur si un élément manque) */
+    var on = function (id, fn) { if ($(id)) $(id).onclick = fn; };
+    on('mobile-burger', function () { $('mobile-menu').classList.toggle('hidden'); });
     document.documentElement.classList.toggle('dark', !!store.get(K.dark));
-    if ($('theme-toggle')) $('theme-toggle').onclick = function () {
-      var dark = document.documentElement.classList.toggle('dark');
-      store.set(K.dark, dark ? '1' : '');
-    };
-
-    /* langue, panneaux */
-    if ($('lang-btn')) $('lang-btn').onclick = function () { setLanguage(document.documentElement.lang === 'ar' ? 'fr' : 'ar'); };
-    document.querySelectorAll('[data-lang]').forEach(function (b) { b.onclick = function () { setLanguage(b.dataset.lang); }; });
-    if ($('profile-trigger')) $('profile-trigger').onclick = function () { toggle('profile-panel'); };
-    if ($('profile-trigger-in')) $('profile-trigger-in').onclick = function () { location.href = DASH; };
-    if ($('notif-trigger')) $('notif-trigger').onclick = function () { toggle('notif-popover'); };
+    on('theme-toggle', function () { store.set(K.dark, document.documentElement.classList.toggle('dark') ? '1' : ''); });
+    on('lang-btn', function () { setLanguage(document.documentElement.lang === 'ar' ? 'fr' : 'ar'); });
+    $$('[data-lang]').forEach(function (b) { b.onclick = function () { setLanguage(b.dataset.lang); }; });
+    on('profile-trigger', function () { toggle('profile-panel'); });
+    on('profile-trigger-in', function () { location.href = DASH; });
+    on('goto-dashboard', function () { location.href = DASH; });
+    on('notif-trigger', function () { toggle('notif-popover'); });
+    on('logout-btn', function () { Base.logout(); });
+    on('mark-all-read', function () {
+      var me = myEmail(), a = list(NK);
+      a.forEach(function (n) { if (low(n.to) === me) n.read = true; });
+      write(NK, a); renderNotifs();
+    });
     document.addEventListener('click', function (e) {
       if (!e.target.closest('.lang-wrapper, .profile-wrapper, .notification-wrapper')) closeAll();
-    });
-    if ($('mark-all-read')) $('mark-all-read').onclick = function () { var me = myEmail(); var a = allNotifs(); a.forEach(function (n) { if (n.to === me) n.read = true; }); store.set(NK, JSON.stringify(a)); renderNotifs(); };
-
-    /* invité : un clic sur un lien protégé mène à la connexion, puis retour à la page voulue */
-    document.addEventListener('click', function (e) {
+      /* invité : un clic sur un lien protégé mène à la connexion, puis retour à la page voulue */
       var a = e.target.closest && e.target.closest('a[href]');
       if (!a || getUser()) return;
       var f = (a.getAttribute('href') || '').split('#')[0].split('?')[0].split('/').pop();
-      if (PROTECTED_PAGES.indexOf(f.toLowerCase()) !== -1) {
-        e.preventDefault();
-        location.href = LOGIN + '?next=' + encodeURIComponent(f);
-      }
+      if (PROTECTED_PAGES.indexOf(f.toLowerCase()) !== -1) { e.preventDefault(); location.href = LOGIN + '?next=' + encodeURIComponent(f); }
     });
 
     /* session */
     var user = getUser();
     if (!user && store.get(K.session)) { swapProfile(null); store.del(K.session); }
     if (needsLogin() && !user) { goLogin(); return; }
-    if ($('goto-dashboard')) $('goto-dashboard').onclick = function () { location.href = DASH; };
-    if ($('logout-btn')) $('logout-btn').onclick = function () { Base.logout(); };
     setAuth(user);
     setLanguage(store.get(K.lang) || 'fr');
   }
@@ -293,36 +241,32 @@
   /* ============ API pour les pages ============ */
   var Base = window.Base = {
     user: getUser,
-    login: function (user) { swapProfile(user.email); store.set(K.session, JSON.stringify({ name: user.name, email: user.email })); setAuth(getUser()); },
+    login: function (user) { swapProfile(user.email); write(K.session, { name: user.name, email: user.email }); setAuth(getUser()); },
     logout: function () {
       swapProfile(null); store.del(K.session); setAuth(null);
       if (needsLogin()) location.replace(LOGIN);
     },
     respond: function (itemId, msg) {
       var u = getUser(); if (!u) return false;
-      var items = read('fl-items', []);
-      var it = items.filter(function (x) { return x.id == itemId; })[0];
-      if (!it || !it.owner) return false;
-      if (String(it.owner).toLowerCase() === String(u.email).toLowerCase()) return false;
-      var a = allNotifs();
-      a.push({ id: Date.now() + '-' + Math.random().toString(36).slice(2, 7), to: String(it.owner).toLowerCase(), type: it.type === 'lost' ? 'found' : 'claim',
+      var it = list('fl-items').filter(function (x) { return x.id == itemId; })[0];
+      if (!it || !it.owner || low(it.owner) === low(u.email)) return false;
+      var a = list(NK);
+      a.push({ id: Date.now() + '-' + Math.random().toString(36).slice(2, 7), to: low(it.owner), type: it.type === 'lost' ? 'found' : 'claim',
                by: u.name || u.email, email: u.email, title: it.t, msg: String(msg || '').slice(0, 200), itemId: it.id, at: Date.now(), read: false });
-      store.set(NK, JSON.stringify(a)); renderNotifs(); return true;
+      write(NK, a); renderNotifs(); return true;
     },
     items: function (type) {
-      var list = read('fl-items', []);
-      if (!Array.isArray(list)) list = [];
-      var today = new Date(); today.setHours(0, 0, 0, 0), PH = readPhotos();
-      return list.filter(function (x) { return x && x.type === type && x.st !== 'returned'; }).map(function (x) {
+      var today = new Date(), PH = readPhotos(); today.setHours(0, 0, 0, 0);
+      return list('fl-items').filter(function (x) { return x && x.type === type && x.st !== 'returned'; }).map(function (x) {
         var d = Math.round((today - new Date(x.date + 'T00:00:00')) / 864e5);
-        return { id: x.id, c: x.c, t: x.t, l: x.l, d: (isNaN(d) || d < 0) ? 0 : d, r: Number(x.r) || 0, ds: x.ds || '', ph: PH[x.id] || '', created: x.created || 0 };
+        return { id: x.id, c: x.c, t: x.t, l: x.l, d: isNaN(d) || d < 0 ? 0 : d, r: Number(x.r) || 0, ds: x.ds || '', ph: PH[x.id] || '', created: x.created || 0 };
       });
     },
     savePhoto: function (id, file) {
-      return compressImage(file).then(function (url) { var P = readPhotos(); P[id] = url; return writePhotos(P); }, function () { return false; });
+      return compressImage(file).then(function (url) { var P = readPhotos(); P[id] = url; return write(PK, P); }, function () { return false; });
     },
     photo: function (id) { return readPhotos()[id] || ''; },
-    removePhoto: function (id) { var P = readPhotos(); if (id in P) { delete P[id]; writePhotos(P); } },
+    removePhoto: function (id) { var P = readPhotos(); if (id in P) { delete P[id]; write(PK, P); } },
     setLanguage: setLanguage,
     syncProfile: syncProfile,
     addTranslations: function (extra) {

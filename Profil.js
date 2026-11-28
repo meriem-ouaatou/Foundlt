@@ -122,7 +122,7 @@ function renderHead() {
   $('#big-av').firstChild.nodeType === 3 ? ($('#big-av').firstChild.textContent = S.av) : $('#big-av').prepend(S.av);
   if (window.Base) Base.syncProfile();   // avatar + prénom dans la navbar
   $('#h-name').textContent = S.name;
-  $('#h-meta').textContent = [S.email, S.fac, sinceTxt()].filter(Boolean).join(' · ');
+  $('#h-meta').textContent = [S.email, S.fac, S.age ? S.age + (document.documentElement.lang === 'ar' ? ' سنة' : ' ans') : '', sinceTxt()].filter(Boolean).join(' · ');   // âge + niveau saisis à l'inscription (Connexion)
   $('#rank').textContent = `🎖 ${cur[ci]} • ${t('level')} ${lvl}`;
   $('#n-lost').textContent = S.pubs.filter(p => p.st === 'lost').length;
   $('#n-found').textContent = S.pubs.filter(p => p.st === 'found').length;
