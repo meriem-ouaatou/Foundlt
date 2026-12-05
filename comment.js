@@ -445,6 +445,7 @@ function initShare() {
 
 // ── 7.1 Dictionnaire : texte français EXACT (clé) → arabe (valeur) ──
 // Si vous modifiez un texte dans le HTML, modifiez aussi la clé ici.
+// (Les apostrophes ’ et la faute « Foundlt » sont corrigées automatiquement par norm().)
 const AR = {
   // ── Accessibilité / <head> ──
   "FoundIt — Comment ça marche ? | Objets trouvés de l'université": "FoundIt — كيف يعمل؟ | المفقودات والمعثورات في الجامعة",
@@ -479,6 +480,7 @@ const AR = {
     "من يعثر على غرض يودعه في المكتب، والمالك يسترجعه من المكتب بوثيقة هوية + إثبات. عنوانك ورقم هاتفك يبقيان سريين.",
   "Centre étudiant, Bur. 104": "مركز الطالب، المكتب 104",
   "Lun–Ven · 9h–17h": "الاثنين–الجمعة · 9:00–17:00",
+  "Lun–Ven · 9h–16h:30min": "الاثنين–الجمعة · 9:00–16:30",
 
   // ── Choix du parcours ──
   "Fonctionnement": "طريقة العمل",
@@ -560,8 +562,8 @@ const AR = {
 
   "Étape 3 · Suivi actif": "المرحلة 3 · متابعة نشطة",
   "Votre annonce reste active en toute sécurité": "يبقى إعلانك نشطا بأمان",
-  "L'annonce reste en ligne tant que l'objet perdu n'a pas été retrouvé en toute sécurité, et n'est supprimée qu'au bout d'un an.":
-    "يبقى الإعلان منشورا ما دام الغرض لم يُسترجع بأمان، ولا يُحذف إلا بعد سنة.",
+  "L'annonce reste en ligne tant que l'objet perdu n'a pas été retrouvé en toute sécurité, et n'est supprimée qu'au bout de 3 mois.":
+    "يبقى الإعلان منشورا ما دام الغرض لم يُسترجع بأمان، ولا يُحذف إلا بعد 3 اشهر.",
   "Publication maintenue": "المنشور مستمر",
   "Aucune action requise": "لا إجراء مطلوب",
 
@@ -594,8 +596,8 @@ const AR = {
   "Les demandeurs répondent à des questions réservées au propriétaire. L'équipe refuse les réclamations vagues.":
     "يجيب أصحاب الطلبات عن أسئلة لا يعرف جوابها إلا المالك. ويرفض الفريق الطلبات الغامضة.",
   "Vos données restent sur FoundIt": "بياناتك تبقى على FoundIt",
-  "Vos annonces restent visibles pendant 365 jours : vous avez toute une année pour retrouver votre objet, ou la supprimer dès que vous le récupérez.":
-    "تبقى إعلاناتك ظاهرة 365 يوما: لديك سنة كاملة لاسترجاع غرضك، أو يمكنك حذفها بمجرد استرجاعه.",
+  "Vos annonces restent visibles pendant 3 mois : vous avez des mois entiers pour retrouver votre objet, ou la supprimer dès que vous le récupérez.":
+    "تبقى إعلاناتك ظاهرة 3 أشهر: لديك أشهر كاملة لاسترجاع غرضك، أو يمكنك حذفها بمجرد استرجاعه.",
   "Objets de valeur ? Soin renforcé.": "أغراض ثمينة؟ عناية مضاعفة.",
   "Ordinateurs, pièces d'identité et portefeuilles vont directement au coffre.":
     "الحواسيب ووثائق الهوية والمحافظ تذهب مباشرة إلى الخزنة.",
@@ -626,7 +628,7 @@ const AR = {
   "Moins de 2 minutes": "أقل من دقيقتين",
   "Prêt à retrouver": "مستعد لاسترجاع",
   "vos affaires ?": "أغراضك؟",
-  "Après avoir compris le fonctionnement, passez à l'action : rejoignez 24 000+ étudiants qui ont récupéré portefeuilles, clés, ordinateurs et cette fameuse gourde adorée.":
+  "Après avoir compris le fonctionnement, passez à l'action : rejoignez +24 000 étudiants qui ont récupéré portefeuilles, clés, ordinateurs et cette fameuse gourde adorée.":
     "بعدما فهمت طريقة العمل، حان وقت التنفيذ: انضم إلى أكثر من 24 000 طالب استرجعوا محافظهم ومفاتيحهم وحواسيبهم وحتى قنينة الماء المحبوبة.",
   "Déclarer un objet": "التصريح بغرض",
   "Aller à l'accueil": "الذهاب إلى الرئيسية",
@@ -637,7 +639,7 @@ const AR = {
   "Vidéo bientôt disponible — découvrez les étapes ci-dessous.": "الفيديو سيتوفر قريبا — اكتشف المراحل أدناه.",
   "Affichage : J'ai perdu un objet — 5 étapes": "العرض: ضاع لي غرض — 5 مراحل",
   "Affichage : J'ai trouvé un objet — 5 étapes": "العرض: وجدت غرضا — 5 مراحل",
-  "Merci ! Vous aidez FoundIt à grandir 🐾": "شكرا! أنت تساعد Foundlt على النمو 🐾",
+  "Merci ! Vous aidez FoundIt à grandir 🐾": "شكرا! أنت تساعد FoundIt على النمو 🐾",
   "Lien copié ! Partagez FoundIt autour de vous 🐾": "تم نسخ الرابط! شارك FoundIt مع من حولك 🐾",
   "Merci ! Découvrez notre projet open-source sur GitHub 🐶": "شكرا! اكتشف مشروعنا مفتوح المصدر على GitHub 🐶"
 };
@@ -661,8 +663,15 @@ const isAr = () => {
   return (h.lang || '').toLowerCase().startsWith('ar') || h.dir === 'rtl';
 };
 
-// Normalise un texte (espaces multiples / insécables)
-const norm = (s) => s.replace(/\s+/g, ' ').trim();
+// Normalise un texte pour la recherche dans le dictionnaire :
+//  - espaces multiples / insécables → un seul espace
+//  - apostrophes courbes ’ ‘ → apostrophe droite '
+//  - faute fréquente « Foundlt » (L minuscule) → « FoundIt » (I majuscule)
+const norm = (s) => s
+  .replace(/\s+/g, ' ')
+  .replace(/[’‘]/g, "'")
+  .replace(/Foundlt/gi, 'FoundIt')
+  .trim();
 
 // Cherche la traduction d'un texte déjà normalisé (ou null)
 function arOf(k) {
