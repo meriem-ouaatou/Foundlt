@@ -55,11 +55,16 @@ async function renderAnnonces() {
   const tpl = document.getElementById('annonce-card-template');
   if (!mount || !tpl) return;
   try {
-    const res = await fetch(mount.dataset.source || '/api/annonces', { headers: { Accept: 'application/json' } });
-    if (!res.ok || !(res.headers.get('content-type') || '').includes('json')) return;
-    const data = await res.json();
-    const list = Array.isArray(data) ? data : data && data.annonces;
-    if (!Array.isArray(list) || !list.length) return;
+    const get = t => (window.Base ? window.Base.items(t) : []).map(x => ({ ...x, type: t }));
+const list = [...get('lost'), ...get('found')]
+  .sort((a, b) => (b.created || 0) - (a.created || 0))
+  .map(x => ({
+    categorie: x.c, lieu: x.l, titre: x.t, description: x.ds || x.t,
+    date: new Date(Date.now() - x.d * 864e5).toLocaleDateString('fr-FR'),
+    pointDepot: 'Dépôt physique obligatoire', photo: x.ph,
+    lien: x.type === 'found' ? 'objet_perdues_trouves.html#found' : 'objet_perdues_trouves.html#lost'
+  }));
+if (!list.length) return;
     mount.innerHTML = '';
     mount.classList.add('has-data');
     list.slice(0, 6).forEach(a => {
