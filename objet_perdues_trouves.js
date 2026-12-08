@@ -3,15 +3,13 @@ const CATEGORIES = [
   { id: 'electronics', label: 'Électronique', color: '#2563eb' },
   { id: 'accessories', label: 'Accessoires', color: '#9333ea' },
   { id: 'documents', label: 'Documents', color: '#dc2626' },
-  { id: 'clothing', label: 'Vêtements', color: '#059669' },
-  { id: 'sports', label: 'Sport & Vélo', color: '#ea580c' },
-  { id: 'pets', label: 'Animaux', color: '#ca8a04' }
+  { id: 'clothing', label: 'Vêtements', color: '#059669' }
 ];
 
 const FACULTY_PLACES = [
-  'Amphi A', 'Amphi B', 'Bibliothèque', 'Salle TD 101', 'Salle TP',
-  'Cafétéria', 'Cour principale', 'Parking', 'Résidence universitaire',
-  'Secrétariat', 'Laboratoire', 'Gymnase'
+  'Département informatique', 'Département chimique', 'Département physique',
+  'Département biologie', 'Département géologie', 'Bibliothèque', 'Buvette',
+  'Les salles d\'extension', 'Mosquée'
 ];
 
 /* image de secours 100 % locale (pas de réseau) : s'affiche si la photo ne charge pas */
@@ -19,33 +17,27 @@ const FALLBACK_IMG = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns
 let viewMode = 'grid';
 
 const foundItems = [
-  { id: 1, title: 'iPhone 14 Pro — coque verte', desc: 'Trouvé en Amphi A sur un banc, écran intact, fond d’écran montagne.', category: 'electronics', city: 'Amphi A', date: '2026-11-20', views: 342, img: 'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=800&q=80&auto=format&fit=crop' },
-  { id: 2, title: 'Trousseau de 4 clés + porte-clés tour Eiffel', desc: 'Trouvé en Amphi B, rangée du fond. Anneau métallique avec badge bleu.', category: 'accessories', city: 'Amphi B', date: '2026-11-18', views: 198, img: 'https://images.unsplash.com/photo-1582139329536-e7284fece509?w=800&q=80&auto=format&fit=crop' },
+  { id: 1, title: 'iPhone 14 Pro — coque verte', desc: 'Trouvé au Département informatique sur un banc, écran intact, fond d’écran montagne.', category: 'electronics', city: 'Département informatique', date: '2026-11-20', views: 342, img: 'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=800&q=80&auto=format&fit=crop' },
+  { id: 2, title: 'Trousseau de 4 clés + porte-clés tour Eiffel', desc: 'Trouvé au Département physique, rangée du fond. Anneau métallique avec badge bleu.', category: 'accessories', city: 'Département physique', date: '2026-11-18', views: 198, img: 'https://images.unsplash.com/photo-1582139329536-e7284fece509?w=800&q=80&auto=format&fit=crop' },
   { id: 3, title: 'Sac à dos Herschel gris', desc: 'Oublié à la Bibliothèque, table 12. Contient carnet et gourde.', category: 'clothing', city: 'Bibliothèque', date: '2026-11-15', views: 276, img: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800&q=80&auto=format&fit=crop' },
-  { id: 4, title: 'Passeport + portefeuille cuir', desc: 'Découvert au Secrétariat. Documents à réclamer avec pièce d’identité.', category: 'documents', city: 'Secrétariat', date: '2026-11-22', views: 512, img: 'https://images.unsplash.com/photo-1620101332349-7b0dd39cbd4e?w=800&q=80&auto=format&fit=crop' },
-  { id: 5, title: 'Montre Seiko automatique', desc: 'Trouvée dans la Cour principale, près des bancs. Bracelet acier, fonctionne.', category: 'accessories', city: 'Cour principale', date: '2026-10-28', views: 429, img: 'https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=800&q=80&auto=format&fit=crop' },
-  { id: 6, title: 'Vélo Décathlon Riverside bleu', desc: 'Attaché sans antivol depuis 5 jours au Parking. Gardé au local objets trouvés.', category: 'sports', city: 'Parking', date: '2026-11-10', views: 187, img: 'https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=800&q=80&auto=format&fit=crop' },
-  { id: 7, title: 'Casque Sony WH-1000XM5 noir', desc: 'Oublié à la Cafétéria, table près du comptoir. Housse incluse.', category: 'electronics', city: 'Cafétéria', date: '2026-11-19', views: 264, img: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&q=80&auto=format&fit=crop' },
-  { id: 8, title: 'Doudou lapin beige — enfant', desc: 'Trouvé au Gymnase, gradins côté entrée. Urgent : enfant inconsolable.', category: 'pets', city: 'Gymnase', date: '2026-11-23', views: 631, img: 'https://images.unsplash.com/photo-1559454403-b8fb88521f11?w=800&q=80&auto=format&fit=crop' },
-  { id: 9, title: 'MacBook Air 13” + housse', desc: 'Découvert en Salle TD 101. Nécessite preuve d’achat pour réclamation.', category: 'electronics', city: 'Salle TD 101', date: '2026-11-05', views: 845, img: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=800&q=80&auto=format&fit=crop' },
-  { id: 10, title: 'Veste en cuir marron (M)', desc: 'Oubliée à la Résidence universitaire, hall B. Poche intérieure avec ticket de laverie.', category: 'clothing', city: 'Résidence universitaire', date: '2026-10-20', views: 142, img: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=800&q=80&auto=format&fit=crop' },
-  { id: 11, title: 'Alliance or gravée « L & M »', desc: 'Trouvée au Laboratoire, paillasse n°3. Remise uniquement avec description précise.', category: 'accessories', city: 'Laboratoire', date: '2026-11-12', views: 723, img: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=800&q=80&auto=format&fit=crop' },
-  { id: 12, title: 'Skateboard + sac de sport', desc: 'Oublié en Salle TP, près des casiers. Planche quasi neuve.', category: 'sports', city: 'Salle TP', date: '2026-11-21', views: 98, img: 'https://images.unsplash.com/photo-1547447134-cd3f5c716030?w=800&q=80&auto=format&fit=crop' }
+  { id: 4, title: 'Passeport + portefeuille cuir', desc: 'Découvert au Département géologie. Documents à réclamer avec pièce d’identité.', category: 'documents', city: 'Département géologie', date: '2026-11-22', views: 512, img: 'https://images.unsplash.com/photo-1620101332349-7b0dd39cbd4e?w=800&q=80&auto=format&fit=crop' },
+  { id: 5, title: 'Montre Seiko automatique', desc: 'Trouvée au Département biologie, près des bancs. Bracelet acier, fonctionne.', category: 'accessories', city: 'Département biologie', date: '2026-10-28', views: 429, img: 'https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=800&q=80&auto=format&fit=crop' },
+  { id: 7, title: 'Casque Sony WH-1000XM5 noir', desc: 'Oublié à la Buvette, table près du comptoir. Housse incluse.', category: 'electronics', city: 'Buvette', date: '2026-11-19', views: 264, img: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&q=80&auto=format&fit=crop' },
+  { id: 9, title: 'MacBook Air 13” + housse', desc: 'Découvert aux salles d’extension. Nécessite preuve d’achat pour réclamation.', category: 'electronics', city: 'Les salles d\'extension', date: '2026-11-05', views: 845, img: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=800&q=80&auto=format&fit=crop' },
+  { id: 10, title: 'Veste en cuir marron (M)', desc: 'Oubliée à la Mosquée, entrée B. Poche intérieure avec ticket de laverie.', category: 'clothing', city: 'Mosquée', date: '2026-10-20', views: 142, img: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=800&q=80&auto=format&fit=crop' },
+  { id: 11, title: 'Alliance or gravée « L & M »', desc: 'Trouvée au Département chimique, paillasse n°3. Remise uniquement avec description précise.', category: 'accessories', city: 'Département chimique', date: '2026-11-12', views: 723, img: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=800&q=80&auto=format&fit=crop' },
 ];
 
 const lostItems = [
-  { id: 101, title: 'Perdu : AirPods Pro + boîtier blanc', desc: 'Perdus en Amphi A après le cours de 10h. Boîtier gravé initiales L.M.', category: 'electronics', city: 'Amphi A', date: '2026-11-21', views: 214, img: 'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=800&q=80&auto=format&fit=crop' },
+  { id: 101, title: 'Perdu : AirPods Pro + boîtier blanc', desc: 'Perdus au Département informatique après le cours de 10h. Boîtier gravé initiales L.M.', category: 'electronics', city: 'Département informatique', date: '2026-11-21', views: 214, img: 'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=800&q=80&auto=format&fit=crop' },
   { id: 102, title: 'Perdu : cartable cuir + clés USB', desc: 'Oublié en Bibliothèque, espace silence 2e étage. Contient cours L3 droit.', category: 'documents', city: 'Bibliothèque', date: '2026-11-19', views: 176, img: 'https://images.unsplash.com/photo-1544816155-12df9643f363?w=800&q=80&auto=format&fit=crop' },
-  { id: 103, title: 'Perdues : carte étudiante + carte Navigo', desc: 'Perdue à la Cafétéria entre 12h et 13h. Nom : S. Benali.', category: 'documents', city: 'Cafétéria', date: '2026-11-22', views: 389, img: 'https://images.unsplash.com/photo-1586953208448-b95a79798f07?w=800&q=80&auto=format&fit=crop' },
-  { id: 104, title: 'Perdu : blouson jean Levi’s (S)', desc: 'Oublié en Amphi B, rangée 5. Poche avec ticket BU et écouteurs.', category: 'clothing', city: 'Amphi B', date: '2026-11-17', views: 132, img: 'https://images.unsplash.com/photo-1551537482-f2075a1d41f2?w=800&q=80&auto=format&fit=crop' },
-  { id: 105, title: 'Perdues : lunettes Ray-Ban rondes', desc: 'Perdues Cour principale, près de la fontaine. Étui marron.', category: 'accessories', city: 'Cour principale', date: '2026-11-14', views: 245, img: 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=800&q=80&auto=format&fit=crop' },
-  { id: 106, title: 'Perdu : iPad 10 + stylet bleu', desc: 'Oublié en Salle TD 101. Fond verrouillé avec photo de chat roux.', category: 'electronics', city: 'Salle TD 101', date: '2026-11-11', views: 468, img: 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=800&q=80&auto=format&fit=crop' },
-  { id: 107, title: 'Perdu : ballon de basket Molten', desc: 'Oublié au Gymnase, vestiaire 2. Marqué au feutre : KEVIN STAPS.', category: 'sports', city: 'Gymnase', date: '2026-11-20', views: 89, img: 'https://images.unsplash.com/photo-1519861531472-704ec1e1c5a2?w=800&q=80&auto=format&fit=crop' },
-  { id: 108, title: 'Perdu : portefeuille tissu + photo famille', desc: 'Perdu au Parking, vers 18h. Contient 20€ et carte CROUS.', category: 'accessories', city: 'Parking', date: '2026-11-16', views: 301, img: 'https://images.unsplash.com/photo-1627123424574-724758594e93?w=800&q=80&auto=format&fit=crop' },
-  { id: 109, title: 'Perdue : trottinette Xiaomi grise', desc: 'Volée/perdue devant la Résidence universitaire, hall A. Antivol coupé.', category: 'sports', city: 'Résidence universitaire', date: '2026-11-09', views: 523, img: 'https://images.unsplash.com/photo-1604868189265-219ba7bf7ea9?w=800&q=80&auto=format&fit=crop' },
-  { id: 110, title: 'Perdu : chat tigré « Nala »', desc: 'Échappée près du Laboratoire. Porte collier rouge, très craintive.', category: 'pets', city: 'Laboratoire', date: '2026-11-23', views: 812, img: 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=800&q=80&auto=format&fit=crop' },
-  { id: 111, title: 'Perdu : classeur TP chimie + blouse', desc: 'Oublié en Salle TP, paillasse 6. Indispensable pour examen jeudi.', category: 'documents', city: 'Salle TP', date: '2026-11-18', views: 154, img: 'https://images.unsplash.com/photo-1456735190827-d1262f71b8a3?w=800&q=80&auto=format&fit=crop' },
-  { id: 112, title: 'Perdu : écharpe tricotée bordeaux', desc: 'Perdue au Secrétariat en déposant un dossier. Fait main.', category: 'clothing', city: 'Secrétariat', date: '2026-11-13', views: 97, img: 'https://images.unsplash.com/photo-1520903920243-00d872a2d1c9?w=800&q=80&auto=format&fit=crop' }
+  { id: 103, title: 'Perdues : carte étudiante + carte Navigo', desc: 'Perdue à la Buvette entre 12h et 13h. Nom : S. Benali.', category: 'documents', city: 'Buvette', date: '2026-11-22', views: 389, img: 'https://images.unsplash.com/photo-1586953208448-b95a79798f07?w=800&q=80&auto=format&fit=crop' },
+  { id: 104, title: 'Perdu : blouson jean Levi’s (S)', desc: 'Oublié au Département physique, rangée 5. Poche avec ticket BU et écouteurs.', category: 'clothing', city: 'Département physique', date: '2026-11-17', views: 132, img: 'https://images.unsplash.com/photo-1551537482-f2075a1d41f2?w=800&q=80&auto=format&fit=crop' },
+  { id: 105, title: 'Perdues : lunettes Ray-Ban rondes', desc: 'Perdues au Département biologie, près de la fontaine. Étui marron.', category: 'accessories', city: 'Département biologie', date: '2026-11-14', views: 245, img: 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=800&q=80&auto=format&fit=crop' },
+  { id: 106, title: 'Perdu : iPad 10 + stylet bleu', desc: 'Oublié aux salles d’extension. Fond verrouillé avec photo de chat roux.', category: 'electronics', city: 'Les salles d\'extension', date: '2026-11-11', views: 468, img: 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=800&q=80&auto=format&fit=crop' },
+  { id: 108, title: 'Perdu : portefeuille tissu + photo famille', desc: 'Perdu au Département géologie, vers 18h. Contient 20€ et carte CROUS.', category: 'accessories', city: 'Département géologie', date: '2026-11-16', views: 301, img: 'https://images.unsplash.com/photo-1627123424574-724758594e93?w=800&q=80&auto=format&fit=crop' },
+  { id: 111, title: 'Perdu : classeur TP chimie + blouse', desc: 'Oublié au Département chimique, paillasse 6. Indispensable pour examen jeudi.', category: 'documents', city: 'Département chimique', date: '2026-11-18', views: 154, img: 'https://images.unsplash.com/photo-1456735190827-d1262f71b8a3?w=800&q=80&auto=format&fit=crop' },
+  { id: 112, title: 'Perdu : écharpe tricotée bordeaux', desc: 'Perdue au Département géologie en déposant un dossier. Fait main.', category: 'clothing', city: 'Département géologie', date: '2026-11-13', views: 97, img: 'https://images.unsplash.com/photo-1520903920243-00d872a2d1c9?w=800&q=80&auto=format&fit=crop' }
 ];
 
 /* ============ ANNONCES PUBLIÉES VIA « DÉCLARER » (localStorage « fl-items ») ============
@@ -100,19 +92,18 @@ const OBJ_I18N = {
     'empty-desc': 'Essayez d’élargir vos critères : retirez un filtre, changez de lieu ou modifiez les dates.',
     'empty-reset': 'Réinitialiser les filtres', 'toast-found': 'Objets trouvés', 'toast-lost': 'Objets perdus',
     cats: {
-      electronics: 'Électronique', accessories: 'Accessoires', documents: 'Documents', clothing: 'Vêtements', sports: 'Sport & Vélo', pets: 'Animaux'
+      electronics: 'Électronique', accessories: 'Accessoires', documents: 'Documents', clothing: 'Vêtements'
     },
     places: {
-      'Amphi A': 'Amphi A',
-      'Amphi B': 'Amphi B',
+      'Département informatique': 'Département informatique',
+      'Département chimique': 'Département chimique',
+      'Département physique': 'Département physique',
+      'Département biologie': 'Département biologie',
+      'Département géologie': 'Département géologie',
       'Bibliothèque': 'Bibliothèque',
-      'Salle TD 101': 'Salle TD 101',
-      'Salle TP': 'Salle TP',
-      'Cafétéria': 'Cafétéria',
-      'Cour principale': 'Cour principale',
-      'Parking': 'Parking',
-      'Résidence universitaire': 'Résidence universitaire',
-      'Secrétariat': 'Secrétariat', 'Laboratoire': 'Laboratoire', 'Gymnase': 'Gymnase'
+      'Buvette': 'Buvette',
+      'Les salles d\'extension': 'Les salles d\'extension',
+      'Mosquée': 'Mosquée'
     }
   },
   ar: {
@@ -131,19 +122,18 @@ const OBJ_I18N = {
     'empty-title': 'لم يتم العثور على أي شيء', 'empty-desc': 'حاول توسيع معايير البحث: أزل فلتراً، غيّر المكان أو عدّل التواريخ.',
     'empty-reset': 'إعادة ضبط الفلاتر', 'toast-found': 'الأشياء الموجودة', 'toast-lost': 'الأشياء المفقودة',
     cats: {
-      electronics: 'إلكترونيات', accessories: 'إكسسوارات', documents: 'وثائق', clothing: 'ملابس', sports: 'رياضة ودراجات', pets: 'حيوانات'
+      electronics: 'إلكترونيات', accessories: 'إكسسوارات', documents: 'وثائق', clothing: 'ملابس'
     },
     places: {
-      'Amphi A': 'المدرج A',
-      'Amphi B': 'المدرج B',
+      'Département informatique': 'قسم المعلوميات',
+      'Département chimique': 'قسم الكيمياء',
+      'Département physique': 'قسم الفيزياء',
+      'Département biologie': 'قسم البيولوجيا',
+      'Département géologie': 'قسم الجيولوجيا',
       'Bibliothèque': 'المكتبة',
-      'Salle TD 101': 'قاعة الأعمال الموجهة TD 101',
-      'Salle TP': 'قاعة الأعمال التطبيقية TP',
-      'Cafétéria': 'المقصف',
-      'Cour principale': 'الساحة الرئيسية',
-      'Parking': 'موقف السيارات',
-      'Résidence universitaire': 'الحي الجامعي',
-      'Secrétariat': 'الكتابة العامة', 'Laboratoire': 'المختبر', 'Gymnase': 'القاعة الرياضية'
+      'Buvette': 'المقصف',
+      'Les salles d\'extension': 'قاعات التوسعة',
+      'Mosquée': 'المسجد'
     }
   }
 };
