@@ -192,7 +192,7 @@ const aproposTranslations = {
 
         finalDescription: "Un objet retrouvé, un sourire retrouvé. Rejoignez notre communauté et participez à cette belle initiative.",
 
-        finalButton: "Déclarer un objet →"
+        finalButton: "Accueil →"
 
     },
 
